@@ -11,6 +11,7 @@ import { ImageButton } from "@/components/wmp/image-button"
 import { Layer } from "@/components/wmp/layer"
 import { assets } from "./assets.gen"
 import { CloseButton, Frame } from "./frame"
+import { openExternal } from "@/components/wmp/links"
 
 const I = assets.images
 const M = assets.maps
@@ -24,7 +25,7 @@ const LINKS = {
   xbox: "https://web.archive.org/web/2004/http://www.xbox.com/",
   bungie: "https://web.archive.org/web/2004/http://www.bungie.net/",
 }
-const open = (url: string) => () => window.open(url, "_blank", "noopener")
+const open = (url: string) => () => openExternal(url)
 
 /** menuBack's position; infoSub, link1 and the nav buttons are placed from it. */
 const MX = 21

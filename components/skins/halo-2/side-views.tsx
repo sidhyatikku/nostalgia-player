@@ -1,19 +1,21 @@
 "use client"
 
-// Halo 2 playlist, visualization and equalizer windows (halo2.wms plView / visView / eqView).
+// Halo 2 playlist, visualization and equalizer windows (halo2.wms plView / visView / eqView),
+// plus the album window (not in the original: the playing album's art and info).
 
 import { useEffect, useState, type KeyboardEvent } from "react"
 import { usePlayer } from "@/contexts/player-context"
+import { AlbumInfoPanel, type AlbumPage } from "@/components/wmp/album-info"
 import { EQ_PRESETS, useEqualizer } from "@/components/wmp/equalizer"
 import { ImageButton } from "@/components/wmp/image-button"
 import { Layer } from "@/components/wmp/layer"
 import { PlaylistControl } from "@/components/wmp/playlist"
 import { usePref } from "@/components/wmp/prefs"
 import { SkinText } from "@/components/wmp/skin-text"
+import { CustomSlider } from "@/components/wmp/sliders"
 import { useVisPreset, Visualizer } from "@/components/wmp/visualizer"
 import type { WindowApi } from "@/components/wmp/window"
 import { assets } from "./assets.gen"
-import { StripSlider } from "./extras"
 import { CloseButton, Frame, ResizeGrip } from "./frame"
 import type { SoundName } from "./main-view"
 
@@ -88,6 +90,48 @@ export function PlaylistView({ win, onClose, playSound }: ViewProps) {
             selectedBackground: "#a0a0a0",
             headerBackground: "#000000",
             headerColor: "#fec017",
+            border: "#5c4a1c",
+            font: "Tahoma",
+            sizePt: 8,
+          }}
+        />
+      </div>
+      <ResizeGrip win={win} />
+    </Frame>
+  )
+}
+
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * The album window: the playlist's armour frame and grip, with the visualization window's
+ * previous / next buttons in the shuffle / repeat slots, which here flip between the album info
+ * page (first) and the zoomed cover.
+ */
+export function AlbumView({ win, onClose, playSound }: ViewProps) {
+  const [page, setPage] = useState<AlbumPage>("info")
+  const tip = page === "art" ? "Album Info" : "Album Art"
+  const flip = () => {
+    playSound("button.wav")
+    setPage((p) => (p === "art" ? "info" : "art"))
+  }
+  return (
+    <Frame w={win.w} h={win.h}>
+      <ImageButton x={23} y={3} z={20} {...buttonImg("vis_prev")} tooltip={tip} onClick={flip} />
+      <ImageButton x={53} y={3} z={20} {...buttonImg("vis_next")} tooltip={tip} onClick={flip} />
+      <CloseButton w={win.w} onClick={onClose} />
+
+      <div style={{ position: "absolute", left: 22, top: 34, zIndex: 10, background: "#2e2e2e", pointerEvents: "auto" }}>
+        <AlbumInfoPanel
+          w={win.w - 43}
+          h={win.h - 81}
+          page={page}
+          onPage={setPage}
+          look={{
+            background: "#2e2e2e",
+            color: "#e6dcc0",
+            accent: "#fec017",
+            muted: "#a0a0a0",
             border: "#5c4a1c",
             font: "Tahoma",
             sizePt: 8,
@@ -245,8 +289,7 @@ export function VisView({ win, onClose, playSound }: ViewProps) {
           {empty && <Layer x={10} y={5} img={I["vis_star_big.png"]} passThrough />}
         </Layer>
 
-        {/* visName: the effect name, bottom bar. The text has no width, so it sits at its left
-            and only follows the bar's centre when the window grows (horizontalAlignment). */}
+        {/* visName: the effect name, bottom bar (horizontalAlignment="center" centres the text). */}
         <Layer
           y={frameH - 28}
           w={frameW}
@@ -257,7 +300,8 @@ export function VisView({ win, onClose, playSound }: ViewProps) {
           fadeMs={nameShown ? 200 : 500}
         >
           <SkinText
-            x={Math.round((frameW - 366) / 2)}
+            w={frameW}
+            align="center"
             value={`${vis.current.effect} - ${vis.current.preset}`}
             font="Tahoma"
             sizePt={12}
@@ -368,7 +412,7 @@ export function EqView({
         />
 
         {eq.gains.map((g, i) => (
-          <StripSlider
+          <CustomSlider
             key={i}
             x={EQ_X[i]}
             y={42}
@@ -384,7 +428,7 @@ export function EqView({
           />
         ))}
 
-        <StripSlider
+        <CustomSlider
           x={271}
           y={33}
           img={I["balance_slider.png"]}
@@ -425,7 +469,7 @@ export function EqView({
           }}
         />
 
-        <StripSlider
+        <CustomSlider
           x={87}
           y={132}
           img={I["srs_slider.png"]}
@@ -437,7 +481,7 @@ export function EqView({
           onChange={eq.setTruBassLevel}
           onKeyDown={(e) => arrows(e, eq.truBassLevel, 6, eq.setTruBassLevel, 0, 100)}
         />
-        <StripSlider
+        <CustomSlider
           x={275}
           y={132}
           img={I["srs_slider.png"]}

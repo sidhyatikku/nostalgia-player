@@ -50,6 +50,23 @@ function decodeText(u8) {
 
 const hexToRgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
+/** Colour names WMP accepts in transparencyColor / clippingColor / mappingColor. */
+const NAMED_COLORS = {
+  white: "ffffff", black: "000000", red: "ff0000", lime: "00ff00", green: "008000", blue: "0000ff",
+  magenta: "ff00ff", fuchsia: "ff00ff", cyan: "00ffff", aqua: "00ffff", yellow: "ffff00",
+  gray: "808080", grey: "808080", silver: "c0c0c0", maroon: "800000", navy: "000080",
+  purple: "800080", teal: "008080", olive: "808000",
+};
+
+/** "#FF00FF", "ff00ff", "#f0f" or "white" -> "ff00ff"; anything else -> null. */
+function colorHex(value) {
+  const c = (value || "").trim().replace(/^#/, "").toLowerCase();
+  if (NAMED_COLORS[c]) return NAMED_COLORS[c];
+  if (/^[0-9a-f]{6}$/.test(c)) return c;
+  if (/^[0-9a-f]{3}$/.test(c)) return c.split("").map((x) => x + x).join("");
+  return null;
+}
+
 /** Which images are hit maps, value maps, and which key colors each image is drawn with. */
 function scanReferences(texts, defaultKey) {
   const maps = new Set();
@@ -62,23 +79,30 @@ function scanReferences(texts, defaultKey) {
   // transparent pixels define the window shape, so they get a hit-test region.
   const shapes = new Set();
 
-  for (const t of texts) {
+  for (const raw of texts) {
+    // Commented-out markup is dead: e.g. Transformers names a play button as a mappingImage
+    // inside <!-- -->, which must not turn that button art into a hit map.
+    const t = raw.replace(/<!--[\s\S]*?-->/g, "");
     for (const m of t.matchAll(/["']([^"'<>\n]+?\.(?:png|gif|bmp|jpe?g))["']/gi)) literals.add(m[1].toLowerCase());
     // String literals used to build file names at runtime, e.g. "shutter_f0" + frame + ".png"
     for (const m of t.matchAll(/["']([A-Za-z0-9_\-/.]{3,})["']\s*\+/g)) prefixes.add(m[1].toLowerCase());
-    for (const m of t.matchAll(/mappingcolor\s*=\s*"#?([0-9a-f]{6})"/gi)) mappingColors.add(m[1].toLowerCase());
+    for (const m of t.matchAll(/mappingcolor\s*=\s*"([^"]+)"/gi)) {
+      const hex = colorHex(m[1]);
+      if (hex) mappingColors.add(hex);
+    }
 
     for (const el of t.matchAll(/<([a-zA-Z]+)\b([^>]*)>/g)) {
       const attrs = {};
       for (const a of el[2].matchAll(/([a-zA-Z_:]+)\s*=\s*"([^"]*)"/g)) attrs[a[1].toLowerCase()] = a[2];
-      const keys = [attrs.transparencycolor, attrs.clippingcolor]
-        .map((c) => (c || "").replace("#", "").toLowerCase())
-        .filter((c) => /^[0-9a-f]{6}$/.test(c));
+      // With a clippingImage, clippingColor keys that mask image, not the element's artwork.
+      const clipKey = colorHex(attrs.clippingcolor);
+      const hasClipImage = IMAGE_EXT.test(attrs.clippingimage ?? "");
+      const keys = [colorHex(attrs.transparencycolor), hasClipImage ? null : clipKey].filter(Boolean);
       const tag = el[1].toLowerCase();
       if (
         (tag === "view" || tag === "subview") &&
         IMAGE_EXT.test(attrs.backgroundimage ?? "") &&
-        keys.length &&
+        (keys.length || clipKey || hasClipImage) &&
         attrs.passthrough?.toLowerCase() !== "true"
       ) {
         shapes.add(attrs.backgroundimage.toLowerCase());
@@ -88,7 +112,10 @@ function scanReferences(texts, defaultKey) {
         const name = v.toLowerCase();
         if (k === "mappingimage") maps.add(name);
         else if (k === "positionimage") positions.add(name);
-        else {
+        else if (k === "clippingimage") {
+          if (!keyByImage.has(name)) keyByImage.set(name, new Set([defaultKey]));
+          if (clipKey) keyByImage.get(name).add(clipKey);
+        } else {
           if (!keyByImage.has(name)) keyByImage.set(name, new Set([defaultKey]));
           for (const c of keys) keyByImage.get(name).add(c);
         }
@@ -269,10 +296,23 @@ async function importSkin(id) {
         const { width, height, data } = await loadRgba(name, e.data);
         const colors = [];
         const index = new Uint8Array(width * height);
+        // Some hit maps were saved by tools that nudge colours by a step (Photoshop wrote
+        // #00FF00 as #01FF00 in Combat Flight Simulator 3); a pixel within 2 of a declared
+        // mappingColor on every channel counts as that colour.
+        const declared = [...refs.mappingColors].map((h) => [h, hexToRgb(h)]);
+        let nearPixels = 0;
         for (let i = 0, px = 0; i < data.length; i += 4, px++) {
           if (data[i + 3] < 128) continue;
-          const hex = [data[i], data[i + 1], data[i + 2]].map((v) => v.toString(16).padStart(2, "0")).join("");
-          if (!refs.mappingColors.has(hex)) continue;
+          let hex = [data[i], data[i + 1], data[i + 2]].map((v) => v.toString(16).padStart(2, "0")).join("");
+          if (!refs.mappingColors.has(hex)) {
+            const near = declared.find(
+              ([, [r, g, b]]) =>
+                Math.abs(r - data[i]) <= 2 && Math.abs(g - data[i + 1]) <= 2 && Math.abs(b - data[i + 2]) <= 2,
+            );
+            if (!near) continue;
+            hex = near[0];
+            nearPixels++;
+          }
           let ci = colors.indexOf(hex);
           if (ci < 0) {
             if (colors.length >= 254) continue;
@@ -280,6 +320,7 @@ async function importSkin(id) {
           }
           index[px] = ci + 1;
         }
+        if (nearPixels) warnings.push(`${name}: ${nearPixels} hit-map pixels matched a mappingColor only approximately`);
         const regions = {};
         colors.forEach((c, ci) => {
           regions[c] = regionPath(width, height, (px) => index[px] === ci + 1);

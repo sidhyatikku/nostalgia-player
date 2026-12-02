@@ -252,3 +252,43 @@ No secret URLs beyond the info-view links; no click-count or key-sequence trigge
 - Child static layer under a GIF parent (`shutterStatic` z18 inside `mainShutter` z19): render the static image beneath the animating GIF so the close animation stays visible.
 
 **Library browsing**: best in the **playlist window** (resizable black list, orange highlight, custom dropdown art `pl_dropdown.png` — use the dropdown for Artist ▸ Album selection and the list for songs; Type column can show "Album"/"Song"). Alternatively the **info window** layout (menu with three big link rows + prev/next nav) is a natural "dashboard" for an Artist → Album → Song drill-down in Xbox Live style, but keep its original pages reachable.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/xbox-live/`: `index.tsx` (windows, sounds, prefs), `main-view.tsx`, `side-views.tsx` (playlist, visualization, equalizer), `info-view.tsx`, `frame.tsx` (shared frame, close button, resize grip), `extras.tsx` (local kit gaps). The vertical film-strip seek and volume use `StripSlider` from `components/skins/halo-2/extras.tsx`.
+
+Album window: the vis window's silver-and-black frame (`frame.tsx` `Frame`, `CloseButton`, `ResizeGrip`) with its ◀ ▶ gifs (`side-views.tsx` `AlbumView`, button.wav on press), 420×330 (min 315×247) left of the main window (where the vis and info windows, closed by default, also open), opened by default and by clicking the scrolling metadata; ◀ ▶ and the cover flip between info and art.
+
+**No X-key easter egg.** The Official Xbox skin's `resetCode()` / `pressButton()` (`xbox.com/downloads/wmskinee`) isn't in this "full recode": no `pressButton`, no `wmskinee`, and no mouse-over handler on the logo besides the tooltip bug. X is only Winamp's play hotkey here.
+
+**Ported**
+- Main window: chrome shell, sunburst screen under it, fire `playback_anim.gif` (fades 500 ms), glass bezel, window buttons (swapped normal/hover images, minimize clicks), shutter LED (locked until the intro ends, blinking `m_shutter_do.gif` while shut), seek and volume (vertical strips; numeric tooltip while dragging; volume arrows ±5, any key unmutes), EQ/vis/playlist buttons, XBOX LIVE badge, transport and pause, time and scrolling title in `#FFE633`.
+- Intro, gated on `powered` (it has a soundtrack): the static orange dome; at 2 s `intro_anim.gif` with `intro.wav`; at 15.2 s the shutter unlocks and the fire animation may show. The GIF plays at WMP's measured frame timing (1/64 s ticks, at least ~47 ms) from its authored centisecond delays, so it lasts ~13.5 s against the 13.9 s soundtrack and 13.2 s timer, instead of the importer's 19.3 s. The shutter GIFs use the same timing (~1.3 s).
+- `checkPlayerState()` (audio path) and `toggleVis()` ported literally: anim → vis window → off → anim, with the reset to 1 when the vis window was closed by its own button. The fire only fades in on a play-state change after the intro has begun.
+- Side windows on the shared frame (tiles stretch from the 423x343 design size): playlist (library, open by default, size remembered), visualization (name overlay for 6 s, size remembered), equalizer (forced 429x197: bands with the lit foreground revealed up to the thumb, presets, SRS, speaker, balance, TruBass/WOW, crossfade, skin-sound toggle), info (forced 415x409: XBOX LIVE page with 3 links, Next → two Windows Media pages, Prev from page 1 back to the menu via the missing `c_sub_1_0.jpg`). Window state persists (`plViewer`, `eqViewer`, `infoViewer`); the vis window always starts closed (`mainShutDown()` resets it).
+- Sounds as in §5, through the `soundFX` preference.
+
+**Easter eggs and how to trigger them**
+1. **Winamp hotkeys** anywhere: Z previous, X play, C pause, V stop, B next, L the library.
+2. **XBOX LIVE intro** (13.5 s with soundtrack); the shutter LED stays locked until 15.2 s.
+3. **Shutter**: the orange LED left of the dome closes it over the screen (seek, volume and fire hidden) and blinks while shut.
+4. **Fire visualizer / vis cycle**: play music, then click the vis button: fire → vis window → off → fire.
+5. **XBOX LIVE badge**: `live.wav` and the info window.
+6. **Hidden skin-sound toggle**: EQ window, bottom left (down = sounds on, the opposite of Halo 2's).
+7. **Arrow-key resizing** (±20 px) on the playlist and vis grips; live numeric tooltips on volume and balance.
+8. **Tooltip bug**: hovering the badge rewrites the EQ button's tooltip to "Show/Hide XBOX LIVE Information" (hovering the EQ button puts it back, as in WMP).
+
+**Deviations**
+- No video window or video-settings remote (video only), so the RESET text button and zoom cycle aren't reachable.
+- Playlist Add / Delete only click: the list is the music library, so there's no file dialog or deletion.
+- "Open Media File" and L open the library instead of a file dialog.
+- The vis name overlay is centred in its bar (`horizontalAlignment="center"` on a width-less text).
+- Desk clamping can overlap the side windows with the shell on narrow screens.
+
+**Not verified**: sound against the intro by ear (the pane was hidden), and the phone (compact) layout.
+
+### Kit migration
+
+The seek and volume strips are the kit `CustomSlider` (no longer via `halo-2/extras`). The GIF timing tables moved to `main-view.tsx` and use `gif-timing` `wmpGifCs` / `runs` (delays exactly `cs.map(wmpFrameMs)`, as before). Each EQ / balance / TruBass / WOW slider is one kit `Slider` with `foreground`, `slide={false} fillSnap="start" fillFollows="value"` instead of a `SliderReveal` under a `Slider`; the sliders whose reveal was hidden while disabled pass `foregroundWhenDisabled={false}`. `extras.tsx` is gone (Secura and Transformers, which imported its `wmpFrameMs`, now use the kit's). Kept local: `frame.tsx` (frame, close button and its resize grip, whose arrow keys don't preventDefault, unlike the kit `ResizeGrip`).

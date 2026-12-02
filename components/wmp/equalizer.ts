@@ -1,10 +1,11 @@
 "use client"
 
 // WMP's equalizerSettings object, shared by every skin (WMP stored it globally).
-// The YouTube player's audio can't be processed, so this is state only: sliders, presets,
-// SRS WOW and balance remember their settings but don't change the sound.
+// audio-engine.ts applies it to the music as it changes: the ten bands, SRS WOW (TruBass,
+// WOW width, speaker size) and balance. Cross-fade is remembered but not performed.
 
-import { usePref } from "./prefs"
+import { loadPref, savePref, usePref } from "./prefs"
+import { track } from "@/lib/analytics"
 
 /** WMP 9-11 preset names. Gains are approximations (Microsoft never published the table). */
 export const EQ_PRESETS: { name: string; gains: number[] }[] = [
@@ -31,9 +32,62 @@ export const EQ_PRESETS: { name: string; gains: number[] }[] = [
   { name: "Music 28K", gains: [3, 3, 2, 0, -1, 0, 2, 3, 2, 0] },
 ]
 export const CUSTOM_PRESET = "Custom"
-export const SPEAKER_NAMES = ["Small Speakers", "Medium Speakers", "Large Speakers"] as const
+/** WMP eq.currentSpeakerName for speakerSize 0, 1, 2. */
+export const SPEAKER_NAMES = ["Headphones", "Normal Speakers", "Large Speakers"] as const
 
 const G = "_global"
+
+/**
+ * Writes equalizer gains straight to the shared store; the preset becomes "Custom" (as in WMP).
+ * An array sets every band; a { band: gain } record sets only those bands (the others keep
+ * theirs). Gains are rounded to whole dB like useEqualizer().setGain. Use it to set several
+ * bands from one handler: setGain() copies the bands it saw at render time, so several calls
+ * in a row keep only the last.
+ */
+export function writeGains(gains: readonly number[] | Readonly<Record<number, number>>) {
+  let next: number[]
+  if (Array.isArray(gains)) next = gains.map((g: number) => Math.round(g))
+  else {
+    next = loadPref(G, "eqGains", EQ_PRESETS[0].gains.join(",")).split(",").map(Number)
+    for (const [band, v] of Object.entries(gains as Record<number, number>)) next[Number(band)] = Math.round(v)
+  }
+  savePref(G, "eqGains", next.join(","))
+  savePref(G, "eqPreset", CUSTOM_PRESET)
+}
+
+/** WMP's global eq.enableSplineTension (default true) and eq.splineTension (default 3, 0..10). */
+export function useSplineTension() {
+  const [enabled, setEnabled] = usePref(G, "eqEnableSplineTension", "true")
+  const [tension, setTension] = usePref(G, "eqSplineTension", "3")
+  return {
+    enabled: enabled === "true",
+    tension: Number(tension) || 0,
+    set: (on: boolean, value: number) => {
+      setEnabled(String(on))
+      setTension(String(value))
+    },
+  }
+}
+
+/** eq.enableSplineTension = true. */
+export const enableSplineTension = () => savePref(G, "eqEnableSplineTension", "true")
+
+/**
+ * The gains after band `band` is dragged to `value`, starting from `start` (the gains when the
+ * drag began). WMP never published its coupling curve; each neighbour follows by a weight that
+ * falls off linearly with distance, reaching further the higher the tension (2 = loose: one band
+ * each side, 10 = tight: five). Results are rounded and clamped to the ports' ±14 dB sliders.
+ */
+export function coupledGains(start: readonly number[], band: number, value: number, enabled: boolean, tension: number) {
+  const clamp = (v: number) => Math.max(-14, Math.min(14, v))
+  const delta = value - start[band]
+  const reach = enabled && tension > 0 ? 1 + tension * 0.45 : 0
+  return start.map((g, j) => {
+    if (j === band) return Math.round(clamp(value))
+    const weight = reach > 0 ? Math.max(0, 1 - Math.abs(j - band) / reach) : 0
+    return Math.round(clamp(g + delta * weight))
+  })
+}
 
 export function useEqualizer() {
   const [presetRaw, setPreset] = usePref(G, "eqPreset", "Default")
@@ -49,6 +103,7 @@ export function useEqualizer() {
   const presetIndex = EQ_PRESETS.findIndex((p) => p.name === presetRaw)
   const applyPreset = (i: number) => {
     const p = EQ_PRESETS[(i + EQ_PRESETS.length) % EQ_PRESETS.length]
+    track("eq_preset", { preset: p.name })
     setPreset(p.name)
     setGains(p.gains.join(","))
   }
@@ -62,6 +117,8 @@ export function useEqualizer() {
       setGains(next.join(","))
       setPreset(CUSTOM_PRESET)
     },
+    /** Every band at once (rounded); the preset becomes Custom. */
+    setGains: (all: readonly number[]) => writeGains(all),
     nextPreset: () => applyPreset(presetIndex + 1),
     previousPreset: () => applyPreset(presetIndex < 0 ? 0 : presetIndex - 1),
     reset: () => applyPreset(0),
@@ -70,7 +127,10 @@ export function useEqualizer() {
     crossFade: crossFade === "true",
     setCrossFade: (on: boolean) => setCrossFade(String(on)),
     enhancedAudio: srs === "true",
-    setEnhancedAudio: (on: boolean) => setSrs(String(on)),
+    setEnhancedAudio: (on: boolean) => {
+      if (on !== (srs === "true")) track("srs_wow", { enabled: on })
+      setSrs(String(on))
+    },
     speakerSize: Number(speakerRaw),
     speakerName: SPEAKER_NAMES[Number(speakerRaw)] ?? SPEAKER_NAMES[1],
     nextSpeaker: () => setSpeaker(String((Number(speakerRaw) + 1) % 3)),

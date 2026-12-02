@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Cerulean",
   author: "Microsoft",
   year: 2000,
-  preview: { src: "/skins/cerulean/face.bmp.png", w: 237, h: 242 },
+  // Composed from the skin's parts: screen raised, the brass mechanical eye in the monocle.
+  preview: { src: "/previews/cerulean.png", w: 237, h: 412 },
   main: { w: 237, h: 412 },
 }

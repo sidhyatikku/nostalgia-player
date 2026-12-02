@@ -11,10 +11,11 @@ import { Layer } from "@/components/wmp/layer"
 import { Picture } from "@/components/wmp/picture"
 import { usePref } from "@/components/wmp/prefs"
 import { SkinText } from "@/components/wmp/skin-text"
+import { CustomSlider } from "@/components/wmp/sliders"
 import { useHotkeys, useViewTimer } from "@/components/wmp/timers"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
-import { StripSlider } from "./extras"
+import { openExternal } from "@/components/wmp/links"
 
 const I = assets.images
 const M = assets.maps
@@ -25,7 +26,7 @@ const ID = assets.id
 const HALO2_COM = "https://web.archive.org/web/2004/http://www.halo2.com/"
 
 export type SoundName = keyof typeof assets.sounds
-export type SideView = "pl" | "eq" | "vis" | "info"
+export type SideView = "pl" | "eq" | "vis" | "info" | "album"
 export type Views = Record<SideView, boolean> & {
   toggle: (view: SideView) => void
   openLibrary: () => void
@@ -244,12 +245,13 @@ export function MainView({ windowManager, powered, soundFx, playSound, views, on
           scrolling
           scrollDelay={80}
           scrollAmount={2}
-          passThrough
+          tooltip={showHide(views.album, "Album Info")}
+          onClick={() => views.toggle("album")}
         />
         <Layer x={107} y={76} img={I["vol_text_hov.gif"]} opacity={volLabel ? 1 : 0} fadeMs={200} passThrough />
         <Layer x={188} y={76} img={I["seek_text_hov.gif"]} opacity={seekLabel ? 1 : 0} fadeMs={200} passThrough />
 
-        <StripSlider
+        <CustomSlider
           x={83}
           y={66}
           img={I["volume.png"]}
@@ -284,7 +286,7 @@ export function MainView({ windowManager, powered, soundFx, playSound, views, on
           tooltip="Halo 2"
           onClick={() => {
             playSound("logo.wav")
-            window.open(HALO2_COM, "_blank", "noopener")
+            openExternal(HALO2_COM)
           }}
         />
 
@@ -338,7 +340,7 @@ export function MainView({ windowManager, powered, soundFx, playSound, views, on
           ]}
         />
 
-        <StripSlider
+        <CustomSlider
           x={198}
           y={66}
           img={I["seek.png"]}

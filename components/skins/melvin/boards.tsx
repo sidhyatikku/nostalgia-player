@@ -5,13 +5,21 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { usePlayer } from "@/contexts/player-context"
-import { useEqualizer } from "@/components/wmp/equalizer"
+import { useEqualizer, writeGains } from "@/components/wmp/equalizer"
 import { Layer } from "@/components/wmp/layer"
 import { PlaylistControl } from "@/components/wmp/playlist"
+import { SkinText } from "@/components/wmp/skin-text"
+import { WmpSlider } from "@/components/wmp/sliders"
 import { assets } from "./assets.gen"
-import { HoverText, WmpSlider, writeGains } from "./extras"
 
 const I = assets.images
+
+/**
+ * This port's <slider>s: unrounded positions with the thumb's left edge rounded, centred by the
+ * plain thumb image's size; background and foreground drawn once, the foreground revealed in
+ * place from the left (slide="false").
+ */
+export const SLIDER = { snap: "edge", thumbSize: "base", tiled: false, slide: false } as const
 
 type Gaze = { onHover: () => void; onLeave: () => void }
 
@@ -60,6 +68,7 @@ export function EqBoard({ onHover, onLeave }: Gaze) {
   }, [tone])
 
   const slider = (y: number, borderSize: number) => ({
+    ...SLIDER,
     x: 10,
     y,
     w: 100,
@@ -73,7 +82,7 @@ export function EqBoard({ onHover, onLeave }: Gaze) {
     onLeave,
   })
   const label = (y: number, value: string) => (
-    <HoverText y={y} w={120} value={value} sizePt={7} bold color="#000000" align="center" onHover={onHover} onLeave={onLeave} />
+    <SkinText y={y} w={120} value={value} sizePt={7} bold color="#000000" align="center" onHover={onHover} onLeave={onLeave} />
   )
 
   return (
@@ -99,7 +108,7 @@ export function EqBoard({ onHover, onLeave }: Gaze) {
         tooltip="Bass"
       />
       {label(34, "Bass")}
-      <HoverText
+      <SkinText
         y={114}
         w={120}
         value="RESET"

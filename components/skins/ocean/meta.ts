@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Ocean",
   author: "Saltmine, LLC",
   year: 2000,
-  preview: { src: "/skins/ocean/background_center.bmp.png", w: 320, h: 285 },
-  main: { w: 960, h: 439 },
+  // Composed from the skin's parts with all three drawers out.
+  preview: { src: "/previews/ocean.png", w: 790, h: 439 },
+  main: { w: 790, h: 439 },
 }

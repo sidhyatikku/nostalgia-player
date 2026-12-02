@@ -1,0 +1,168 @@
+<THEME title="Main Street" author="ess-vid of SkinWerkz" copyright="©2000 ess-vid">
+	<VIEW id="normal" backgroundcolor="none" width="516" height="496" titleBar="false" resizable="false" scriptFile="mst.js;res://wmploc.dll/RT_TEXT/#132;" onLoad="Init();">
+		<player PlayState_onchange="VidVis();" />
+		<SUBVIEW id="nmmain" left="0" top="283" backgroundImage="nmmainbg.bmp" visible="true">
+			<BUTTONGROUP mappingImage="nmmainbutmap.bmp" image="nmmainbutup.bmp" downImage="nmmainbutdown.bmp" disabledImage="nmmainbutoff.bmp" left="0" top="0" tranparencyColor="#FF00FF">
+		<!-- Control Buttons -->
+				<PLAYELEMENT mappingColor="#000000" />
+				<PAUSEELEMENT mappingColor="#000001" />
+				<STOPELEMENT mappingColor="#000002" />
+				<PREVELEMENT mappingColor="#000003" />
+				<REWELEMENT mappingColor="#000004" />
+				<FFWDELEMENT mappingColor="#000005" />
+				<NEXTELEMENT mappingColor="#000006" />
+				<BUTTONELEMENT upToolTip="Load" mappingColor="#000007" onClick="JScript:var temp=theme.openDialog('FILE_OPEN','FILES_ALL'); if(temp) player.URL=temp;" />
+				<BUTTONELEMENT mappingColor="#000008" sticky="true" upToolTip="Activate Shuffle Mode" downToolTip="Deactivate Shuffle Mode" down="jscript:player.settings.getMode('shuffle');" onclick="player.settings.setMode('shuffle',down);" />
+				<BUTTONELEMENT mappingColor="#000009" sticky="true" upToolTip="Activate Loop Mode" downToolTip="Deactivate Loop Mode" down="jscript:player.settings.getMode('loop');" onclick="player.settings.setMode('loop',down);" />
+				<BUTTONELEMENT mappingColor="#00000A" sticky="true" upToolTip="Mute" downToolTip="Sound" down="wmpprop:player.settings.mute" onclick="player.settings.mute=down;" />
+		<!-- Program Buttons -->
+				<BUTTONELEMENT mappingColor="#00000B" upToolTip="Close" onClick="view.close();" />
+				<BUTTONELEMENT mappingColor="#00000C" upToolTip="Switch to Slim Mode" onclick="jscript:theme.currentViewID='slim'" />
+				<BUTTONELEMENT mappingColor="#00000D" upToolTip="Switch to Mini Mode" onclick="jscript:theme.currentViewID='mini'" />
+				<BUTTONELEMENT mappingColor="#00000E" upToolTip="Switch to Full Mode" onClick="view.returnToMediaCenter();" />
+				<BUTTONELEMENT mappingColor="#00000F" upToolTip="Minimize" onClick="view.minimize();" />
+		<!-- Toggle Buttons -->
+				<BUTTONELEMENT mappingColor="#000010" upToolTip="Show Splash Screen" onclick="splash.visible='true';" />
+				<BUTTONELEMENT mappingColor="#000011" upToolTip="Show Playlist" downToolTip="Hide Playlist" sticky="true" down="false; jscript:pl.visible='true'" onclick="pl.visible=down;" />
+				<BUTTONELEMENT mappingColor="#000012" upToolTip="Show Equalizer" downToolTip="Hide Equalizer" sticky="true" down="false; jscript:eqwin.visible='true'" onclick="eqwin.visible=down;" />
+				<BUTTONELEMENT id="vm" mappingColor="#000013" upToolTip="Get More Windows Media Player Skins" onclick="player.launchURL('http://www.deskmod.com/')" />
+			</BUTTONGROUP>
+		<!-- Track Box -->
+			<TEXT id="Trackbox" toolTip="wmpprop:player.currentmedia.name" top="23" left="37" width="199" height="18" value="wmpprop:player.currentmedia.name" foregroundColor="#FFFFFF" fontStyle="bold" />
+			<TEXT id="TrackboxPos" toolTip="wmpprop:player.controls.currentPositionString" top="22" left="236" width="30" height="9" value="wmpprop:player.controls.currentPositionString" foregroundColor="#FFFFFF" fontSize="7" justification="right" />
+			<TEXT id="TrackboxTime" toolTip="wmpprop:player.currentmedia.durationString" top="31" left="236" width="30" height="9" value="wmpprop:player.currentmedia.durationString" foregroundColor="#FFFFFF" fontSize="7" justification="right" />
+		<!-- slides -->
+			<slider toolTip="Seek" left="63" top="47" width="207" height="20" direction="Horizontal" thumbImage="nmslidea1.bmp" thumbDownImage="nmslidea2.bmp" borderSize="4" min="0" max="wmpprop:player.currentmedia.duration" value="wmpprop:player.Controls.currentPosition" onDragEnd="player.controls.currentposition=value;" />
+			<slider left="53" top="72" width="77" height="20" toolTip="Volume" direction="horizontal" slide="false" min="0" max="100" borderSize="4" thumbImage="nmslidea1.bmp" thumbDownImage="nmslidea2.bmp" value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;" />
+			<slider toolTip="Balance" left="220" top="72" width="50" height="20" min="-100" max="100" borderSize="4" thumbImage="nmslidea1.bmp" value="wmpprop:player.settings.balance" value_onchange="player.settings.balance=value;" />
+		</SUBVIEW>
+		<SUBVIEW id="splash" left="35" top="277" zIndex="5" backgroundImage="nmsplash.bmp" visible="false">
+			<BUTTONGROUP mappingImage="nmsplashbutmap.bmp" image="nmsplashbutup.bmp" downImage="nmsplashbutdown.bmp" left="0" top="0" transparancyColor="#FF00FF">
+				<BUTTONELEMENT mappingColor="#FF0000" upToolTip="Close this splash screen" onclick="splash.visible='false';" />
+				<BUTTONELEMENT mappingColor="#FFFF00" upToolTip="Main Street" onDblClick="player.launchURL('http://lowendmac.net/pb2/g3series2.shtml')"/> 
+				<BUTTONELEMENT mappingColor="#00FF00" upToolTip="Email ess-vid" onClick="player.launchURL('mailto:ess-vid@cleffie.net')"/> 
+				<BUTTONELEMENT mappingColor="#0000FF" upToolTip="Visit CleffieNET" onClick="player.launchURL('http://www.cleffie.net/')"/> 
+			</BUTTONGROUP>
+			<BUTTON left="60" top="22" image="babut.bmp" hoverImage="babuta.bmp"  upToolTip="Visit ByteAudio" onclick="player.launchURL('http://www.byteaudio.com/')" transparencyColor="#FF00FF" />
+		</SUBVIEW>
+		<SUBVIEW id="pl" left="0" top="404" zIndex="1" backgroundImage="nmplbg.bmp" visible="false">
+			<playlist left="5" top="3" width="326" height="84" backgroundcolor="#000000" foregroundcolor="#FFFFFF" itemPlayingColor="#E89A00" disabledItemColor="#808080" columnsVisible="false" columns="author=Artist;name=Name;Duration=Time" dropDownVisible="true" playlistItemsVisible="true" />
+		</SUBVIEW>
+		<SUBVIEW id="eqwin" left="335" top="283" zIndex="3" backgroundImage="nmeqbg.bmp" visible="false">
+			<EQUALIZERSETTINGS id="eq" enable="true" />
+			<SLIDER id="eq1" borderSize="3" left="1" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical" />
+			<SLIDER id="eq2" borderSize="3" left="16" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" />
+			<SLIDER id="eq3" borderSize="3" left="31" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" />
+			<SLIDER id="eq4" borderSize="3" left="46" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" />
+			<SLIDER id="eq5" borderSize="3" left="61" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" />
+			<SLIDER id="eq6" borderSize="3" left="76" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" />
+			<SLIDER id="eq7" borderSize="3" left="91" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" />
+			<SLIDER id="eq8" borderSize="3" left="106" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" />
+			<SLIDER id="eq9" borderSize="3" left="121" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" />
+			<SLIDER id="eq10" borderSize="3" left="136" top="5" width="10" height="112" toolTip="Equalizer Adjustment" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-14" max="14" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" />
+			<BUTTON left="150" top="4" image="resetbutup.bmp" downImage="resetbutdown.bmp" upToolTip="Reset equalizer to default settings" onClick="eq.reset();" />
+		</SUBVIEW>
+		<SUBVIEW id="vid" left="0" top="0" zIndex="2" backgroundImage="nmvidbg.bmp" visible="true">
+			<EFFECTS id="bigvis" top="55" left="8" zIndex="4" width="320" height="240" currentEffectType="jscript:mediacenter.effectType;" currentPreset="jscript:mediacenter.effectPreset;" visible="false" />
+			<VIDEO id="video" windowless="true" top="55" left="8" zIndex="3" width="320" height="240" backgroundColor="#000000" visible="false" visible_onchange="vidmodebut()" />
+			<BUTTONGROUP mappingImage="nmvidbutmap.bmp" image="nmvidbutup.bmp" downImage="nmvidbutdown.bmp" disabledImage="nmvidbutoff.bmp" left="0" top="0" tranparencyColor="#FF00FF">
+		<!-- Program Buttons -->
+				<BUTTONELEMENT mappingColor="#000000" upToolTip="Close" onClick="view.close();" />
+				<BUTTONELEMENT id="nmsm" mappingColor="#000001" upToolTip="Switch to Slim Mode" onclick="jscript:theme.currentViewID='slim'" />
+				<BUTTONELEMENT id="nmmm" mappingColor="#000002" upToolTip="Switch to Mini Mode" onclick="jscript:theme.currentViewID='mini'" />
+				<BUTTONELEMENT mappingColor="#000003" upToolTip="Switch to Full Mode" onClick="view.returnToMediaCenter();" />
+				<BUTTONELEMENT mappingColor="#000004" upToolTip="Minimize" onClick="view.minimize();" />
+				<BUTTONELEMENT mappingColor="#000009" upToolTip="Reset Video Settings To Default" onClick="vidadj.reset();" />
+		<!-- Toggle Buttons -->
+				<BUTTONELEMENT id="brib" mappingColor="#000005" upToolTip="Show Video Brightness Adjust" downToolTip="Hide Video Brightness Adjust" sticky="true" down="false; jscript:bri.visible='true'" onclick="bri.visible=down;" />
+				<BUTTONELEMENT id="conb" mappingColor="#000006" upToolTip="Show Video Contrast Adjust" downToolTip="Hide Video Contrast Adjust" sticky="true" down="false; jscript:con.visible='true'" onclick="con.visible=down;" />
+				<BUTTONELEMENT id="hueb" mappingColor="#000007" upToolTip="Show Video Hue Adjust" downToolTip="Hide Video Hue Adjust" sticky="true" down="false; jscript:hue.visible='true'" onclick="hue.visible=down;" />
+				<BUTTONELEMENT id="satb" mappingColor="#000008" upToolTip="Show Video Saturation Adjust" downToolTip="Hide Video Saturation Adjust" sticky="true" down="false; jscript:sat.visible='true'" onclick="sat.visible=down;" />
+				<BUTTONELEMENT id="visswitchb" mappingColor="#00000A" upToolTip="Show Visualization Selector" downToolTip="Hide Visualization Selector" sticky="true" down="false; jscript:visswitch.visible='true'" onclick="visswitch.visible=down;" />
+			</BUTTONGROUP>
+			<VIDEOSETTINGS id="vidadj" enable="true" />
+			<SUBVIEW id="bri" left="5" top="50" zIndex="8"backgroundImage="vidadjbg.bmp" visible="false">
+			<SLIDER id="vs1" borderSize="3" left="5" top="5" width="10" height="95" toolTip="Video Brightness Adjust" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-127" max="127" value="wmpprop:vidadj.brightness" value_onchange="vidadj.brightness=value;" direction="vertical" />
+			</SUBVIEW>
+			<SUBVIEW id="con" left="29" top="50" zIndex="8"backgroundImage="vidadjbg.bmp" visible="false">
+			<SLIDER id="vs2" borderSize="3" left="5" top="5" width="10" height="95" toolTip="Video Contrast Adjust" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-127" max="127" value="wmpprop:vidadj.contrast" value_onchange="vidadj.contrast=value;" direction="vertical" />
+			</SUBVIEW>
+			<SUBVIEW id="hue" left="53" top="50" zIndex="8"backgroundImage="vidadjbg.bmp" visible="false">
+			<SLIDER id="vs3" borderSize="3" left="5" top="5" width="10" height="95" toolTip="Video Hue Adjust" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-127" max="127" value="wmpprop:vidadj.hue" value_onchange="vidadj.hue=value;" direction="vertical" />
+			</SUBVIEW>
+			<SUBVIEW id="sat" left="77" top="50" zIndex="8"backgroundImage="vidadjbg.bmp" visible="false">
+			<SLIDER id="vs4" borderSize="3" left="5" top="5" width="10" height="95" toolTip="Video Saturation Adjust" thumbImage="nmslideb1.bmp" thumbDownImage="nmslideb2.bmp" min="-127" max="127" value="wmpprop:vidadj.saturation" value_onchange="vidadj.saturation=value;" direction="vertical" />
+			</SUBVIEW>
+			<SUBVIEW id="visswitch" left="133" top="22" zIndex="4" backgroundImage="nmvisbg.bmp" visible="false">
+				<BUTTONGROUP mappingImage="vsbutmap.bmp" image="vsbutup.bmp" downImage="vsbutdown.bmp" disabledImage="vsbutoff.bmp" left="133" top="3" tranparencyColor="#FF00FF">
+					<BUTTONELEMENT mappingColor="#000000" upToolTip="Previous Visualization" onClick="bigvis.previous();" />
+					<BUTTONELEMENT mappingColor="#FFFFFF" upToolTip="Next Visualization" onClick="bigvis.next();" />
+				</BUTTONGROUP>
+				<TEXT left="7" top="4" width="119" height="20" value="wmpprop:bigvis.currentPresetTitle" foregroundColor="#FFFFFF" />
+			</SUBVIEW>
+		</SUBVIEW>
+	</VIEW>
+	<VIEW id="mini" backgroundcolor="none" width="214" height="49" titleBar="false" resizable="false" scriptFile="mst.js;res://wmploc.dll/RT_TEXT/#132;" onLoad="VidSwitch();">
+		<player PlayState_onchange="VidSwitch();" />
+		<SUBVIEW left="27" top="0" backgroundImage="mmmainbg.bmp" visible="true">
+			<BUTTONGROUP mappingImage="mmmainbutmap.bmp" image="mmmainbutup.bmp" downImage="mmmainbutdown.bmp" disabledImage="mmmainbutoff.bmp" left="0" top="0" tranparencyColor="#FF00FF">
+		<!-- Control Buttons -->
+				<PLAYELEMENT mappingColor="#000000" />
+				<PAUSEELEMENT mappingColor="#000001" />
+				<STOPELEMENT mappingColor="#000002" />
+				<PREVELEMENT mappingColor="#000003" />
+				<NEXTELEMENT mappingColor="#000004" />
+				<BUTTONELEMENT upToolTip="Load" mappingColor="#000005" onClick="JScript:var temp=theme.openDialog('FILE_OPEN','FILES_ALL'); if(temp) player.URL=temp;" />
+				<BUTTONELEMENT mappingColor="#000006" sticky="true" upToolTip="Activate Shuffle Mode" downToolTip="Deactivate Shuffle Mode" down="jscript:player.settings.getMode('shuffle');" onclick="player.settings.setMode('shuffle',down);" />
+				<BUTTONELEMENT mappingColor="#000007" sticky="true" upToolTip="Activate Loop Mode" downToolTip="Deactivate Loop Mode" down="jscript:player.settings.getMode('loop');" onclick="player.settings.setMode('loop',down);" />
+		<!-- Program Buttons -->
+				<BUTTONELEMENT mappingColor="#000008" upToolTip="Close" onClick="view.close();" />
+				<BUTTONELEMENT mappingColor="#000009" upToolTip="Switch to Full Mode" onClick="view.returnToMediaCenter();" />
+				<BUTTONELEMENT mappingColor="#00000A" upToolTip="Minimize" onClick="view.minimize();" />
+				<BUTTONELEMENT mappingColor="#00000B" upToolTip="Switch to Slim Mode" onclick="jscript:theme.currentViewID='slim'" />
+				<BUTTONELEMENT mappingColor="#00000C" upToolTip="Switch to Normal Mode" onclick="jscript:theme.currentViewID='normal'" />
+		<!-- Toggle Buttons -->
+				<BUTTONELEMENT mappingColor="#00000D" upToolTip="Show Volume Adjust" downToolTip="Hide Volume Adjust" sticky="true" down="false; jscript:vol.visible='true'" onclick="vol.visible=down;" />
+				<BUTTONELEMENT mappingColor="#00000E" upToolTip="Show Visualization" downToolTip="Hide Visualization" sticky="true" down="false; jscript:vis.visible='true'" onclick="vis.visible=down;" />
+			</BUTTONGROUP>
+		</SUBVIEW>
+		<SUBVIEW id="vol" left="0" top="0" backgroundImage="mmvolbg.bmp" visible="false">
+			<slider left="7" top="14" width="13" height="28" toolTip="Volume" direction="vertical" slide="false" min="0" max="100" borderSize="3" thumbImage="mmslide1.bmp" thumbDownImage="mmslide2.bmp" value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;" />
+		</SUBVIEW>
+
+		<SUBVIEW id="vis" left="165" top="0" backgroundImage="mmvisbg.bmp" visible="false">
+			<EFFECTS id="litvis" top="5" left="5" width="39" height="39" onClick="JScript:litvis.next();" currentEffectType="jscript:mediacenter.effectType;" currentPreset="jscript:mediacenter.effectPreset;" />
+		</SUBVIEW>
+	</VIEW>
+	<VIEW id="slim" backgroundcolor="none" width="292" height="36" titleBar="false" resizable="false" scriptFile="mst.js;res://wmploc.dll/RT_TEXT/#132;" onLoad="VidSwitch();">
+		<player PlayState_onchange="VidSwitch();" OpenState_onchange="VidOpen();" />
+		<SUBVIEW left="0" top="0" backgroundImage="smmainbg.bmp" visible="true">
+			<BUTTONGROUP mappingImage="smmainbutmap.bmp" image="smmainbutup.bmp" downImage="smmainbutdown.bmp" disabledImage="smmainbutoff.bmp" left="0" top="0" tranparencyColor="#FF00FF">
+		<!-- Control Buttons -->
+				<PLAYELEMENT mappingColor="#000000" />
+				<PAUSEELEMENT mappingColor="#000001" />
+				<STOPELEMENT mappingColor="#000002" />
+				<PREVELEMENT mappingColor="#000003" />
+				<REWELEMENT mappingColor="#000004" />
+				<FFWDELEMENT mappingColor="#000005" />
+				<NEXTELEMENT mappingColor="#000006" />
+				<BUTTONELEMENT upToolTip="Load" mappingColor="#000007" onClick="JScript:var temp=theme.openDialog('FILE_OPEN','FILES_ALL'); if(temp) player.URL=temp;" />
+				<BUTTONELEMENT mappingColor="#000008" sticky="true" upToolTip="Activate Shuffle Mode" downToolTip="Deactivate Shuffle Mode" down="jscript:player.settings.getMode('shuffle');" onclick="player.settings.setMode('shuffle',down);" />
+				<BUTTONELEMENT mappingColor="#000009" sticky="true" upToolTip="Activate Loop Mode" downToolTip="Deactivate Loop Mode" down="jscript:player.settings.getMode('loop');" onclick="player.settings.setMode('loop',down);" />
+		<!-- Program Buttons -->
+				<BUTTONELEMENT mappingColor="#00000A" upToolTip="Close" onClick="view.close();" />
+				<BUTTONELEMENT mappingColor="#00000D" upToolTip="Switch to Full Mode" onClick="view.returnToMediaCenter();" />
+				<BUTTONELEMENT mappingColor="#00000E" upToolTip="Minimize" onClick="view.minimize();" />
+				<BUTTONELEMENT mappingColor="#00000B" upToolTip="Switch to Normal Mode" onclick="jscript:theme.currentViewID='normal'" />
+				<BUTTONELEMENT mappingColor="#00000C" upToolTip="Switch to Mini Mode" onclick="jscript:theme.currentViewID='mini'" />
+		<!-- Toggle Button -->
+				<BUTTONELEMENT mappingColor="#00000F" upToolTip="Show Track Display" downToolTip="Hide Track Display" sticky="true" down="false; jscript:tb.visible='true'" onclick="tb.visible=down;" />
+			</BUTTONGROUP>
+		<!-- slides -->
+			<slider toolTip="Seek" left="176" top="3" width="30" height="12" direction="Horizontal" thumbImage="smslide.bmp" borderSize="1" min="0" max="wmpprop:player.currentmedia.duration" value="wmpprop:player.Controls.currentPosition" onDragEnd="player.controls.currentposition=value;" />
+		</SUBVIEW>
+		<SUBVIEW id="tb" left="0" top="18" backgroundImage="smtrackbg.bmp" visible="false">
+			<TEXT id="Trackbox" toolTip="wmpprop:player.currentmedia.name" top="3" left="5" width="286" height="12" value="wmpprop:player.currentmedia.name" foregroundColor="#FFFFFF" fontStyle="bold" fontSize="7" />
+		</SUBVIEW>
+	</VIEW>
+</THEME>

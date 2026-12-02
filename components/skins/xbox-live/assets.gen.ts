@@ -7,6 +7,7 @@ export type ImageName = "c_back.jpg" | "c_link_1_hov.png" | "c_link_1_no.png" | 
 export type MapName = "c_nav_map.png" | "c_web_map.png" | "m_set_map.png"
 export type PositionName = "seek_map.png" | "vol_map.png"
 export type SoundName = "button.wav" | "intro.wav" | "live.wav" | "shutter.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "xbox-live",
   "title": "Xbox: Live Remix",
@@ -1778,5 +1781,6 @@ export const assets: {
       "src": "/skins/xbox-live/shutter.wav",
       "durationMs": 2062
     }
-  }
+  },
+  "cursors": {}
 }

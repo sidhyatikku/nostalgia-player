@@ -1,10 +1,13 @@
 "use client"
 
-// Stand-ins for WMP's built-in visualizations. The YouTube player gives no access to audio
-// samples, so a synthetic spectrum/waveform (beat-pulsed, smoothed noise) drives them.
+// Stand-ins for WMP's built-in visualizations, driven by the music: the player's spectrum and
+// waveform from Web Audio (audio-engine.ts). Before the audio is routed (no gesture yet) or
+// without Web Audio, a synthetic spectrum/waveform (beat-pulsed, smoothed noise) stands in.
 
 import { useEffect, useRef } from "react"
-import { usePref } from "./prefs"
+import { readSpectrum, readWaveform } from "./audio-engine"
+import { savePref, usePref } from "./prefs"
+import { track } from "@/lib/analytics"
 
 export const VIS_PRESETS = [
   { effect: "Bars and Waves", preset: "Bars" },
@@ -22,15 +25,28 @@ export function useVisPreset() {
   return {
     index,
     current: VIS_PRESETS[index],
-    next: () => set(String((index + 1) % VIS_PRESETS.length)),
-    previous: () => set(String((index - 1 + VIS_PRESETS.length) % VIS_PRESETS.length)),
+    next: () => {
+      const i = (index + 1) % VIS_PRESETS.length
+      track("vis_preset", { preset: `${VIS_PRESETS[i].effect}: ${VIS_PRESETS[i].preset}` })
+      set(String(i))
+    },
+    previous: () => {
+      const i = (index - 1 + VIS_PRESETS.length) % VIS_PRESETS.length
+      track("vis_preset", { preset: `${VIS_PRESETS[i].effect}: ${VIS_PRESETS[i].preset}` })
+      set(String(i))
+    },
+    /** mediacenter.effectPreset = i (stored as given; reads wrap it into range). */
+    set: (i: number) => set(String(i)),
   }
 }
+
+/** mediacenter.effectPreset = i, outside a component (the store behind useVisPreset). */
+export const setVisPreset = (index: number) => savePref("_global", "effectPreset", String(index))
 
 const BANDS = 64
 const SAMPLES = 256
 
-/** Synthetic audio frame. `energy` ramps 0..1 with play state. */
+/** Synthetic audio frame (the fallback). `energy` ramps 0..1 with play state. */
 function synth(t: number, energy: number, spectrum: Float32Array, wave: Float32Array, seed: Float32Array) {
   const beat = (t * 2.05) % 1 // ~123 bpm
   const kick = Math.pow(Math.max(0, 1 - beat * 3.2), 2)
@@ -78,6 +94,7 @@ export function Visualizer({ w, h, preset, playing, background = "#000" }: Visua
     const spectrum = new Float32Array(BANDS)
     const peaks = new Float32Array(BANDS)
     const wave = new Float32Array(SAMPLES)
+    const raw = new Float32Array(BANDS)
     const seed = new Float32Array(BANDS).map(() => Math.random())
     let energy = 0
     let raf = 0
@@ -88,7 +105,10 @@ export function Visualizer({ w, h, preset, playing, background = "#000" }: Visua
     const frame = (now: number) => {
       const t = (now - start) / 1000
       energy += ((playingRef.current ? 1 : 0) - energy) * 0.06
-      synth(t, energy, spectrum, wave, seed)
+      if (readSpectrum(raw) && readWaveform(wave)) {
+        // The real thing: levels jump up and fall back a little slower.
+        for (let i = 0; i < BANDS; i++) spectrum[i] += (raw[i] - spectrum[i]) * (raw[i] > spectrum[i] ? 0.6 : 0.22)
+      } else synth(t, energy, spectrum, wave, seed)
       const name = VIS_PRESETS[preset]?.preset
 
       if (name === "Bars") {

@@ -35,6 +35,12 @@ export function loadPref(skin: string, key: string, fallback: string): string {
   return read(storageKey(skin, key)) ?? fallback
 }
 
+/** Calls `fn` after any preference is saved (for code outside React). Returns an unsubscribe. */
+export function subscribePrefs(fn: () => void): () => void {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+
 /** A persisted string preference for one skin. */
 export function usePref(skin: string, key: string, fallback: string): [string, (v: string) => void] {
   const value = useSyncExternalStore(

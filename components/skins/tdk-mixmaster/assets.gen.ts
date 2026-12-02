@@ -147,7 +147,7 @@ export const assets: {
       "loop": 1
     },
     "info_bg.jpg": {
-      "src": "/skins/tdk-mixmaster/info_bg.jpg.png",
+      "src": "/skins/tdk-mixmaster/info_bg.jpg",
       "w": 157,
       "h": 297
     },
@@ -297,7 +297,7 @@ export const assets: {
       "h": 15
     },
     "main_bg.jpg": {
-      "src": "/skins/tdk-mixmaster/main_bg.jpg.png",
+      "src": "/skins/tdk-mixmaster/main_bg.jpg",
       "w": 420,
       "h": 420
     },

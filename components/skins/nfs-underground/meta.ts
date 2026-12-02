@@ -4,7 +4,7 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "nfs-underground",
   title: "Need for Speed Underground",
-  author: "TheSkinsFactory",
+  author: "TheSkinsFactory for Electronic Arts",
   year: 2003,
   preview: { src: "/skins/nfs-underground/preview.png", w: 400, h: 400 },
   main: { w: 300, h: 298 },

@@ -201,3 +201,39 @@ No key handlers, click sequences, timers, random behaviour or preferences. Hidde
 * Fake visualizer must render into a 103×75 canvas masked by the circular socket.
 * Shared `mediacenter` store across skins (cerulean writes it live).
 * **Library browsing (Artist → Album → Song)**: the Playlist pane in the pop-up screen (172×120 periwinkle, drop-down visible) — use the drop-down as an Artist/Album breadcrumb and the list for songs. The rise/widen animation makes it feel like a "library monitor"; the screen could even be made taller for the library since nothing else occupies the space above the head.
+
+## Port notes
+
+Hand-ported to `components/skins/cerulean/` (2026-12-01): `index.tsx` (window), `main-view.tsx` (the view and cerulean.js, function for function), `extras.tsx` (local kit gaps).
+
+Album window: `album-view.tsx`, the skull screen's frame (screen_left's rounded corner and rim, a row of its side and a column of screen_middle's top, stretched and mirrored for the right side and the bottom, which the brow always hid) around the periwinkle face, with screen_right's close button; 300x290, resizable, right of the face (under it on phones), opened by clicking the "Artist -- Title" text on the seek pill, which is no longer passThrough, so its line no longer seeks (the rest of the pill does).
+
+**Ported**
+- The pop-up screen, as the script's chain of `onEndMove` handlers: `OpenScreen` → the small screen rises 145 → 0 (300 ms) → `SmallScrEndMove` swaps in the three pieces and widens them (left 42 → 11, right 119 → 150, 150 ms) → `ScreenEndMove` shows the pane. `CloseScreen` reverses it: the pane goes at once, the pieces narrow, the small screen comes back and sinks to 146 (one pixel lower than it started). Screens sit above the skull dome and below the seek pill and face, so they come out from behind the brow.
+- Duplicate attributes: the three pieces start at their last (opened) positions, so the first open has no visible widening, only the 150 ms zero-distance move before the pane appears, as in WMP.
+- Panes: audio (Bass / Treble tilt EQ, built-in balance and volume with gold pressed thumbs, underlined reset) and playlist. The playlist renders above the screen pieces (WMP drew it as a child window). Audio / Playlist buttons open the screen on their pane, switch panes instantly while it's up, or close it when their pane is showing.
+- Monocle: the visualization (103×75) behind the face, seen through the round socket; click = previous preset, the asterisk = next preset (tooltip "Change visualization", set by `EndVideo()` at load). The preset is the app-wide one, as the original's two-way mediacenter binding made it.
+- Seek pill: dark rim filled up to the yellow needle, "Artist -- Title" (marquee only when it overflows, 1 px / 50 ms) or the status, elapsed time on the right; the texts are passThrough so drags reach the slider.
+- Mapped transport whose disabled buttons vanish (transport_04dis is plain face texture) and lose their tooltips; "- x" on top of everything; return to full mode on the chin.
+
+**Easter eggs / hidden behaviours implemented**
+1. The screen rising out of the skull and widening, with the first-open quirk from the duplicate attributes.
+2. Vanishing transport buttons (e.g. pause and stop disappear while stopped).
+3. Monocle click = previous visualization, asterisk = next.
+4. The small screen drifting to top 146 after the first close.
+
+**Deviations**
+- No video pane. The "living cyborg eye" (the brass mechanical eye that shows instead of the visualization while a video plays, ripples through vis_area_animated.gif on hover and reopens the video screen on click) depends on video, so it can't be reached: bEye is in place under the visualization but stays covered and disabled.
+- Moves end on timers, and a piece made visible is committed before it moves (otherwise the browser would skip the slide); WMP did both natively.
+- The playlist shows the kit's header and footer rows; columns are Title and Length.
+- `preview.png` is composed from the skin's parts with the screen raised and the brass eye in the socket (the eye only showed during video in WMP). Re-running the importer wipes `public/skins/cerulean/`.
+
+**Not verified**: slide smoothness in a visible tab (the test pane was hidden; the sequence and end positions were checked through the DOM).
+
+### Kit migration
+
+Phase 2 (2026-12-01): `extras.tsx` is gone.
+- `useMover` / `showNow` → kit `components/wmp/motion` (end events on timers, zero-distance moves included). The old mover cleared its timer on unmount; the kit's ignores it once unmounted (same in production).
+- `FillSlider` → kit `WmpSlider` with `thumbSize="base" tiled={false} slide={false}` (the `SLIDER` preset in `main-view.tsx`); `step`, pressed thumbs and the seek pill's revealed rim unchanged.
+- `writeGains` → kit `writeGains` (`components/wmp/equalizer`).
+- Verified in the browser: the open sequence (pane after ~450 ms: rise, then the zero-distance widen), the close sequence (pieces narrow and hide, the small screen sinks to 146), treble drag (all ten bands tilted, the normal thumb back after release), the seek rim at 0, no console errors.

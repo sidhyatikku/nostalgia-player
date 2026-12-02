@@ -8,7 +8,14 @@ type ImageButtonProps = {
   x?: number
   y?: number
   z?: number
-  img: SkinImage
+  /**
+   * Normal image. WMP draws nothing for a button without one (its art is part of the background,
+   * only hover / down / disabled images show); its size is then `w` x `h`, else 192 x 192.
+   */
+  img?: SkinImage
+  /** Hit area size of an image-less button (WMP's default is 192 x 192). */
+  w?: number
+  h?: number
   hover?: SkinImage
   down?: SkinImage
   hoverDown?: SkinImage
@@ -23,6 +30,8 @@ type ImageButtonProps = {
   onClick?: () => void
   onHover?: () => void
   onLeave?: () => void
+  /** WMP tabStop (default true). false keeps the button out of the Tab order. */
+  tabStop?: boolean
 }
 
 /** WMP <button>: image with hover / pressed / disabled states. */
@@ -31,6 +40,8 @@ export function ImageButton({
   y = 0,
   z,
   img,
+  w,
+  h,
   hover,
   down,
   hoverDown,
@@ -43,6 +54,7 @@ export function ImageButton({
   onClick,
   onHover,
   onLeave,
+  tabStop = true,
 }: ImageButtonProps) {
   const [hovered, setHovered] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -51,7 +63,7 @@ export function ImageButton({
   if (!visible) return null
   // WMP: disabled buttons let clicks through.
   const active = enabled
-  let shown: SkinImage = img
+  let shown: SkinImage | undefined = img
   if (!active) shown = disabledImg ?? img
   else if (pressed || isDown) shown = (hovered && hoverDown) || down || img
   else if (hovered) shown = hover ?? img
@@ -64,7 +76,7 @@ export function ImageButton({
   return (
     <div
       role="button"
-      tabIndex={active ? 0 : -1}
+      tabIndex={active && tabStop ? 0 : -1}
       aria-label={title}
       aria-pressed={isDown || undefined}
       aria-disabled={!active || undefined}
@@ -101,13 +113,13 @@ export function ImageButton({
         left: x,
         top: y,
         zIndex: z,
-        width: img.w,
-        height: img.h,
+        width: img?.w ?? w ?? 192,
+        height: img?.h ?? h ?? 192,
         cursor: active ? "pointer" : undefined,
         pointerEvents: active ? "auto" : "none",
       }}
     >
-      <Picture key={shown === hover ? `h${hoverCount}` : shown.src} img={shown} />
+      {shown && <Picture key={shown === hover ? `h${hoverCount}` : shown.src} img={shown} />}
     </div>
   )
 }

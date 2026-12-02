@@ -9,9 +9,8 @@
 import type { ReactNode } from "react"
 import { ImageButton } from "@/components/wmp/image-button"
 import { Layer } from "@/components/wmp/layer"
-import type { WindowApi } from "@/components/wmp/window"
+import { DragRing, type WindowApi } from "@/components/wmp/window"
 import { assets } from "./assets.gen"
-import { DragRing } from "./extras"
 
 const I = assets.images
 

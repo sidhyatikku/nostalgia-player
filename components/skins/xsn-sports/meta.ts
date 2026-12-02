@@ -7,5 +7,5 @@ export const meta: SkinMeta = {
   author: "TheSkinsFactory",
   year: 2003,
   preview: { src: "/skins/xsn-sports/preview.png", w: 399, h: 269 },
-  main: { w: 379, h: 288 },
+  main: { w: 409, h: 277 },
 }

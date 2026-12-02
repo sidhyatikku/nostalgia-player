@@ -364,3 +364,67 @@ This skin has **no library pane**: plView is a bare playlist with WMP's dropdown
 - **(b)** Reuse **infoView's menu UI**: its black panel with spaced uppercase menu items and NEXT/PREVIOUS/RETURN TO MENU navigation suits a drill-down (ARTISTS • → ALBUMS • → SONGS •).
 
 Option (a) is the lower-friction choice.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/alienware-teleport/` (December 2026): `index.tsx` (windows, prefs, sounds, late loading), `main-view.tsx` (shutter, coolant, controls, morphing LCD), `side-views.tsx` (shared bezel, playlist, visualization, equalizer), `info-view.tsx` (About Alienware).
+
+Album window: the visualization window's white bezel, close button and ◀ ▶ pair, which flip between the info page and the zoomed cover (`side-views.tsx` `AlbumView`), 389×300 (min 300×247) left of the disc (where the closed-by-default EQ also opens), opened by clicking the disc's scrolling metadata. That text's click area is cut to its line (13 px of WMP's 30, which lay over the logo button), so it takes only the logo image's top 4 rows. The open state is the shared `useAlbumWindow()` setting (open by default, also flipped by the stage's album button); on phones the window comes first in the one-side-window-at-a-time order.
+
+### What was ported
+
+- **mainView**: `introStart()` / `toggleShutter()` statement for statement, both button quadrants, the split transport groups with the pause overlay, the volume arc (31 frames) with the mute button in its hole, the vertical 60-frame seek strip, the morphing logo / info button, scrolling metadata, the coolant chamber with `onChangeMainPlayerState()` (colon and coolant fades, the hidden switch), and `drawSeekDigits()` with the segment-morph digit GIFs.
+- **plView**: bezel, shuffle / repeat buttons that swap to their `_on` image sets (`toggleShuffle` / `toggleRepeat`), and `PlaylistControl` in `plFrame` with the `onLoadPl()` colours (white on black, playing item on #1da0fe). Its album drop-down stands in for the declared `dropDownVisible` playlist drop-down.
+- **visView**: prev/next group, the visualizer, and the caption: the effect title for the first 6 s, then "Effect: Preset" for 6 s after each change (`onChangeVis` / `hideVisText`).
+- **eqView** (fixed 389×247, no grip, as `onLoadEq` forces): reset group (also balance 0), skin sounds and crossfade buttons that swap to their `_on` sets, ten bands with hover thumbs, balance, SRS (swaps to `eq_srs_on_*`, `eq_srs_do_hov` hover-down), speaker cycle with `speaker_N.png`, TruBass / WOW sliders hidden entirely while SRS is off, labels fading to alpha 100 over 300 ms.
+- **infoView** (389×366): the photo menu, the two-page About slideshow with 50→255 / 400 ms fades, the one-slot NEXT/PREVIOUS swap on `onEndAlphaBlend`, RETURN TO MENU (fade out 500 ms), and Web Destination.
+- **Hotkeys** Z/X/C/V/B; sounds through `checkSoundPref` (`window.wav`, `button.wav`, `intro.wav`, `outro.wav`).
+
+### Shutter
+
+- Opens 1 s after load (after the first click when skin sounds are on, so `intro.wav` isn't blocked; immediately with sounds off), whatever is playing: `m_anim_shutter_open.gif`, 119 frames / 13.4 s, with the controls live underneath (the shutter subview is passThrough).
+- Closing plays `m_anim_shutter_close.gif` (103 frames / 11.5 s) with `outro.wav`. Every frame of both GIFs covers exactly the closed cover's pixels and the last frame is transparent, so the cover is placed *under* the close GIF: the full "teleport out" plays, then the cover is what remains (the spec's recommended behaviour, §3.1).
+- Each toggle restarts the GIF, as assigning `backgroundImage` did. Clicking ◎ before the 1 s intro tick opens it early, and the tick then closes it again (original behaviour kept).
+
+### Easter eggs and hidden behaviours implemented
+
+1. **Hidden coolant switch**: once music has played, the top glass tube of the outer ring is an invisible button ("Click to turn off/on coolant chamber animation"). Clicking it fades the flowing coolant out or in over 500 ms. Kept quirks: the switch stays clickable after pause/stop (and through the closed cover); with the coolant off, the next track change hides the switch until playback stops (stop resets `coolAnim` to on); the switch's down state isn't reset by stop, so its tooltip can disagree with the coolant.
+2. **About Alienware mini-site**: click the ALIENWARE logo on the display (it morphs into a glowing alien head on hover). ABOUT ALIENWARE → two pages (1996 founding blurb, awards, "1-800-ALIENWARE"); WEB DESTINATION opens `https://web.archive.org/web/2004/http://www.alienware.com/`.
+3. **Logo morph**: hover the logo (wordmark → alien head); leave it (head → wordmark).
+4. **Hover-only VOL / SEEK labels**: pulsing labels fade in (500 ms) while the pointer is over the volume arc or the seek bar.
+5. **Morphing LCD digits**: each changed digit plays its 5-frame segment morph; click the time to switch to remaining time, where the `_r` set morphs the other way. Digits only restart when their image changes, and `time1_10..30` keep 100–309-minute media drawing.
+6. **Teleport in / out**: the ◎ button replays the full 11.5 s close with `outro.wav` and the 13.4 s open with `intro.wav`, any time.
+7. **Blinking colon** fades in while playing and out on pause/stop.
+8. **Broken L hotkey** does nothing, as in the original; **keyboard**: focused volume arc ±5 (and unmute), seek bar ±10 s, resize grips ±20 px.
+
+### Deviations
+
+- **"Open Media File"** opens the playlist/library window instead of a file dialog.
+- **Playlist status bar**: the kit's footer ("N items", artist · year) replaces "Selected: %SelectedDuration%" / "Total Time: %duration%".
+- **Left out**: the video window and its settings drawer (music plays as audio, so the vis window never auto-closes and nothing stops playback on close), the dead `showInfo(…,2)` web-destinations branch.
+- **Window sizes** (`plWidth`, `visWidth`, ...) aren't remembered across sessions: the kit window doesn't persist sizes.
+- **Slider thumbs**: the kit shows `thumbHoverImage` while hovering or dragging; `thumbDownImage` isn't used.
+- **Late loading**: the close GIF's 1.6 MB sprite and the About pages load right after the skin appears instead of with it. If the shutter is closed before the sprite arrives, the cover shows at once and the animation joins in when loaded.
+
+### Kit gaps worked around locally
+
+- `main-view.tsx`: the seek bar's film strip is **vertical** (`seek.png` 86×600 = 60 frames of 10 px); the kit `CustomSlider` only steps horizontally, so the frame is drawn by a separate div and the kit slider gets a transparent image and does the hit-testing.
+- `main-view.tsx`: hover-in/out callbacks for custom sliders (VOL / SEEK labels) come from a wrapper's `onPointerEnter/Leave`; `CustomSlider` has no hover props.
+- `main-view.tsx`: `onChangeMainPlayerState()` runs as derived state on play-state changes (adjusting state during render), since the player context has no state-change events.
+
+### Not verified
+
+- Sound playback (intro/outro timing against the GIFs) by ear.
+- The coolant switch's hit area against the original's tooltip spot was checked only through the mapping image, not by hovering in a browser.
+
+### Kit migration
+
+Moved onto the shared kit (2026-12-01); behaviour unchanged.
+- Vertical seek strip: kit `CustomSlider layout="vertical"` with `seek.png` (60 frames, the frame follows the drag) replaces the transparent `NO_IMAGE` slider, the separately drawn frame div and its `seekDrag` state.
+- VOL / SEEK hover labels: `CustomSlider` `onHover` / `onLeave` replace the wrapper divs; the seek bar's ±10 s keys moved onto its `onKeyDown`.
+- `seekDigitImages`: the drawSeekDigits arithmetic → kit `seekDigits` (the morph-GIF naming stays local).
+- Web Destination → kit `openArchived(2004, …)` (`links`).
+- Kept local: the info window's page fades (Layer transition with `onEndFade`, started two frames after the 50 assignment), the bezel's resize grip (same reasons as Invader's), `OnOffButton`, `onChangeMainPlayerState`.
+- Checked in the browser: volume frames and a drag, the VOL / SEEK labels switching on hover, a seek drag during playback (frame 32 of 60 at 132 / 244 s), the ±10 s key, the morphing digits (02:18), the Web Destination URL; no console errors.

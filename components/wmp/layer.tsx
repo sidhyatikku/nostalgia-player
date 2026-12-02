@@ -103,3 +103,36 @@ export function Layer({
     </div>
   )
 }
+
+/** The eight pieces of a corner-and-tile window frame. */
+export type FramePieces = {
+  topLeft: SkinImage
+  top: SkinImage
+  topRight: SkinImage
+  left: SkinImage
+  right: SkinImage
+  bottomLeft: SkinImage
+  bottom: SkinImage
+  bottomRight: SkinImage
+}
+
+/**
+ * A resizable window frame: corners at their own size (zIndex 5), edge tiles repeated between
+ * them (zIndex 4). Corners may differ in size; each edge runs exactly between its two corners.
+ * `shaped` (default true): the corners' transparent pixels let clicks through.
+ */
+export function CornerFrame({ w, h, p, shaped = true }: { w: number; h: number; p: FramePieces; shaped?: boolean }) {
+  const { topLeft: tl, topRight: tr, bottomLeft: bl, bottomRight: br } = p
+  return (
+    <>
+      <Layer z={5} img={tl} shaped={shaped} />
+      <Layer y={tl.h} z={4} w={p.left.w} h={h - tl.h - bl.h} img={p.left} tiled />
+      <Layer y={h - bl.h} z={5} img={bl} shaped={shaped} />
+      <Layer x={bl.w} y={h - p.bottom.h} z={4} w={w - bl.w - br.w} h={p.bottom.h} img={p.bottom} tiled />
+      <Layer x={w - br.w} y={h - br.h} z={5} img={br} shaped={shaped} />
+      <Layer x={w - p.right.w} y={tr.h} z={4} w={p.right.w} h={h - tr.h - br.h} img={p.right} tiled />
+      <Layer x={w - tr.w} z={5} img={tr} shaped={shaped} />
+      <Layer x={tl.w} z={4} w={w - tl.w - tr.w} h={p.top.h} img={p.top} tiled />
+    </>
+  )
+}

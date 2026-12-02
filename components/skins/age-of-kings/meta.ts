@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Age of Kings",
   author: "Microsoft",
   year: 2000,
-  preview: { src: "/skins/age-of-kings/background.bmp.png", w: 269, h: 363 },
+  // Composed from the skin's parts: the background with its screen filled black and the buttons on.
+  preview: { src: "/previews/age-of-kings.png", w: 269, h: 363 },
   main: { w: 269, h: 363 },
 }

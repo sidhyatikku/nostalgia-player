@@ -177,3 +177,38 @@ No key handlers, sequences, timers, random behaviour, preferences, or unused ass
 * `textWidth` requires measuring text with the exact font (WMP default face, 10pt) via canvas `measureText`.
 * All panes are visible until OnLoad runs — initialise state before first render.
 * **Library browsing (Artist → Album → Song)**: the banners (Playlist) pane is the place — `itemsPlaylist` already shows a drop-down; use it as Artist/Album breadcrumb with songs in the 134×106 list. It is small; consider letting the library pane also take the 26 px strip left of the list (under the shield) only if you render the shield above it as the original does.
+
+## Port notes
+
+Hand-ported to `components/skins/age-of-kings/` (2026-12-01): `index.tsx` (window), `main-view.tsx` (the view and aoe.js, function for function), `extras.tsx` (local kit gaps).
+
+Album window: `album-view.tsx`, built from background.bmp (the cornice over the screen on top, the dentil band under it and the seek bar's gold frieze at the bottom, the fluted pillar tiled down both sides, the screen's black inside) with the "X" of the close / minimize pair; 300x300, resizable, right of the player (under it on phones), opened by clicking the "Artist -- Title" text; clicking the cover flips info / art.
+
+**Ported**
+- The three panes, switched instantly by `SetPane()`: visualization (behind the background, so the knight's shield overlaps it; click = previous preset), audio settings (Bass / Treble / Volume on the parchment, gem thumbs with hover and pressed art) and the playlist (at x 111, clear of the shield). The view's black background shows through the screen hole wherever no pane draws.
+- Medallions: gear and banners toggle their pane against the visualization; the eye returns to the visualization, and once there steps to the next preset. Its tooltip follows `SetPane()` ("Change visualization" / "Return to visualization").
+- `AdjustAudio()`'s tilt: Bass is band 1, Treble band 10, bands 2–9 blended linearly. The built-in volume slider un-mutes as it moves.
+- Metadata: `"Artist -- Title"` (separator from the `xSep` string table, only between two non-empty parts), marquee only when wider than 146 px (1 px / 50 ms). Elapsed time in the gold counter, right-justified, empty while stopped.
+- Mapped transport (play, pause, stop, previous, next with disabled art), "_ X", return to full mode, and the gold frieze seek bar with its vine thumb (hover / pressed), at x 0 since the `<seekSlider>` only sets `top`.
+
+**Easter eggs / hidden behaviours implemented**
+1. The Age of Empires II logo plinth is an unlabelled link: click it to open http://www.microsoft.com/games/age2, via its Internet Archive snapshot (https://web.archive.org/web/2000/http://www.microsoft.com/games/age2).
+2. Elapsed time in AoE II's gold-resource counter.
+3. The eye button's double duty and changing tooltip.
+4. The knight's shield in front of the visualization.
+
+**Deviations**
+- No video pane (music is audio), so `vidPane`, `StartVideo` and the "video hijacks the screen" behaviour never run; `vidIsRunning` is a constant `false`.
+- The visualization uses the app-wide preset (the original had no mediacenter sync and started on the effect's default).
+- The metadata is derived from the current track on every render rather than only on OpenState changes (same result: the track only changes with the open state).
+- The playlist shows the kit's header and footer rows; columns are Title and Length.
+- `preview.png` is composed from the skin's parts (background, black screen, buttons). Re-running the importer wipes `public/skins/age-of-kings/`.
+
+**Not verified**: the archived age2 page loads (the snapshot URL follows the brief's pattern; whether the Archive has a 2000 capture of that exact path was not checked).
+
+### Kit migration
+
+Phase 2 (2026-12-01): `extras.tsx` is gone.
+- `ThumbSlider` (bass, treble, volume, the vine seek) → kit `WmpSlider` with `thumbSize="base" tiled={false}` (the `KNOB` preset in `main-view.tsx`); `background`, `step`, `borderSize` unchanged. Same rounding (thumb centre's distance from the min end rounded, minus half the plain thumb), arrow keys that commit, hover and pressed gems.
+- `writeGains` → kit `components/wmp/equalizer` `writeGains` (identical: rounds, preset → Custom). windows-classic, da-vinci, claw and aquarium, which imported it from here, now import the kit directly.
+- Verified in the browser: bass drag (tilt written to all ten bands), arrow keys on bass and volume, vine seek drag (seeks on release), no console errors.

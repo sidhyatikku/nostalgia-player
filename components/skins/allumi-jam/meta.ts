@@ -6,6 +6,8 @@ export const meta: SkinMeta = {
   title: "Allumi-Jam",
   author: "Walt Fuller",
   year: 2011,
-  preview: { src: "/skins/allumi-jam/background.bmp.png", w: 1200, h: 600 },
-  main: { w: 1200, h: 600 },
+  // The closed bar, rod to rod, composed from background.bmp, the drawer's end and the animations.
+  preview: { src: "/previews/allumi-jam.png", w: 786, h: 139 },
+  // The view is 1200x600, but only this bar is window.
+  main: { w: 786, h: 139 },
 }

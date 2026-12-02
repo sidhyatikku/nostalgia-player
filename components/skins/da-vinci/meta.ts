@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "da-vinci",
   title: "Plus! da Vinci",
-  author: "Microsoft Corporation",
+  author: "Microsoft",
   year: 2001,
-  preview: { src: "/skins/da-vinci/img_davinci_base_screen.bmp.png", w: 604, h: 410 },
+  // Composed from the skin's parts: the machine with its volume column, screen buttons and option knobs.
+  preview: { src: "/previews/da-vinci.png", w: 604, h: 410 },
   main: { w: 626, h: 548 },
 }

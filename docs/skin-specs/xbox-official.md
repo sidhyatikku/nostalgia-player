@@ -308,3 +308,46 @@ How it works / how to trigger:
 10. EQ has no real effect on a YouTube iframe (no audio graph) — keep the UI, store values, optionally tint the simulated visualizer.
 
 **Library browsing (Artist → Album → Song)**: best fit is the **playlist window (`plBox`)** — resizable black panel with lime text and a dropdown slot at the top (use the dropdown as the breadcrumb: All Artists ▸ Artist ▸ Album). For flavour, the **XBOX Info `contentBox`** carousel (up/down arrows, banner + sliding text masked by the nav bar) could become an Xbox-dashboard-style "browse" mode, one artist/album per page — but keep the 5 original promo pages and the egg reachable.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/xbox-official/`: `index.tsx` (windows and prefs), `main-view.tsx` (the shell, screen and easter egg), `side-views.tsx` (playlist window, XBOX Info carousel).
+
+Album window: the playlist's bezel and green-glow frame (`side-views.tsx` `Bezel`, pulled out of `PlaylistView`: ×, resize corner) in `AlbumView`, with the XBOX Info window's blinking ▼ / ▲ page arrows in the shuffle / repeat slots, 400×316 (min 393×310, where the glow tiles run out) left of the main window (where the XBOX Info window, closed by default, also opens), opened by default and by clicking the scrolling title; ▼ / ▲ and the cover flip between info and art.
+
+**Ported**
+- Main window: shell, window buttons (with the .wms's swapped normal/hover images and `minButton`'s missing down image), the X logo (pulse on hover), the shutter LED, the transport blade with pause overlay ("Open File" opens the library), the min patch, volume arc and seek strip (with the original arrow keys), time, and the scrolling "status - artist - title".
+- Screen state machine: `disableVis`, `shuffVis`, `visChooserPre`, `onPlayStateChange` and `reverseAnim` ported function for function as pure state transitions. Run on mount and on every play/open-state change.
+- The `hideVideo()` exception is kept: it refers to video-window elements, so it throws in the main view and ends `onPlayStateChange()`. As a result the screen shows only the blurred backdrop when nothing is playing, and the ambient animation or visualization while playing or paused.
+- Intro: the lit dome for 1.5 s (the `animTrigger` zero-distance `moveTo` timer), then `intro_anim.gif` irises it open. `introAnim` starts visible because of the `visilble` typo, with the reverse GIF playing unseen under the dome. No sounds, so the intro doesn't wait for the power-on click.
+- Shutter: the closing GIF over the static dome. The dome blocks the screen controls, disables EQ/PL/vis, and closes an open EQ (the `if(eqViewer = eqViewer)` assignment-as-test).
+- Vis cycle: ambient `nobang2.gif` → visualization (preset arrows slide up out of the bezel, 500 ms) → off (`visStatus` stored as 0) → ambient. A play-state change while off leaves the screen off (`shuffVis(0)` matches no case). `visStatus` always starts at 1 (saved but never read back).
+- EQ overlay (10 sliders, preset prev/next, preset name), with the vis button swapped for the "Vis Effects" EQ-closer while it shows. Remembered (`eqViewer`).
+- Playlist window: the 9-slice bezel plus inner glow frame, shuffle/repeat, close, the whole bottom-right corner as resize grip, size remembered (`PlaylistWidth/Height`). Open by default as the music library.
+- XBOX Info: five pages with the sliding-paragraph ticker (`contentSwitcher()` case for case, including the 175 px text tops on pages 4-5), blinking arrows, invisible banner links and the nav-bar links. All links go to 2002 Wayback snapshots.
+
+**Easter eggs and how to trigger them**
+1. **The X key** (`resetCode` / `pressButton`, js 503-515): press **X**, then move the mouse onto the Xbox X logo within 400 ms (the view timer resets the remembered key to 'A' every 400 ms, on a fixed beat). Or click the logo to focus it and press **X** or **F9** (keyCode 120). It opens the Wayback capture list for `xbox.com/downloads/wmskinee*`: the page itself was never archived, but the list shows it existed. A local "last key" (`event.keycode`) is updated by every keydown on the page.
+2. **Shutter LED**: the small green light under the X logo irises the screen shut and locks it; click again to reopen.
+3. **XBOX Info**: click the X logo.
+4. **Vis button cycle** with sliding preset arrows.
+5. **Vis button as EQ closer** while the EQ shows.
+6. **Seek keys quirk**: Right adds 10 s, but from 900 s on it jumps straight to 1000 s.
+
+**Deviations**
+- After the X egg fires, the remembered key resets at once. In WMP, every mouse-move event until the next tick would have called `launchURL()` again.
+- No video window or settings drawer (their hidden reset hot-spots, double-click full screen and dormant zoom are video-only).
+- The EQ thumbs show `thumb2.png` on hover as well as while dragging (the kit slider has one alternate thumb).
+- Import: `up.gif` / `hover.gif` / `down.gif` key `#FF22FF` (via `extraKeys`). That bottom-right matte lies outside `main.png`'s shape, which WMP 7 cut the window to.
+- The playlist opens beside the main window and is clamped onto the desk, so on narrow desks it overlaps the shell's right edge.
+
+**Not verified**: GIF timing against real WMP (the 1 cs frames play at the importer's 100 ms), and the egg with a physical key plus mouse (checked with dispatched events; F9 may be taken by the browser or OS on some systems).
+
+### Kit migration
+
+Moved onto the shared kit (2026-12-01); behaviour unchanged.
+- XBOX Info links → kit `openArchived(2002, …)` (`links`).
+- Kept local: the X-key egg's URL (a Wayback capture list, not a snapshot), `setTrigger()`'s 1.5 s timer, the playlist's corner grip (pointer cursor, no keys, unlike kit `ResizeGrip`), and the EQ thumbs' `thumbHover` (thumb2 on hover too, a documented deviation; `thumbDown` would change it). The `CustomSlider` (horizontal strips) and `Slider` call sites needed no change.
+- Checked in the browser: the banner link (keyboard and click) and XBOX.com URLs; no console errors.

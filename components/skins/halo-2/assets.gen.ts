@@ -7,6 +7,7 @@ export type ImageName = "balance_slider.png" | "balance_text.png" | "c_back.jpg"
 export type MapName = "c_link_1_map.png" | "c_menu_map.png" | "m_pause_map.png" | "m_set_map.png" | "m_trans_map.png"
 export type PositionName = "balance_slider_map.png" | "eq_slider_map.png" | "seek_map.png" | "srs_slider_map.png" | "volume_map.png"
 export type SoundName = "button.wav" | "imode.wav" | "logo.wav" | "shutter_close.wav" | "shutter_intro.wav" | "shutter_open.wav" | "window.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "halo-2",
   "title": "Halo 2",
@@ -1176,5 +1179,6 @@ export const assets: {
       "src": "/skins/halo-2/window.wav",
       "durationMs": 1010
     }
-  }
+  },
+  "cursors": {}
 }

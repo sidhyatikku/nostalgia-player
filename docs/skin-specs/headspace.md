@@ -205,3 +205,38 @@ No key handlers, click-sequences, timers, random behaviour or preferences. Hidde
 * Need effect preset titles for the chooser text (simulated visualizer must expose `currentPresetTitle`).
 * Tiled slider tracks and mapping-image buttongroups are required features.
 * **Library browsing (Artist → Album → Song)**: the right-ear playlist drawer (172×140, dark green, drop-down already visible) is the obvious home — make the drop-down an Artist/Album selector and the list the songs (Time column already defined). The left drawer is fully used by the EQ.
+
+## Port notes
+
+Hand-ported to `components/skins/headspace/` (2026-12-01): `index.tsx` (window), `main-view.tsx` (the head and headspace.js, function for function), `drawers.tsx` (both ears and their drawers), `extras.tsx` (local kit gaps).
+
+Album window: `album-view.tsx`, a drawer of its own (the playlist drawer's left edge and rails, the equalizer drawer's right edge and the inner bevel, stretched) on the dark-green face, closed by the drawer's little X; 300x270, resizable, right of the view's full width so the playlist drawer can still slide out (under the head on phones), opened by clicking the forehead screen, since the skin shows no track name.
+
+**Ported**
+- The head with its mapped transport orbs (prev/play/stop/next with hover, pressed and disabled art; pause covers play while playing), "_ X", EQ / playlist temple icons, return-to-full-mode, and the seek tube (thumb with hover/pressed states).
+- Ears: `ToggleEqView` / `TogglePlView` slide the ears 207⇄0 and 277⇄488 in 120 ms (linear), swap the handle art (◀/▶), swap the tooltips from the `xEqTt` / `xPlTt` string table, and show/hide the drawer contents in `EqOnEndMove` / `PlOnEndMove`. The playlist appears only after its drawer has finished opening and disappears before it starts closing. Three ways to toggle each drawer (temple icon, ear handle, drawer X).
+- Vis chooser: drops from y 33 to 59 under the bezel in 120 ms, previous/next visualization, the current preset title, hides in `VisDropOnEndMove`. The screen is clipped to vid_bkgd.bmp's rounded shape and has no click action, as in the original.
+- EQ drawer: balance, volume, ten vertical band sliders (positions from the `jscript:` expressions), underlined "reset".
+
+**Quirks implemented**
+1. The vis orb's tooltip reads "Close visualization chooser" for good after the first click (both branches assign `xVisTt.value`).
+2. The EQ drawer's volume slider un-mutes the player (`player.settings.mute='false'`, which COM coerced to `false`; the port calls `setMute(false)`, never a truthy string).
+3. The Balance label's `fontType="Verdana"` is ignored (default face).
+
+**Deviations**
+- No video element: music plays as audio, so `StartVideo` / the "video retracts the chooser first" chain never runs.
+- `view.width` 760 ⇄ 549 is not applied: the window stays 760 wide (nothing draws past 549 while the playlist drawer is shut, and resizing would rescale the skin on phones).
+- onEndMove handlers run on timers (the kit's transitionend never fires in background tabs, which would leave the playlist hidden).
+- The seek tube's purple foreground is the download progress; the player gives no buffer fraction, so it is full whenever a track with a known duration is loaded (WMP showed 100 % for local files).
+- The playlist shows the kit's header and footer rows (WMP had `columnsVisible="false"`); columns are Title and Length.
+- `preview.png` is composed from the skin's parts with both drawers and the chooser out (760×394). Re-running the importer wipes `public/skins/headspace/`.
+
+**Not verified**: slide smoothness in a visible tab (the test pane was hidden; end states checked through the DOM).
+
+### Kit migration
+
+Phase 2 (2026-12-01): `extras.tsx` is gone; everything comes from the kit.
+- `useMover` / `showNow` → `components/wmp/motion` (`useMover` returns `[pos, moveTo, …]`; the ears and the chooser use the first two). `Pos` → `MovePos`. End events still fire on timers after `ms`; the old mover cleared its timer on unmount, the kit's ignores it once unmounted (same in production).
+- `ProgressSlider` (seek tube) → kit `WmpSlider thumbSize="base" tiled={false} keys="none" label="Seek"` with `progress`, `background`, `foreground`; the arrow keys stay this skin's own (`onKeyDown`: ±10 s, seek at once, no preventDefault) and there is no `onChange`, so drags still seek only on release.
+- `ocean` and `protozoa`, which imported `useMover` / `showNow` / `Pos` from here, now use the kit themselves, so no re-exports were needed.
+- Verified in the browser: ears 207⇄0 / 277⇄488 with the playlist appearing on the end event, the chooser drop and hide, seek drag (released at 149 s, thumb rounding matches) and arrow keys (+10 s), no console errors.

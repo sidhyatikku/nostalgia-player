@@ -443,7 +443,7 @@ export const assets: {
       "h": 20
     },
     "eqbottom.jpg": {
-      "src": "/skins/protozoa/eqbottom.jpg.png",
+      "src": "/skins/protozoa/eqbottom.jpg",
       "w": 137,
       "h": 97
     },
@@ -459,7 +459,7 @@ export const assets: {
       "h": 20
     },
     "eqtop.jpg": {
-      "src": "/skins/protozoa/eqtop.jpg.png",
+      "src": "/skins/protozoa/eqtop.jpg",
       "w": 137,
       "h": 96
     },

@@ -4,7 +4,7 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "batman-begins",
   title: "Batman Begins",
-  author: "TheSkinsFactory",
+  author: "TheSkinsFactory for Warner Bros.",
   year: 2005,
   preview: { src: "/skins/batman-begins/preview.png", w: 339, h: 374 },
   main: { w: 339, h: 374 },

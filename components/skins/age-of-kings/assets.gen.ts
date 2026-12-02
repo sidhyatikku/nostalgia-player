@@ -7,6 +7,7 @@ export type ImageName = "aoelink_down.bmp" | "aoelink_hover.bmp" | "aoelink_up.b
 export type MapName = "close_min_map.bmp" | "settingplaylistviz_btns_map.bmp" | "transport_map.bmp"
 export type PositionName = never
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "age-of-kings",
   "title": "Age of Kings",
@@ -194,5 +197,6 @@ export const assets: {
     }
   },
   "positions": {},
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

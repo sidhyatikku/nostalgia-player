@@ -4,7 +4,7 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "windows-classic",
   title: "Windows Classic",
-  author: "Microsoft Corporation",
+  author: "Microsoft",
   year: 2001,
   preview: { src: "/skins/windows-classic/background.bmp.png", w: 400, h: 364 },
   main: { w: 400, h: 364 },

@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "age-of-mythology",
   title: "Age of Mythology",
-  author: "TheSkinsFactory",
+  author: "TheSkinsFactory for Microsoft Game Studios",
   year: 2002,
-  preview: { src: "/skins/age-of-mythology/c_main_back.jpg", w: 343, h: 382 },
+  // Composed from mainback.png with the glass open and the eyes lit (the skin has no preview.png).
+  preview: { src: "/previews/age-of-mythology.png", w: 282, h: 397 },
   main: { w: 282, h: 397 },
 }

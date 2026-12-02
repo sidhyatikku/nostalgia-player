@@ -7,6 +7,7 @@ export type ImageName = "balance_text.png" | "balance_thumb_do.png" | "balance_t
 export type MapName = "c_menu_map.png" | "eq_set_map.png" | "m_coolant_map.png" | "m_pause_map.png" | "m_set1_map.png" | "m_set2_map.png" | "m_set3_map.png" | "pl_shuff_map.png"
 export type PositionName = "seek_map.png" | "volume_map.png"
 export type SoundName = "button.wav" | "intro.wav" | "outro.wav" | "window.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "alienware-teleport",
   "title": "Alienware Teleport",
@@ -3183,5 +3186,6 @@ export const assets: {
       "src": "/skins/alienware-teleport/window.wav",
       "durationMs": 1213
     }
-  }
+  },
+  "cursors": {}
 }

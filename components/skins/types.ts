@@ -13,7 +13,7 @@ export type SkinProps = {
   windowManager: {
     minimize: () => void
     close: () => void
-    /** WMP's "Return to Full Mode": here, the skin chooser. */
+    /** WMP's "Return to Full Mode": here, back to the skin-select home screen. */
     openSkinChooser: () => void
   }
 }

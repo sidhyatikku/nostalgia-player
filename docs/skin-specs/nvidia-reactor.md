@@ -408,3 +408,53 @@ Same core runtime as the Invader and Teleport specs: theme/view/player APIs, pre
 
 **Where Artist → Album → Song browsing fits**
 **Playlist mode's left column.** `plListBox1` (at 27,215 inside the mode, 127 px wide, under the "Search for media…" box) already lists "Now Playing", "All Music", "All Video" and playlists, and drives `playlist1` (the big right-hand grid). Add "Artists" and "Albums" roots that drill down in that listbox (with a back row), relabel `plLibText` ("Media Library") as a breadcrumb, and show the selected album's art in the 128×128 tile. This is the natural fit; the skin was designed as a compact media-library browser.
+
+---
+
+## Port notes
+
+Hand-ported to `components/skins/nvidia-reactor/` (2026-12-01): `index.tsx` (windows, preload, intro frame streaming), `main-view.tsx` (chassis, rails, transport, metadata/time, audio mode, intro, the nvidia.js mode state machine), `playlist-mode.tsx`, `vis-mode.tsx`, `eq-view.tsx`, `controls.tsx` (shared mode/shuffle strips), `ratings.ts`, `extras.tsx` (kit gaps, below).
+
+Album window: the equalizer window's art (`album-view.tsx`; `eq_back.png`'s title bar with the NVIDIA tab and ✕, its ◀ ▶ preset bar flipping between info and art with the page name in the preset's green, the rims and bottom bar, cut and stretched), 310×300 right of the main window, placed by the main window's current size when it opens (under it on phones, one side window at a time with the EQ, album first), opened by clicking the now-playing text.
+
+**What works**
+- One resizable window with audio (285×301, fixed), playlist (≥700×480) and visualization (≥285×301) modes. Mode switches resize the window like `setModesMinWidth()` / `autoSizeView()`: audio snaps to 285×301, the others restore the shared `mWidth`/`mHeight` (saved when a grip drag ends, as `saveViewSize` after `view.size('bottomright')`), clamped to the mode's minimum. All geometry is the .wms `jscript:` / stretch-anchor layout evaluated against the live size, including the nine-slice chassis, screen, playlist frame and vis frame. Grip arrow keys resize ±20 px (not saved, as in the original).
+- Intro: all 128 frames on every load, gated on the first click (it has `intro.wav`). The script's timer is ported literally: 500 ms, then 50 ms frames with 500 ms holds at f2, f33, f78 and f94, then `alphaBlendTo(0,500)` and `onEndAlphaBlend` → `audioModeToggle()`. Frames 2–128 stream in after the rest of the skin; the intro starts when they are all in (or after 6 s, showing the newest loaded frame). It stays `passThrough`, so the controls underneath already work during it.
+- Reactor screen: lightning while playing, sine wave while paused, 500 ms fades, 200 ms fade-out on stop. `showAudioPlaybackVis` / `showAudioPauseVis` / `hideAudioVis` / `removeAudioVisuals` are ported statement for statement, including their `alphaBlend == 255 / == 0` checks against the live mid-fade value (`useAlphaBlend`). The same in the playlist tile.
+- The eye-orbit, album-art and (cut) mini-vis buttons keep the original's mutual exclusion; `audioVis`, `albumArt`, `plVis`, `seekStatus`, `soundFX`, `eqViewer`, `mWidth`/`mHeight` persist; the mode itself lives for the session (every load ends in audio mode).
+- Rails: rewind/FF ±10 s, vertical seek (min at the bottom, as WMP draws vertical sliders; arrow keys ±10 s; down/disabled thumbs), vertical volume (Right/Up +5, Left/Down −5, any key unmutes), mute. LCD time from the `time_1..4` digit strips; click toggles elapsed/remaining (no minus sign, as shipped). The digits follow the seek thumb while dragging (`value_onchange` → `drawSeekDigits`).
+- Metadata: `updateMetadata` semantics: a playlist change shows "artist - title / album" without scrolling; a status change prefixes the status and scrolls when too wide.
+- Playlist mode is the media library. `plListBox1` lists "Now Playing" then every artist; clicking an artist drills into their albums ("‹ Back" returns, `plLibText` shows the artist). Click shows a list in the grid (`getSelPlaylist`), double-click / Enter plays it and jumps back to "Now Playing" (`playSelPlaylist`). "Search for media..." runs `onMlSearch()` (artist, title, album; Enter or the magnifier, which is enabled only with text) over the whole library. The grid uses the `onLoadPl()` colours (white, `#9ee251` playing row, `#cccccc`/`#555555` selection, `#a0a0a0`/`#2e2e2e` without focus) on `pl_background2.png` stripes, with the original columns; double-click, Enter or a tap plays. "Open Media File" and **L** open playlist mode and focus the search box (the file dialog's stand-in).
+- Album art (CD button) shows the current album's cover at 128×128 over the badge.
+- Vis mode: `Visualizer` + `useVisPreset`, ◀ ▶ change it and fade in "<effect> - <preset>" (200 ms in, 500 ms out on hover/focus); the artist/title strip and star box fade in on mouse move (200 ms) and out on leave (400 ms, only with media open). Star ratings are stored per song (`ratings.ts`, `rateSong` values 10/40/60/80/99 → 1–5 stars) and also shown in the grid's Rating column; "Rate Song" / "Rating" / "Rated" as scripted.
+- EQ window (opens on load when `eqViewer` was left open): 10 bands, presets, balance, speaker size (`speaker_0..2`), separate SRS ON / OFF buttons that light up for the active state, TruBass / WOW with disabled thumbs, the label fade to alpha 70 (300 ms), reset, crossfade (`eq_xfade_on`), and the skin-sound switch (`eq_fx_on` while sounds are off).
+- Sounds: `intro.wav`, `win.wav`, `button.wav` exactly where §5 lists them, all honouring `soundFX`.
+- Window buttons: ⧉ → skin chooser, − minimize, × close. Logo → https://www.nvidia.com in a new tab (still live, so no archive link).
+- Compact (phones): the EQ docks under the main window; playlist mode shrinks to fit the screen width.
+
+**Easter eggs implemented**
+1. Reactor boot intro, every load (click once to power on).
+2. Lightning / calm-wave screen: play and pause in audio mode, or in playlist mode's tile. The eye-orbit button toggles it.
+3. Winamp hotkeys Z X C V B, plus **L** for "open" (library + search).
+4. **Max-volume readout**: click (or drag on) the tiny "00–99" number above the volume slider and the volume jumps to 100 and unmutes. Kept faithful in both respects: the map is solid white, and the strip runs "99" (top) to "00" (bottom) while WMP's first frame is the minimum, so the readout shows 99 − volume ("00" at full volume, "99" at silence).
+5. Click the time to swap elapsed/remaining.
+6. Rewind / FF ±10 s; arrow keys on the focused seek (±10 s), volume (±5) and resize grip (±20 px).
+7. Logo link, with the original tooltip typo "Visit the NVDIA homepage".
+8. **Cut mini visualization, wired up as designed** (`multiModeToggleVis`, js:465-501). It is coherent: the .wms already gives `btnVis` a "Hide Visualizations" down tooltip and `plModeToggle` already restores `plVis`. In playlist mode a plain click on ✱ toggles a 140×135 visualization in the badge tile (switching off the playback animation or album art); **Shift+click ✱** opens the full visualization mode. (The shipped skin's ✱ went straight to vis mode.)
+
+**Deviations**
+- Video mode and the video remote are not reachable: `videoItem` is always false because music plays as audio, so `checkForVideoPlaying` never fires and `audioModeToggle` never redirects. Their art is not preloaded.
+- CD ripping is left out: the rip button is drawn but inert, and `plListBox2` / `playlist2` / the rip bar are not ported.
+- The second `m_set` group in the playlist toolbar is drawn only inside its declared element's region, so its stray copy of the animation icon doesn't cover the album-art button (§6 overlap note).
+- The vis overlays are drawn above the visualization (the .wms gives `visEffects` zIndex 30, above them; the fade functions only make sense with the overlays on top). `visAlbum`'s `fontWeight="bold"` isn't a WMP attribute, so the title is regular weight.
+- No auto ratings (`UserEffectiveRating`): only your own stars show.
+- `plNameText` reads "N Items / CD Drive", which is what the script really produces for items without a FileSize (streams): `calcPlSize()` sums NaN, and its own `"NaN"` check turns that into "CD Drive". Kept.
+- The listbox's artist → album drill-down replaces WMP's playlist collection (no playlists exist here).
+- Growing into playlist mode slides the window's content left/up when 700×480 would hang off the desk (WMP grows from the top-left corner regardless).
+- The post-intro 100 ms polling timer is dropped; the ||| buttons' down state is derived from `eqViewer` directly.
+
+**Kit gaps worked around locally** (`extras.tsx`): `useAlphaBlend` (readable mid-fade `alphaBlend`), `ThumbSlider` (slider thumbDown/thumbDisabled images), `StripSlider` (customSlider with a vertically stacked strip, `cursor="default"`), `StripDigit` (digit strip window). `playlist-mode.tsx` has its own listbox and grid because `PlaylistControl` can't be driven by an outside list selection or show search results.
+
+**Not verified**
+- Against real WMP: the inverted volume readout, the exact 9.1 s intro timing on WMP's 62.5 ms timer, and the vis overlay z-order.
+- Checked in the browser: intro → audio mode, lightning/pause screens, playlist mode (tile, album art, mini vis, search, drill-down, grid), Shift+click to vis mode, vis overlays, grip resize + saved size, EQ, the max-volume click, a phone-width viewport. Not checked by hand: every hover GIF, keyboard focus paths, the sounds' audibility.

@@ -1,12 +1,17 @@
 "use client"
 
-// A Windows-Media-Player-shaped facade over a hidden YouTube player.
-// Skins talk to this the way WMP skins talked to `player`: play state, position,
-// duration, volume, mute, shuffle/repeat, and a "current playlist" (one album).
+// A Windows-Media-Player-shaped facade over an <audio> element playing Deezer song previews.
+// Skins talk to this the way WMP skins talked to `player`: play state, position, duration,
+// volume, mute, shuffle/repeat, and a "current playlist" (one album). Preview links are fetched
+// live from Deezer (lib/deezer.ts) when a track is played or an album is opened. Shuffle is
+// library-wide: with it on, the next track comes from a random artist and album. The audio runs
+// through Web Audio (components/wmp/audio-engine.ts) for the equalizer and visualizations.
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { musicLibrary, type Album, type Artist, type Song } from "@/lib/music-library"
-import { trackAutoplay, trackSongPlay } from "@/lib/analytics"
+import { prefetchAlbum, trackPreview } from "@/lib/deezer"
+import { attachMediaElement, resumeAudio, setOutputVolume } from "@/components/wmp/audio-engine"
+import { songParams, track } from "@/lib/analytics"
 
 export type PlayState = "undefined" | "stopped" | "paused" | "playing" | "buffering" | "ready"
 
@@ -29,18 +34,20 @@ export type Player = {
   playState: PlayState
   /** Seconds. */
   position: number
-  /** Seconds; 0 until known. */
+  /** Seconds; 0 until known (previews run about 30 s). */
   duration: number
   volume: number
   mute: boolean
   shuffle: boolean
   repeat: boolean
-  /** WMP-style status text ("Playing", "Paused", ...). */
+  /** WMP-style status text ("Playing", "Paused", "Connecting...", ...). */
   status: string
   /** True once a track is loaded (WMP openState 13, "MediaOpen"). */
   mediaOpen: boolean
   playAlbum: (artist: Artist, album: Album, index?: number) => void
   playIndex: (index: number) => void
+  /** An album was opened in a browser: fetch fresh preview links for it in the background. */
+  prepareAlbum: (artist: Artist, album: Album) => void
   play: () => void
   pause: () => void
   stop: () => void
@@ -49,7 +56,13 @@ export type Player = {
   seek: (seconds: number) => void
   setVolume: (volume: number) => void
   setMute: (mute: boolean) => void
+  /** Shuffle mode on or off (WMP settings.setMode("shuffle")); the track playing carries on. */
   setShuffle: (on: boolean) => void
+  /**
+   * Turns shuffle on and loads a random track from anywhere in the library, playing it unless
+   * `autoplay` is false (then it waits, cued, for Play).
+   */
+  shuffleAll: (autoplay?: boolean) => void
   setRepeat: (on: boolean) => void
 }
 
@@ -63,45 +76,10 @@ export function formatTime(seconds: number): string {
   return h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`
 }
 
-let activeSkinName = ""
-/** Lets analytics events say which skin was in use. */
-export function setActiveSkinName(name: string) {
-  activeSkinName = name
-}
-
-// ---------------------------------------------------------------------------------------------
-// YouTube IFrame API (loaded once, player lives outside the React tree)
-
-type YTPlayer = {
-  loadVideoById: (id: string) => void
-  cueVideoById: (id: string) => void
-  playVideo: () => void
-  pauseVideo: () => void
-  stopVideo: () => void
-  seekTo: (seconds: number, allowSeekAhead: boolean) => void
-  getCurrentTime: () => number
-  getDuration: () => number
-  setVolume: (v: number) => void
-  mute: () => void
-  unMute: () => void
-}
-
-let ytPromise: Promise<void> | null = null
-function loadYouTubeApi(): Promise<void> {
-  if (ytPromise) return ytPromise
-  ytPromise = new Promise((resolve) => {
-    const w = window as unknown as { YT?: { Player?: unknown }; onYouTubeIframeAPIReady?: () => void }
-    if (w.YT?.Player) return resolve()
-    const prev = w.onYouTubeIframeAPIReady
-    w.onYouTubeIframeAPIReady = () => {
-      prev?.()
-      resolve()
-    }
-    const tag = document.createElement("script")
-    tag.src = "https://www.youtube.com/iframe_api"
-    document.head.appendChild(tag)
-  })
-  return ytPromise
+/** A queue position's song, for analytics. */
+const spotParams = (pl: { artist: Artist; album: Album } | null, i: number) => {
+  const song = pl?.album.songs[i]
+  return pl && song ? songParams({ ...pl, song }) : {}
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -113,22 +91,67 @@ function randomAlbum(): { artist: Artist; album: Album } | null {
   return artist?.albums[0] ? { artist, album: artist.albums[0] } : null
 }
 
+type Spot = { playlist: { artist: Artist; album: Album }; index: number }
+
+const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
+
+/**
+ * A random track from anywhere in the library: a random artist (not one heard in the last few
+ * tracks, while others remain), one of their albums, one of its songs.
+ */
+function randomTrack(recentArtists: string[]): Spot | null {
+  const artists = musicLibrary.filter((a) => a.albums.some((al) => al.songs.length))
+  if (!artists.length) return null
+  const fresh = artists.filter((a) => !recentArtists.includes(a.name))
+  const artist = pick(fresh.length ? fresh : artists)
+  const album = pick(artist.albums.filter((al) => al.songs.length))
+  return { playlist: { artist, album }, index: Math.floor(Math.random() * album.songs.length) }
+}
+
+/** Shuffle avoids repeating any of the last this-many tracks' artists (fewer for a small library). */
+const RECENT_ARTISTS = Math.min(8, Math.floor(musicLibrary.length / 3))
+const HISTORY = 200
+/** Tracks without a playable preview skipped in a row before playback gives up. */
+const MAX_SKIPS = 6
+/** An empty WAV, played inside the first user gesture so later (async) play() calls are allowed. */
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+
 export function PlayerProvider({ children }: { children: ReactNode }) {
   // Start with a random album cued (not playing), so the transport works straight away.
   const [playlist, setPlaylist] = useState<Player["playlist"]>(randomAlbum)
   const [index, setIndex] = useState(0)
-  const [playState, setPlayState] = useState<PlayState>("undefined")
+  const [playState, setPlayState] = useState<PlayState>("ready")
   const [position, setPosition] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolumeState] = useState(70)
   const [mute, setMuteState] = useState(false)
   const [shuffle, setShuffle] = useState(false)
   const [repeat, setRepeat] = useState(false)
+  /** Fetching the track's preview link. */
+  const [connecting, setConnecting] = useState(false)
+  /** Playback gave up: nothing playable in a row of tracks (offline, or no previews). */
+  const [unavailable, setUnavailable] = useState(false)
 
-  const yt = useRef<YTPlayer | null>(null)
-  const ready = useRef(false)
-  // Latest values for YouTube callbacks.
-  const live = useRef({ playlist, index, shuffle, repeat, stopped: false, pendingPlay: false })
+  const audio = useRef<HTMLAudioElement | null>(null)
+  /** Bumped by every load / pause / stop, so a slow preview lookup can't start a stale track. */
+  const loadToken = useRef(0)
+  // Latest values for the <audio> callbacks.
+  // wantPlay: the user asked for music (play, a track pick, or a running playlist). Skipping
+  // past a track with no preview keeps that intent, so a cued album never starts on its own.
+  // loaded: the track the <audio> src belongs to. silent: the src is the unlock clip.
+  const live = useRef({
+    playlist,
+    index,
+    shuffle,
+    repeat,
+    stopped: false,
+    wantPlay: false,
+    history: [] as Spot[],
+    loaded: null as { album: Album; index: number } | null,
+    silent: false,
+    retried: false,
+    failures: 0,
+  })
   useEffect(() => {
     live.current.playlist = playlist
     live.current.index = index
@@ -142,54 +165,117 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return song ? { ...playlist, song, index } : null
   }, [playlist, index])
 
-  /** Loads (and optionally plays) a track. Called synchronously from user gestures where possible. */
-  const load = useCallback((next: { artist: Artist; album: Album }, i: number, autoplay: boolean) => {
-    const song = next.album.songs[i]
-    if (!song) return
-    setPlaylist(next)
-    setIndex(i)
-    setPosition(0)
-    setDuration(0)
-    live.current.playlist = next
-    live.current.index = i
-    live.current.stopped = !autoplay
-    if (!yt.current || !ready.current) {
-      live.current.pendingPlay = autoplay
-      return
-    }
-    if (autoplay) {
-      setPlayState("buffering")
-      yt.current.loadVideoById(song.id)
-    } else {
-      setPlayState("ready")
-      yt.current.cueVideoById(song.id)
-    }
-  }, [])
+  // The playback engine: plain functions over refs and state setters (all stable), made once.
+  const engine = useMemo(() => {
+    const l = live.current
 
-  const advance = useCallback(
-    (direction: 1 | -1, auto: boolean) => {
-      const { playlist: pl, index: i, shuffle: shuf, repeat: rep } = live.current
+    const start = (url: string) => {
+      const a = audio.current
+      if (!a) return
+      attachMediaElement(a)
+      resumeAudio()
+      l.silent = false
+      a.src = url
+      a.play().catch((e: DOMException) => {
+        // No user gesture behind this play (autoplay policy): wait for the Play button.
+        if (e?.name === "NotAllowedError") {
+          l.wantPlay = false
+          setPlayState("paused")
+        }
+      })
+    }
+
+    /** Looks up the track's preview and plays it (unless another load came first). */
+    const resolve = (pl: { artist: Artist; album: Album }, i: number, retry: boolean) => {
+      const token = ++loadToken.current
+      setConnecting(true)
+      setPlayState("buffering")
+      trackPreview(pl.artist, pl.album, i, { retry }).then((url) => {
+        if (token !== loadToken.current) return
+        setConnecting(false)
+        if (!url) return failed()
+        l.loaded = { album: pl.album, index: i }
+        start(url)
+      })
+    }
+
+    /** Loads (and optionally plays) a track. The track it replaces goes on the history unless `remember` is false. */
+    const load = (next: { artist: Artist; album: Album }, i: number, autoplay: boolean, remember = true) => {
+      const song = next.album.songs[i]
+      if (!song) return
+      if (remember && l.playlist && (l.playlist.album !== next.album || l.index !== i)) {
+        l.history.push({ playlist: l.playlist, index: l.index })
+        if (l.history.length > HISTORY) l.history.shift()
+      }
+      setPlaylist(next)
+      setIndex(i)
+      setPosition(0)
+      setDuration(0)
+      setUnavailable(false)
+      l.playlist = next
+      l.index = i
+      l.stopped = !autoplay
+      l.wantPlay = autoplay
+      l.loaded = null
+      l.retried = false
+      const a = audio.current
+      if (a && !a.paused) a.pause()
+      if (autoplay) resolve(next, i, false)
+      else {
+        loadToken.current++
+        setConnecting(false)
+        setPlayState("ready")
+      }
+    }
+
+    /** No playable preview for this track: skip it, unless that has kept happening. */
+    const failed = () => {
+      track("preview_unavailable", spotParams(l.playlist, l.index))
+      l.failures++
+      if (l.failures >= MAX_SKIPS || !l.wantPlay) {
+        l.failures = 0
+        l.wantPlay = false
+        l.stopped = true
+        setUnavailable(true)
+        setPlayState("stopped")
+        return
+      }
+      advance(1, true)
+    }
+
+    /** The preview link failed to play: fetch it fresh once, then skip the track. */
+    const mediaError = () => {
+      if (!l.playlist || !l.loaded) return
+      if (l.retried) return failed()
+      l.retried = true
+      resolve(l.playlist, l.index, true)
+    }
+
+    const advance = (direction: 1 | -1, auto: boolean, autoplay = true) => {
+      const { playlist: pl, index: i, shuffle: shuf, repeat: rep } = l
       if (!pl) return
       const songs = pl.album.songs
-      if (shuf && songs.length > 1) {
-        let r = i
-        while (r === i) r = Math.floor(Math.random() * songs.length)
-        load(pl, r, true)
+      if (shuf) {
+        // Shuffle: Next is a random track from the whole library; Previous retraces the shuffle.
+        if (direction === -1) {
+          const back = l.history.pop()
+          if (back) load(back.playlist, back.index, autoplay, false)
+          else load(pl, i, autoplay, false)
+          return
+        }
+        const recent = [pl, ...l.history.slice(-(RECENT_ARTISTS - 1)).map((h) => h.playlist)].map((p) => p.artist.name)
+        let next = randomTrack(recent)
+        // Never the same song twice in a row (a one-song library just repeats).
+        for (let tries = 0; next && next.playlist.album.songs[next.index]?.id === songs[i]?.id && tries < 5; tries++)
+          next = randomTrack(recent)
+        if (!next) return
+        if (auto && autoplay) track("autoplay_advance", { ...spotParams(next.playlist, next.index), shuffle: true })
+        load(next.playlist, next.index, autoplay)
         return
       }
       const target = i + direction
-      if (target >= 0 && target < songs.length) {
-        load(pl, target, true)
-        return
-      }
-      if (direction === -1) {
-        load(pl, 0, true)
-        return
-      }
-      if (rep) {
-        load(pl, 0, true)
-        return
-      }
+      if (target >= 0 && target < songs.length) return load(pl, target, autoplay)
+      if (direction === -1 || rep) return load(pl, 0, autoplay)
       // End of album: keep the music going with the next album, then the next artist.
       const artistIdx = musicLibrary.findIndex((a) => a.name === pl.artist.name)
       const albumIdx = pl.artist.albums.findIndex((a) => a.name === pl.album.name)
@@ -199,90 +285,132 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         const artist = musicLibrary[(artistIdx + 1) % musicLibrary.length]
         next = { artist, album: artist.albums[0] }
       }
-      if (auto) trackAutoplay(next.artist.name, next.album.name, next.album.songs[0]?.title ?? "", activeSkinName)
-      load(next, 0, true)
-    },
-    [load],
-  )
-
-  // Create the hidden YouTube player once.
-  useEffect(() => {
-    let cancelled = false
-    let host: HTMLDivElement | null = null
-    loadYouTubeApi().then(() => {
-      if (cancelled) return
-      host = document.createElement("div")
-      host.setAttribute("aria-hidden", "true")
-      host.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none"
-      const mount = document.createElement("div")
-      host.appendChild(mount)
-      document.body.appendChild(host)
-      const YT = (window as unknown as { YT: { Player: new (el: HTMLElement, opts: unknown) => YTPlayer; PlayerState: Record<string, number> } }).YT
-      const player = new YT.Player(mount, {
-        width: 1,
-        height: 1,
-        playerVars: { autoplay: 0, controls: 0, playsinline: 1, enablejsapi: 1 },
-        events: {
-          onReady: () => {
-            yt.current = player
-            ready.current = true
-            player.setVolume(volume)
-            const { playlist: pl, index: i, pendingPlay } = live.current
-            const song = pl?.album.songs[i]
-            if (song) {
-              if (pendingPlay) player.loadVideoById(song.id)
-              else player.cueVideoById(song.id)
-            }
-          },
-          onStateChange: (e: { data: number }) => {
-            const S = YT.PlayerState
-            if (e.data === S.PLAYING) {
-              live.current.stopped = false
-              setPlayState("playing")
-              const d = player.getDuration()
-              if (d > 0) setDuration(d)
-              const { playlist: pl, index: i } = live.current
-              const song = pl?.album.songs[i]
-              if (pl && song) trackSongPlay(pl.artist.name, pl.album.name, song.title, activeSkinName)
-            } else if (e.data === S.PAUSED) {
-              setPlayState(live.current.stopped ? "stopped" : "paused")
-            } else if (e.data === S.BUFFERING) {
-              setPlayState("buffering")
-            } else if (e.data === S.CUED) {
-              setPlayState(live.current.stopped ? "stopped" : "ready")
-            } else if (e.data === S.ENDED) {
-              advance(1, true)
-            }
-          },
-          onError: () => {
-            // Unplayable video (removed / embedding disabled): skip it.
-            advance(1, true)
-          },
-        },
-      })
-    })
-    return () => {
-      cancelled = true
-      host?.remove()
-      yt.current = null
-      ready.current = false
+      if (auto && autoplay) track("autoplay_advance", { ...spotParams(next, 0), shuffle: false })
+      load(next, 0, autoplay)
     }
-    // Created once; volume is applied in onReady from the initial state.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    const play = () => {
+      const a = audio.current
+      l.stopped = false
+      l.wantPlay = true
+      setUnavailable(false)
+      const pl = l.playlist
+      if (a && pl && !l.silent && l.loaded?.album === pl.album && l.loaded.index === l.index) {
+        a.play().catch(() => {})
+        return
+      }
+      if (pl) load(pl, l.index, true, false)
+    }
+
+    const pause = () => {
+      if (l.wantPlay) track("song_pause", { ...spotParams(l.playlist, l.index), position_s: Math.round(audio.current?.currentTime ?? 0) })
+      l.wantPlay = false
+      loadToken.current++
+      setConnecting(false)
+      if (l.loaded && !l.silent) audio.current?.pause()
+      else setPlayState("paused")
+    }
+
+    const stop = () => {
+      if (!l.stopped) track("song_stop", { ...spotParams(l.playlist, l.index), position_s: Math.round(audio.current?.currentTime ?? 0) })
+      l.stopped = true
+      l.wantPlay = false
+      loadToken.current++
+      setConnecting(false)
+      const a = audio.current
+      if (a && l.loaded && !l.silent) {
+        a.pause()
+        a.currentTime = 0
+      }
+      setPosition(0)
+      setPlayState("stopped")
+    }
+
+    const shuffleAll = (autoplay = true) => {
+      if (autoplay) track("shuffle_all")
+      l.shuffle = true
+      setShuffle(true)
+      const next = randomTrack(l.playlist ? [l.playlist.artist.name] : [])
+      if (next) load(next.playlist, next.index, autoplay)
+    }
+
+    return { load, advance, mediaError, play, pause, stop, shuffleAll }
   }, [])
 
-  // Poll position while playing (the YouTube API has no time-update event).
+  // The <audio> element, made once on the client.
   useEffect(() => {
-    if (playState !== "playing" && playState !== "buffering") return
-    const id = window.setInterval(() => {
-      const p = yt.current
-      if (!p) return
-      setPosition(p.getCurrentTime() || 0)
-      const d = p.getDuration()
-      if (d > 0) setDuration(d)
-    }, 250)
-    return () => window.clearInterval(id)
-  }, [playState])
+    const a = new Audio()
+    a.preload = "auto"
+    // CORS mode, so Web Audio may read the samples (the preview CDN allows any origin).
+    a.crossOrigin = "anonymous"
+    a.volume = 0.7
+    setOutputVolume(0.7, false)
+    audio.current = a
+    const l = live.current
+    // Events count only while the src is the current track's preview (not the unlock clip, and
+    // not the previous track being torn down while the next one's link is looked up).
+    const ours = () => !l.silent && l.loaded !== null
+    const on: [keyof HTMLMediaElementEventMap, () => void][] = [
+      [
+        "playing",
+        () => {
+          if (!ours()) return
+          l.failures = 0
+          l.stopped = false
+          l.wantPlay = true
+          setPlayState("playing")
+          if (Number.isFinite(a.duration)) setDuration(a.duration)
+          const pl = l.playlist
+          const song = pl?.album.songs[l.index]
+          if (pl && song) track("song_play", { ...spotParams(pl, l.index), shuffle: l.shuffle })
+        },
+      ],
+      ["pause", () => ours() && !a.ended && setPlayState(l.stopped ? "stopped" : "paused")],
+      ["waiting", () => ours() && setPlayState("buffering")],
+      ["timeupdate", () => ours() && setPosition(a.currentTime || 0)],
+      ["durationchange", () => ours() && Number.isFinite(a.duration) && setDuration(a.duration)],
+      [
+        "ended",
+        () => {
+          if (!ours()) return
+          track("song_complete", spotParams(l.playlist, l.index))
+          engine.advance(1, true)
+        },
+      ],
+      ["error", () => ours() && engine.mediaError()],
+    ]
+    for (const [type, fn] of on) a.addEventListener(type, fn)
+
+    // Safari lets an element play() without a fresh gesture only once it has played inside one;
+    // preview lookups are async, so play a silent clip on the first click or key press.
+    const unlock = () => {
+      window.removeEventListener("pointerdown", unlock, true)
+      window.removeEventListener("keydown", unlock, true)
+      // Inside the gesture, the audio context may start: route the player through it now.
+      attachMediaElement(a)
+      resumeAudio()
+      if (l.loaded) return
+      l.silent = true
+      a.src = SILENT
+      a.play()
+        .catch(() => {})
+        .finally(() => {
+          if (l.silent) a.pause()
+        })
+    }
+    window.addEventListener("pointerdown", unlock, true)
+    window.addEventListener("keydown", unlock, true)
+
+    return () => {
+      window.removeEventListener("pointerdown", unlock, true)
+      window.removeEventListener("keydown", unlock, true)
+      for (const [type, fn] of on) a.removeEventListener(type, fn)
+      a.pause()
+      a.removeAttribute("src")
+      a.load()
+      audio.current = null
+    }
+  }, [engine])
 
   const api: Player = {
     library: musicLibrary,
@@ -296,65 +424,65 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     shuffle,
     repeat,
     mediaOpen: !!current,
-    status:
-      playState === "playing"
-        ? "Playing"
-        : playState === "paused"
-          ? "Paused"
-          : playState === "stopped"
-            ? "Stopped"
-            : playState === "buffering"
-              ? "Buffering..."
-              : current
-                ? "Ready"
-                : "",
-    playAlbum: (artist, album, i = 0) => load({ artist, album }, i, true),
+    status: connecting
+      ? "Connecting..."
+      : unavailable
+        ? "Preview unavailable"
+        : playState === "playing"
+          ? "Playing"
+          : playState === "paused"
+            ? "Paused"
+            : playState === "stopped"
+              ? "Stopped"
+              : playState === "buffering"
+                ? "Buffering..."
+                : current
+                  ? "Ready"
+                  : "",
+    playAlbum: (artist, album, i = 0) => engine.load({ artist, album }, i, true),
     playIndex: (i) => {
-      if (live.current.playlist) load(live.current.playlist, i, true)
+      if (live.current.playlist) engine.load(live.current.playlist, i, true)
     },
-    play: () => {
-      const p = yt.current
-      live.current.stopped = false
-      if (!p) {
-        live.current.pendingPlay = true
-        return
-      }
-      if (playState === "undefined" && live.current.playlist) {
-        load(live.current.playlist, live.current.index, true)
-        return
-      }
-      p.playVideo()
+    prepareAlbum: (artist, album) => prefetchAlbum(artist, album),
+    play: engine.play,
+    pause: engine.pause,
+    stop: engine.stop,
+    next: () => {
+      track("song_skip", { direction: "next", ...spotParams(live.current.playlist, live.current.index) })
+      engine.advance(1, false)
     },
-    pause: () => yt.current?.pauseVideo(),
-    stop: () => {
-      live.current.stopped = true
-      const p = yt.current
-      if (!p) return
-      p.pauseVideo()
-      p.seekTo(0, true)
-      setPosition(0)
-      setPlayState("stopped")
+    previous: () => {
+      track("song_skip", { direction: "previous", ...spotParams(live.current.playlist, live.current.index) })
+      engine.advance(-1, false)
     },
-    next: () => advance(1, false),
-    previous: () => advance(-1, false),
     seek: (s) => {
-      const p = yt.current
-      if (!p) return
-      p.seekTo(Math.max(0, s), true)
+      const a = audio.current
+      if (!a || !live.current.loaded || live.current.silent) return
+      a.currentTime = Math.max(0, s)
       setPosition(Math.max(0, s))
     },
     setVolume: (v) => {
       const clamped = Math.max(0, Math.min(100, Math.round(v)))
       setVolumeState(clamped)
-      yt.current?.setVolume(clamped)
+      // Through Web Audio when attached; otherwise on the element itself.
+      if (!setOutputVolume(clamped / 100, mute) && audio.current) audio.current.volume = clamped / 100
     },
     setMute: (m) => {
+      if (m !== mute) track("mute_toggle", { enabled: m })
       setMuteState(m)
-      if (m) yt.current?.mute()
-      else yt.current?.unMute()
+      if (!setOutputVolume(volume / 100, m) && audio.current) audio.current.muted = m
     },
-    setShuffle,
-    setRepeat,
+    setShuffle: (on) => {
+      if (on !== live.current.shuffle) track("shuffle_toggle", { enabled: on })
+      live.current.shuffle = on
+      setShuffle(on)
+    },
+    shuffleAll: (autoplay) => engine.shuffleAll(autoplay),
+    setRepeat: (on) => {
+      if (on !== live.current.repeat) track("repeat_toggle", { enabled: on })
+      live.current.repeat = on
+      setRepeat(on)
+    },
   }
 
   return <PlayerContext.Provider value={api}>{children}</PlayerContext.Provider>

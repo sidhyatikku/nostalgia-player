@@ -1,7 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { isAnim, type AnimImage, type SkinImage } from "./types"
+import { isAnim, type AnimImage, type SkinImage, type StaticImage } from "./types"
+
+const TRANSPARENT = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+
+/** A fully transparent stand-in image of the given size (an element that must have an image but draws nothing). */
+export const blankImage = (w: number, h: number): StaticImage => ({ src: TRANSPARENT, w, h })
 
 type PictureProps = {
   img: SkinImage | null | undefined

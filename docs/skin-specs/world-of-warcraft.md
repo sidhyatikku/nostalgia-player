@@ -341,3 +341,54 @@ Coordinates are view-relative (x,y). "map" = `mappingImage` colour.
 **Where Artist → Album → Song library browsing fits best**
 - The **playlist window**: the right-hand `plListBox1` already lists "Now Playing" + collections and drives `playlist1` on selection, and the `plSearchEdit` box already searches Author/Title/Album/AlbumArtist/Genre. Populate the listbox with a drill-down (Artists → Albums → "All songs") or reuse the auto-playlist names ("All Music"), and let selection fill `playlist1` (double-click = play, exactly as `playSelPlaylist()` does). The `btnCdRip` slot (#0066ff in `pl_set`) could be repurposed as a "Library/Now Playing" toggle since CD ripping is meaningless.
 - Secondary: the info window's menu-and-pages pattern could host a themed "browse" panel, but it's image-based and less suitable.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/world-of-warcraft/`: `index.tsx` (controlView, window state, sizes), `main-view.tsx` (the shield and the colour state machine), `theme.tsx` (the two colour sets, the per-window colour followers, the 8-piece gilded frames), `side-views.tsx` (playlist, visualization, equalizer), `info-view.tsx` (the 16-page information window), and `tsf-template.tsx`, the parts of TheSkinsFactory's 2005 template shared with the S.T.A.L.K.E.R. port (alphaBlendTo, controlView mailboxes, resize grip and remembered sizes, library listbox + search, vis overlays).
+
+Album window: the visualization window's gilded 8-piece frame (following the bronze/gold theme on its own 500 ms timer), its visSet ◀ ▶ flipping between info and art and its × closing it (`side-views.tsx` `AlbumView`), info page in the main display's gold on black, 392×300 (min 392×264) left of the shield (where the info and visualization windows, closed by default, also open), open by default (the shared `useAlbumWindow` setting, which the stage's album button also flips; first in the phone order) and toggled by clicking the metadata text (through a new `remoteCallAlbum` mailbox).
+
+**Ported**
+- Main window: bronze and gold bodies, metadata marquee (`updateMetadata`: "Waiting...", then `<status> - <author> - <name> / <album>`), elapsed time ("00:00" when stopped), window buttons, playlist/EQ and vis/info buttons with Show/Hide tooltips, colour knob, volume and seek ball sliders (31-frame strips, per colour), transport with disabled art, pause overlay while playing, and the "Games for Windows" intro GIF (134 frames, ~5 s, once per load, no sound, so it doesn't wait for `powered`).
+- controlView: window buttons write the `remoteCallPl/Eq/Vis/Info`, `minimizeView` and `exitView` mailboxes and a 100 ms timer toggles the window, minimizes or closes, as in `checkRemoteViewStatus()`. `onLoadSkin()` resets `exitView`/`vidViewer`. Open windows persist (`plViewer`/`eqViewer`/`visViewer`/`infoViewer`), the playlist and vis sizes too (`plWidth/plHeight`, capped at 540 px tall, `visWidth/visHeight`).
+- Colour themes: `colorPlayer()`, `htcpMain()`, `htcpCheck()` and `htcpStartup()` statement for statement. `mainBack2` fades over 700 ms (pref `htcpTimer`) and every button image set swaps. The EQ, vis and info windows poll `htcpID` every 500 ms and the playlist every 800 ms (`htcpEq/Pl/Vis/Info`), so they ripple into the new colour 0.5-0.8 s after the shield, with the same 700 ms fade of their `_2` frame pieces and their own button sets.
+- Equalizer: 10 bands, preset prev/next and name (black text over a gold copy), reset (also centres balance), crossfade, SRS on/off with the 300 ms label dimming (speaker 70, labels 100) and the WOW/TruBass sliders hidden while off, speaker size, balance with a value tooltip while dragging.
+- Playlist: the music library (`PlaylistControl`), shuffle/repeat, close, resize grip (drag or arrow keys ±20 px), and the right-hand column: "Media Library" label, search box ("Search..." placeholder cleared on focus, button enabled once something is typed, Enter or the button searches) and the listbox ("Now Playing" plus every album, 14 px rows, double-click plays and jumps back to "Now Playing").
+- Visualization: simulated effect, prev/next (the effect-name band fades in on hover/focus in 200 ms and out in 500 ms), artist/title and rating bands (fade out in 400 ms when the mouse leaves with media open, back in 200 ms on move), 5-star rating ("Rate Song" / "Rated" / "Rating", big empty star when nothing is loaded), resize grip.
+- Info window: `showInfo()`, `infoNavNext/Prev()`, `navCheck()` and `endAlphaBlend()` ported literally, including the `navGo++` argument trick, the 400 ms fade-in from alpha 50, the 500 ms fade-out back to the menu, the page becoming the next page's background, and the link hotspots appearing only after a page has fully faded in (link5 isn't hidden by the arrows, as in the original). All 11 links open 2005 Wayback snapshots.
+
+**Easter eggs and how to trigger them**
+1. **"Games for Windows" intro**: load the skin; the logo animation plays once in the screen and ends transparent.
+2. **Gold ⇄ bronze**: click the small round knob under the screen ("Change Skin Color"). The shield fades in 700 ms and every open window follows 0.5-0.8 s later. Remembered. Clicks during a fade do nothing (`htcpCheck` debounce).
+3. **The startup-flag quirk**: §3.1 above misreads it. `htcpStartup()` skips its `htcpMain()` when `htcpTimerStatus` is "false", but `onLoadMain()` calls `htcpMain()` again right after `htcpStartup()` has saved "true" (js:148-149), so the saved colour and its button set are applied on every load and the first click after load does toggle. What remains, and is ported, is that this second call starts an invisible 700 ms fade to the alpha the body already has, and `htcpCheck()` only flips `htcpStatus` when it ends (WMP fires `onEndAlphaBlend` even at the target alpha): a click on the knob within 0.7 s of the skin loading does nothing.
+4. **Hidden fade speed**: set the `wmp:world-of-warcraft:htcpTimer` localStorage key (ms) and every crossfade uses it.
+5. **Info window**: "i" button on the shield's right. About (2 pages; page 2's "Click here" / "Online Store"), Awards (3 pages; GameSpot, GameSpy, IGN, ActionTrip, Game Revolution, 1UP and the complete list), 10 screenshots, Web Destinations (homepage, trailer, buy, Game with Windows XP). The hotspots only exist once a page has faded in; hover shows the gold underline.
+6. **Dead EQ pill**: the third pill ("-|-") in the EQ's top bar has art but no handler (it was the template's skin-sounds toggle, and this skin has no sounds).
+7. **Keyboard**: Z/X/C/V/B transport. **L** does nothing (`openMediaFile()` without its 'file' argument). On the focused volume ball, Left/Up is louder and Right/Down quieter (reversed versus most skins) and any key unmutes; on the focused seek ball Left/Down −10 s, Right/Up +10 s; on resize grips ±20 px.
+8. **Star ratings** in the vis window (stored per song in a global preference, shared with S.T.A.L.K.E.R.).
+
+**Deviations**
+- Left out: the video window and its settings drawer (it only opened itself for video media), CD ripping (the CD pill has no handler) and the file dialog ("Open Media File" opens the playlist/library).
+- The listbox lists the library's albums instead of WMP playlists, and a search narrows the listbox to albums with a matching artist, album or track title (double-click plays from the first matching track). Single-clicking an album only selects it: `PlaylistControl` can't be pointed at an album from outside.
+- The playlist starts open (it is the music library); the original remembered whatever was open.
+- No play counts, so `UserEffectiveRating` is 0 and the auto-rated stars never show.
+- The vis overlays draw above the effect (the .wms gives the windowless effect zIndex 30, over the overlays). The effect-name text sits at the band's left, as a width-less WMP text would.
+- The speaker label's tooltip uses the names painted on it (Headphones / Normal / Large Speakers).
+
+**Kit gaps worked around locally** (candidates for `components/wmp`)
+- `tsf-template.tsx` `useAlphaBlend`: alphaBlendTo whose end event fires from a timer (also when already at the target) and that waits two frames after an instant `alphaBlend =` set.
+- `tsf-template.tsx` `useControlView`, `ResizeGrip`, `loadViewSize`/`useSaveViewSize`, `LibraryPanel`, `VisScreen`.
+- `ButtonGroup` elements have `onHover` but no leave/focus/blur; the vis prev/next group is wrapped in a div for `hideVisEffectsText()`.
+- `SkinWindow` clamps a new window's y with its unscaled height, so on phones the fit-scaled (453 px wide) playlist is pushed up over the bottom of the 342 px shield, covering the transport bar until it is dragged down or the shield is tapped.
+
+**Not verified**: real-WMP timing of the colour ripple, the vis overlay z-order, playback-driven states (nothing was played in the shared browser), and touch on a phone.
+
+### Kit migration
+
+- From the kit: the TSF template (`useControlView`, `remoteCall`, `loadViewSize` / `useSaveViewSize`, `LibraryPanel`, `VisScreen`) from `components/wmp/tsf.tsx`, `useAlphaBlend` from `motion.tsx`, `ResizeGrip` from `window.tsx`, and the info window's links through `openArchived` (`links.ts`; each keeps its exact 14-digit snapshot stamp, so the URLs are unchanged).
+- The vis prev/next group lost its wrapper div: each arrow now carries `GroupElement` `onLeave` / `onFocus` / `onBlur` next to `onHover`, which is exactly warcraft.wms's per-element `onMouseOut` / `onFocus` / `onBlur`. Moving from one arrow straight onto the other runs hide then show in the same event, so the band stays up as before.
+- `tsf-template.tsx` is now only re-exports of `components/wmp/tsf.tsx`. This skin no longer imports it, and by the end of this migration no other port did either; it is left in place for the final cleanup to delete.
+- Kept local (skin-specific): `theme.tsx` (the two colour sets, the per-window colour followers, the gilded 8-piece frames) and the info window's page machine. The volume / seek `CustomSlider`s were already kit (their strips are side by side, which the kit's `layout="auto"` keeps).
+- Verified in the browser (2026-12-01): vis arrows show / hide the effect-name band on hover, leave, focus and blur (200 / 500 ms); the colour knob fades to gold and back (with the onEnd debounce); Web Destinations links open the same archive URLs; no console errors.

@@ -214,7 +214,7 @@ Not sounded: Return To Full Mode, Close, mini switch / return, shutter button (i
 1. **Two-part power-up on every main load** (§4.1): the LED arcs sit dark for 3 s and then flicker on (`intro_anim.gif`), while the chrome iris opens at 1 s into a Skynet logo and a CRT power-on of the blue UI (`shutter_open.gif` + `open.wav`). Trigger: load the skin, or return from mini mode.
 2. **Shutter button** (the small eye at 228,105, wms:107): sticky toggle. "Close Shutter" plays the CRT power-off → Skynet logo → iris close with `close.wav`; "Open Shutter" replays the power-up. Nothing else changes: the display keeps running under the iris.
 3. **Blind controls under the closed shutter**: the shutter is `passThrough` (wms:132) and `toggleShutter` only clears `tabStop`, so play/stop/prev/next, mute, the clock, seek ±, info/open and EQ/PL/vis buttons under the iris all still work when clicked "through" it (their hover glows are hidden behind the iris). Keyboard focus skips them.
-4. **Shutter race at start-up**: `introTimer` (1 s) and the button share `shutterSub`. Clicking the (enabled) button within the first second plays the close animation and marks the shutter closed; the timer then opens it anyway, leaving the button stuck "down" ("Open Shutter") over an open screen. Clicking during the 8 s opening restarts from the close animation's first frame (a full UI frame), a visible jump.
+4. **Shutter race at start-up**: `introTimer` (1 s) and the button share `shutterSub`. Clicking the (enabled) button within the first second plays the close animation and marks the shutter closed (static iris on); the timer then plays the 8 s opening anyway (with `open.wav` over `close.wav`), and when it ends on its transparent frame the static iris left on by the close shows again: the screen "opens" only to end closed, button down ("Open Shutter"). Clicking during the 8 s opening restarts from the close animation's first frame (a full UI frame), a visible jump.
 5. **Skynet logo badge** (61,57): plays `skynet.wav` (0.16 s) and opens www.terminator3.com.
 6. **Clickable clock**: clicking any digit switches between elapsed and **remaining** time; remaining shows a "−" glyph in the blank slot at 115,146 (wms:113-130, js:304-320). The digits are positioned image strips (`time1..4.left = −digit × 14`), so the clock **follows the seek arc while you drag it** (`value_onchange`, wms:70) — a scrub preview. Minutes ≥ 100 show the 11th/12th glyphs (blank, "−") or nothing.
 7. **Seek ± quirk**: `seekInc` / `seekKey` jump to exactly **1000 s (16:40) once past 900 s**, so on long tracks "Seek Forward" can never pass 16:40 (js:260-266, 476-482).
@@ -261,3 +261,47 @@ Not sounded: Return To Full Mode, Close, mini switch / return, shutter button (i
 5. Dead links: terminator3.com, wbmovies.com, the raincloud trailer streams and the fwlinks → Internet Archive snapshots.
 6. `openDialog` (folder button, mini open, `L`) → the library (playlist window).
 7. Video window, upgrade view and version gate: leave out (audio-only, always "WMP 9").
+
+---
+
+## Port notes
+
+Ported 2026-12-01 to `components/skins/t3-skynet/` (`index.tsx`, `main-view.tsx`, `mini-view.tsx`, `side-views.tsx`, `info-view.tsx`, `frame.tsx`, `extras.tsx`).
+
+Album window: the chrome-pipe frame (`frame.tsx`: ×, resize grip) with the visualization window's ◀ ▶ set flipping between the info page and the zoomed cover (`side-views.tsx` `AlbumView`), 340×300 (min 279×245, the frame's authored size) left of the main window (where the closed-by-default vis window also opens), opened by clicking the main window's scrolling metadata. Full mode only: the mini player's text doesn't toggle it, and the window stays put across mode switches like the other side windows. The open state is the shared `useAlbumWindow()` setting (open by default, also flipped by the stage's album button); on phones the window comes first in the one-side-window-at-a-time order.
+
+**Ported**
+- Main window (317×330) with every control, hover GIF, pressed and sticky state; mini mode (400×81) with the knob sliders; playlist (library), visualization, EQ and info windows on the shared 12-slice frame (pl and vis resizable with mouse or arrow keys on the grip). Open windows persist (`plViewer`, `eqViewer`, `visViewer`, `infoViewer`; the playlist starts open because it is the library).
+- Intro, gated on the first click: closed iris + dark LEDs until then; on power-up the light chase starts and `introTimer` opens the iris 1 s later with `open.wav`. Returning from mini mode remounts the main view and replays it.
+- `toggleShutter` statement for statement (`shutterStatus` ref, sticky button, static iris under the GIFs, `open.wav` / `close.wav`). The shutter layer is click-through, so the controls under the closed iris still work.
+- The glyph clock (`DrawTimeNormalView` arithmetic, out-of-range digits draw nothing), its elapsed/remaining toggle on click, and the clock following the seek arc while dragging.
+- Seek ± / volume ± buttons and arrow keys with the original clamps, including the 900 s → 1000 s jump.
+- Sounds: `buton.wav`, `window.wav`, `skynet.wav`, `open.wav`, `close.wav` exactly where §5 lists them, honouring the EQ's skin-sound button (pref `soundFX`, default on, down = on).
+- Info window: `showInfo` / `navCheck` state machine (instant page swaps), trailer page, Web Destinations page 2 (fan art), WB shield. All 2003 URLs go to `https://web.archive.org/web/2003/<url>`.
+- Hotkeys Z X C V B and L (L opens the library) on every view.
+- EQ: ten LED-bar bands, presets, reset (+ balance), crossfade, SRS WOW, speaker size, TruBass / WOW, balance with its numeric tooltip.
+
+**Easter eggs implemented (how to trigger)**
+1. Power-up: click anywhere on the page; or Switch To Mini Mode (arrow, bottom right) then the ← in the mini bar.
+2. Shutter: the small round "eye" at the top right of the screen. Close it, then click where the play button was: playback still starts.
+3. Start-up race: click the eye within one second of powering on: the iris plays its opening and ends closed, button down.
+4. Skynet badge (top left): `skynet.wav` + the archived terminator3.com.
+5. Clock: click the digits for remaining time ("−").
+6. Seek Forward (the tiny "+" by the seek arc) past 15:00 jumps to 16:40.
+7. Info ("i" under the transport) → Web Destinations → ▶ for the fan-art page; Trailer for the bitrate links; WB shield on the menu.
+8. Hidden skin-sound switch: the waveform button in the EQ.
+
+**Deviations**
+- Video window, WMP 7/8 upgrade view and version gate left out; the file-open dialog maps to the library.
+- `tabStop` changes while the shutter is closed aren't reproduced (the kit buttons are always focusable).
+- The playlist's themed drop-down art (`pl_dropdown*.png`) isn't used; the kit's select is coloured instead. Saved window sizes (`plWidth`…) aren't persisted.
+- Window placement is mine (WMP used its own defaults); the mini bar opens at the main window's top, centred on it.
+- The vis caption shows "Effect: Preset" for 6 s after a change (HL2 convention) rather than until the next tick of a free-running 6 s timer.
+
+**Kit gaps worked around locally**: `extras.tsx` `FillSlider` (slider `foregroundImage` revealed from min to the thumb, for the invisible-thumb LED bars).
+
+**Not verified**: compact (phone) layout; sound playback by ear; exact hit shapes of the knob sliders in mini mode; the archived URLs' content (terminator3.com, raincloud trailers, fwlinks).
+
+### Kit migration
+
+`extras.tsx` is gone: `FillSlider` is the kit `WmpSlider` with `snap="none" thumbSize="base" keys="none" dragEmptyRange slide={false} fillFollows="value"` (`LED_SLIDER` in `side-views.tsx`); deliberately not the kit `Slider`, whose disabled dimming would dim the lit ticks (the old one dimmed only the invisible thumbs). The clock uses `components/wmp/digits` `seekDigits` / `DigitCell` (same arithmetic; out-of-range digits still slide the strip out of the window), and the archived 2003 links use `links` `openArchived`. Kept local: the frame and its resize grip (its arrow keys don't preventDefault, unlike the kit `ResizeGrip`).

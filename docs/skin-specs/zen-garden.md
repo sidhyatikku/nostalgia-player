@@ -181,3 +181,35 @@ Built-in elements used: `<playbutton>`, `<pausebutton>`, `<stopbutton>`, `<prevb
 * Scrolling marquee speed: use ~60 px/s (16 ms tick) for an authentic feel; loop continuously with wrap-around.
 * Instant trays: no animation needed; optional CSS fade is not original.
 * **Library browsing (Artist → Album → Song)**: the top-right playlist sand box (116×121, with the visible drop-down) is the natural spot — drop-down becomes the Artist/Album breadcrumb, list shows albums/songs. If more room is needed, the bottom tray (156×124) could host a library view when no vis is wanted, but keep its original vis/video role as default.
+
+## Port notes
+
+Hand-ported to `components/skins/zen-garden/` (2026-12-01): `index.tsx` (window), `main-view.tsx` (the view and zengarden.js, function for function), `extras.tsx` (local kit gaps).
+
+Album window: `album-view.tsx`, a sand-box tray (the visuals tray's hollow wooden frame bottomboxcc.gif nine-sliced around the playlist tray's raked sand plback.gif, repeated) with the panel's close stone; 290x300, resizable, right of the garden (under it on phones), opened by clicking the metadata on the long stone.
+
+**Ported**
+- The panel, the three wooden tabs (blue glow on hover) and their trays, toggled instantly as in the original: EQ sand box (ten band sliders, Last / Reset / Next with the #10095C hover), playlist sand box (the kit playlist on plback.gif, black text, album drop-down), visuals tray (frame over the black screen, visualization inside). z-order panel > tabs > boxes > screen, so the boxes sit behind the logs.
+- Stones: close, minimize (hover image is close.gif), return to full mode, play/pause (pause covers play while playing), prev/stop/next, all three states each.
+- Volume: the pale stone turns dark slate from the bottom (foreground revealed in place, invisible thumb). Seek: the curved stone between the groove's end stones, borderSize 17, seeks on release.
+- Metadata marquee: `UpdateMetadata()`'s `"Title -- Artist -- 03:45"`, rebuilt only on open/play-state changes, scrolling continuously (even when it fits) with wrap-around, 1 px per step. `scrollingDelay="10"` is under WMP's 30 ms minimum, so the port steps every 30 ms (the kit's clamp).
+- `onload="OnOpenStateChange();Init();"` and the PlayState_onchange → OnOpenStateChange wiring, so `OnPlayStateChange` only runs once (the vis starts hidden if the player is stopped, and comes back at the first state change).
+
+**Quirks / hidden behaviours implemented**
+1. Vis click goes to the *previous* preset (`vis.previous()`), and that choice snaps back to the global (mediacenter) preset at the next play / pause / stop / track change or tray toggle. Only closing the skin (`OnClose`) writes the vis's own preset back.
+2. Double separator `"Title --  -- 03:45"` when a track has no artist (never happens with this library, but the string logic is literal).
+3. The seek thumb's hover/pressed images stay blank as in the .wms (the unused sh.gif glow thumb is not shown).
+
+**Deviations**
+- No video pane, so the "video auto-opens the visuals tray" branch is left out.
+- The playlist shows the kit's header and footer rows (WMP had `columnsVisible="false"`).
+- `preview.png` is composed from the skin's parts with all trays open (312×404). Re-running the importer wipes `public/skins/zen-garden/`.
+
+**Not verified**: marquee speed against real WMP; unused alternates (bottomboxc, closeh, minbc, sh, sk/sk1/sk2) are not exposed.
+
+### Kit migration
+
+Phase 2 (2026-12-01): `extras.tsx` is gone.
+- `FillSlider` (the stone volume) → kit `WmpSlider thumbSize="base" tiled={false} slide={false}`: the foreground is revealed from the bottom and drawn once, anchored at the bottom, as before.
+- `Marquee` → kit `Marquee` (identical); `setVisPreset` → kit `setVisPreset` (`components/wmp/visualizer`).
+- Verified in the browser: volume at 70 / 65 % (reveal edge 13 / 15 px, thumb 10 / 12 px, matching the old rounding), arrow keys, the always-scrolling metadata marquee, no console errors.

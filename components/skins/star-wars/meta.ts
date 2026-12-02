@@ -4,7 +4,7 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "star-wars",
   title: "Star Wars",
-  author: "TheSkinsFactory",
+  author: "TheSkinsFactory for Alienware",
   year: 2005,
   preview: { src: "/skins/star-wars/preview.png", w: 442, h: 254 },
   main: { w: 442, h: 254 },

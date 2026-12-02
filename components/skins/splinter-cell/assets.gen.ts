@@ -7,6 +7,7 @@ export type ImageName = "c_back.png" | "c_link_do.png" | "c_link_hov.png" | "c_l
 export type MapName = "eq_set_map.png" | "m_left_map.png" | "m_mid_left_map.png" | "m_mid_right_map.png" | "m_right_map.png" | "pl_set_map.png" | "vis_set_map.png"
 export type PositionName = "seek_map.png" | "vol_map.png"
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "splinter-cell",
   "title": "Splinter Cell",
@@ -622,5 +625,6 @@ export const assets: {
       "region": "M0 0h47v1h-47zM0 1h48v1h-48zM0 2h49v1h-49zM0 3h51v1h-51zM0 4h52v1h-52zM0 5h53v1h-53zM0 6h55v1h-55zM0 7h56v1h-56zM0 8h58v1h-58zM0 9h59v1h-59zM0 10h60v1h-60zM0 11h62v1h-62zM0 12h63v1h-63zM0 13h64v1h-64zM0 14h66v1h-66zM0 15h67v1h-67zM2 16h66v1h-66zM10 17h58v1h-58zM15 18h54v1h-54zM18 19h51v1h-51zM21 20h49v1h-49zM24 21h46v1h-46zM26 22h45v1h-45zM29 23h43v1h-43zM31 24h41v1h-41zM33 25h40v1h-40zM34 26h39v1h-39zM36 27h38v1h-38zM38 28h36v1h-36zM39 29h36v1h-36zM41 30h35v1h-35zM43 31h33v1h-33zM44 32h33v1h-33zM45 33h32v1h-32zM46 34h32v1h-32zM48 35h30v1h-30zM48 36h31v1h-31zM49 37h31v1h-31zM50 38h30v1h-30zM51 39h30v2h-30zM52 41h30v1h-30zM53 42h29v2h-29zM54 44h28v2h-28zM55 46h27v2h-27zM56 48h26v2h-26zM57 50h25v3h-25zM58 53h24v3h-24zM59 56h23v3h-23zM60 59h22v3h-22zM61 62h21v2h-21z"
     }
   },
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

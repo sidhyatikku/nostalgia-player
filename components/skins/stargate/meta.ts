@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Stargate",
   author: "Fireball",
   year: 2004,
-  preview: { src: "/skins/stargate/backgroundimage.bmp.png", w: 512, h: 410 },
+  // Composed from the skin's parts: the gate with its event horizon (visback.bmp).
+  preview: { src: "/previews/stargate.png", w: 512, h: 410 },
   main: { w: 512, h: 410 },
 }

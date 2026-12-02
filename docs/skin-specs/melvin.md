@@ -333,3 +333,44 @@ No buttongroups/mappingImages in this skin. `transparencyColor=""` on most butto
 * Fonts: text uses WMP default face (Tahoma/Arial-class 7–14 px bold); bitmap-crisp rendering, no anti-aliased scaling. Render at integer scale with `image-rendering: pixelated`.
 * `view.close()` / `view.minimize()` / `returnToMediaCenter()` need app equivalents (close → back to carousel; minimize → dock; return-to-full-mode → app's standard/library UI).
 * **Library browsing (Artist → Album → Song)**: the right flipper's playlist board (120×136, blue) is the natural home — reuse its drop-down row (`dropDownVisible="true"`) as an Artist/Album breadcrumb picker with songs in the list, and keep Melvin's `plhimove` gaze on click. Alternative: open a larger "sign" board from the same flipper. Nothing in mini mode.
+
+## Port notes
+
+Hand-ported to `components/skins/melvin/` (2026-12-01): `index.tsx` (window), `main-view.tsx` (the view and melvin.js, function for function), `eyes.tsx` (eyes, lids, mini pupils), `boards.tsx` (EQ and playlist boards), `buttons.tsx` (built-in transport buttons), `extras.tsx` (local kit gaps).
+
+Album window: `album-view.tsx`, one of Melvin's boards (`Board`: the black frame and blue face of the playlist board) with the album title along its top and the flippers' bold "x" to close it; 290x300, resizable, right of Melvin (under him on phones), opened by clicking the song title on his belly.
+
+**Ported**
+- Full mode, both boards (separately or together, the "T" pose) and Mini Melvin, as instant visibility swaps. `shrink()` resizes the window to 280×130 around its top-left corner, so Mini Melvin stands where big Melvin's head was; leaving it discards open boards, as in the original.
+- All 14 gaze handlers with their exact targets and durations (`moveTo` = `Layer moveMs`), mini-mode pupils clipped to their 7×9 windows, lids clipped to clip.gif's red ellipse (the path was generated from the original GIF, since the imported PNG has both its colours keyed).
+- `OnPlayStateChange` / `OnOpenStateChange` / `eyes()` / `eyeclosed()`: asleep on pause/stop (1.5 s), awake on play (1.5 s), a blink (1 s down, 1 s up) at every track start, belly white while paused/stopped. A cued, never-played track (the player context's `ready`) counts as stopped, so Melvin dozes off shortly after the skin opens.
+- Bow-tie straps: volume (live) and seek (on release), their yellow foreground revealed from the left over the red strap, hit-tested on the strap shape (`shapes` added to the import config for track.gif / track2.gif).
+- EQ board: Balance, Bass, Treble, Volume, RESET, with `AdjustAudio()`'s linear blend of bands 2–9, the Bass/Treble band 10/1 bindings and Bass's larger borderSize. Playlist board: the kit playlist (album drop-down = `dropDownVisible`), one Title column, blue.
+- Visualization in the belly: click = next preset, chest asterisk = previous (with the original's "next visualization" tooltip).
+
+**Easter eggs implemented**
+1. Eyes follow the mouse: hover any control (chest icons, flipper buttons, foot buttons, board sliders/labels, the "x"s).
+2. Bloodshot freak-out: hover "Return to Full mode" (right foot), "_" or "x" (feet). The pupils drop in 100 ms and the whites swap to rfreak/lfreak. `freak()`'s undefined `onendmove(...)` call is ported as its two assignments (JScript ran them as arguments before failing; ES5+ would throw first and lose the gag).
+3. Cross-eyed: hover the chest asterisk (full) or the blue down-arrow on Mini Melvin (`crossem`).
+4. Sleeps when paused/stopped, wakes on play, blinks on every new track.
+5. Mini Melvin: arrow on the left foot; his tiny pupils look at each control.
+6. Clicking inside the playlist makes him look at the board (`plhimove`). Real WMP never raised `onclick` for PLAYLIST, so this probably never fired in 2000.
+7. Quirks kept: asterisk tooltip says "next" but goes back; Bass shows band 10 and Treble band 1; RESET leaves the knobs where they were when bands 1 and 10 were already 0; mini buttons are blue at rest, orange on hover.
+
+**Deviations**
+- No video pane (music is audio), so the "video in mini mode restores full mode" branch is unreachable and left out.
+- The blink lid's `onendmove` return runs on a timer instead of transitionend (a background tab skips transitions and would leave the lid shut); WMP's endless zero-distance `onendmove` loop is dropped after one no-op.
+- The belly's white is extended 1 px under the body outline to avoid a seam when the stage scales.
+- The playlist shows the kit's header and footer rows (WMP had `columnsVisible="false"`).
+- `preview.png` is composed from the skin's parts (body, flippers, eyes, icons, 70 % volume strap), cropped to 312×336. Re-running the importer wipes `public/skins/melvin/`, so it would need re-composing.
+
+**Not verified**: lid/pupil animation smoothness in a visible tab (the test pane was hidden, so transitions were skipped; end states and timers were checked through the DOM); the unreferenced tie.gif / littleeye.gif / playhl.gif are not exposed.
+
+### Kit migration
+
+Phase 2 (2026-12-01): `extras.tsx` is gone.
+- `WmpSlider` (bow-tie straps, board sliders) → kit `WmpSlider` with `snap="edge" thumbSize="base" tiled={false} slide={false}` (the `SLIDER` preset exported from `boards.tsx`); `clip`, `onHover` / `onLeave`, `thumbDown` unchanged.
+- `WrapText` → kit `WrapText` (same defaults). `HoverText` → kit `SkinText` with `onHover` / `onLeave` (it takes the mouse for them; no forced `hoverColor` wrapper needed).
+- `writeGains({ band: gain })` → kit `writeGains` (partial record update, identical).
+- Kept local: the multi-element `moveto()` in `main-view.tsx` (one state record for every pupil and lid, the blink lid's timer-driven return and the dropped zero-distance re-issue loop). It is skin-specific and not covered by the kit's per-element `useMover`.
+- Verified in the browser: strap thumbs and reveal at 70 / 65 % (same rounding), strap arrow keys, board Bass drag (bands 2–9 written, gaze `resmove` on hover), RESET (hover colour, reset), label gaze, the "_" freak-out (bloodshot eyes on hover, reset on leave), wrapped texts, no console errors.

@@ -7,6 +7,7 @@ export type ImageName = "c_down_do.gif" | "c_down_hov.gif" | "c_down_no.gif" | "
 export type MapName = "bt_map.png" | "x_d_map.png"
 export type PositionName = "seek_map.gif" | "vol_map.gif"
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "xbox-official",
   "title": "Xbox",
@@ -1172,5 +1175,6 @@ export const assets: {
       "region": "M0 3h1v1h-1zM167 3h1v1h-1zM0 4h2v1h-2zM166 4h2v1h-2zM0 5h3v1h-3zM164 5h4v1h-4zM0 6h5v1h-5zM162 6h6v1h-6zM0 7h7v1h-7zM160 7h8v1h-8zM0 8h8v1h-8zM159 8h9v1h-9zM0 9h10v1h-10zM156 9h12v1h-12zM0 10h13v1h-13zM154 10h14v1h-14zM0 11h16v1h-16zM151 11h17v1h-17zM0 12h19v1h-19zM148 12h20v1h-20zM0 13h24v1h-24zM144 13h24v1h-24zM0 14h168v12h-168z"
     }
   },
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

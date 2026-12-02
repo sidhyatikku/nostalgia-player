@@ -13,6 +13,13 @@ export type GroupElement = {
   down?: boolean
   enabled?: boolean
   onHover?: () => void
+  /** WMP onMouseOut. */
+  onLeave?: () => void
+  /** WMP onFocus / onBlur (keyboard focus on the element). */
+  onFocus?: () => void
+  onBlur?: () => void
+  /** WMP tabStop (default true). false keeps the element out of the Tab order. */
+  tabStop?: boolean
 }
 
 type ButtonGroupProps = {
@@ -28,6 +35,11 @@ type ButtonGroupProps = {
   map: HitMap
   elements: GroupElement[]
   visible?: boolean
+  /**
+   * WMP showBackground. false (WMP's default): the base `img` is drawn only inside the
+   * regions of this group's buttons. true: the whole sheet is drawn behind them.
+   */
+  showBackground?: boolean
 }
 
 /**
@@ -47,11 +59,14 @@ export function ButtonGroup({
   map,
   elements,
   visible = true,
+  showBackground = false,
 }: ButtonGroupProps) {
   const [hovered, setHovered] = useState<string | null>(null)
   const [pressed, setPressed] = useState<string | null>(null)
   const [hoverCount, setHoverCount] = useState(0)
   if (!visible) return null
+  // The button regions are disjoint rectangles, so concatenating their paths is their union.
+  const assigned = elements.map((el) => map.regions[el.color.toLowerCase()] ?? "").join("")
 
   return (
     <div
@@ -65,7 +80,17 @@ export function ButtonGroup({
         pointerEvents: "none",
       }}
     >
-      {img && <Picture img={img} style={{ position: "absolute", left: 0, top: 0 }} />}
+      {img && (showBackground || assigned) && (
+        <Picture
+          img={img}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            clipPath: showBackground ? undefined : `path('${assigned}')`,
+          }}
+        />
+      )}
       {elements.map((el) => {
         const region = map.regions[el.color.toLowerCase()]
         if (!region) return null
@@ -81,7 +106,7 @@ export function ButtonGroup({
           <div
             key={el.color}
             role="button"
-            tabIndex={enabled ? 0 : -1}
+            tabIndex={enabled && el.tabStop !== false ? 0 : -1}
             aria-label={el.tooltip}
             aria-pressed={el.down || undefined}
             title={el.tooltip}
@@ -104,7 +129,10 @@ export function ButtonGroup({
             onPointerLeave={() => {
               setHovered((h) => (h === el.color ? null : h))
               setPressed(null)
+              el.onLeave?.()
             }}
+            onFocus={el.onFocus}
+            onBlur={el.onBlur}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault()

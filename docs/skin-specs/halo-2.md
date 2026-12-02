@@ -255,3 +255,40 @@ Close (w−47,3) → `returnToMediaCenter()`; texts in amber; `mpVersion` "Windo
 - Also: 6 floating windows plus the remote → in-page window manager; dead links (halo2.com, bungie.net, fwlinks) → link resolver/Wayback; shutter GIFs have 1-cs frames (custom GIF player for the authored 1.0 s timing); child `shutterStatic` must render under the parent's GIF during the close animation; `openDialog` → search/picker; `L` hotkey is broken in the original (keep or fix deliberately).
 
 **Library browsing**: two natural homes. (a) The **playlist window** — already has a Track # column, Title/Artist/Album, a dropdown slot (`dropDownVisible`) and status totals; use the dropdown or a breadcrumb for Artist ▸ Album and the list for songs. (b) The **info window's menu system** (three big hex buttons, cross-fading pages, prev/next and "Return To Menu") maps cleanly to a Halo-styled Artist → Album → Song drill-down; add it as a 4th menu entry (the code even has an unused `infoMode 4` slot) without removing About/Screenshots/Web Links.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/halo-2/`: `index.tsx` (window state, sounds, prefs), `main-view.tsx`, `side-views.tsx` (playlist, visualization, equalizer), `info-view.tsx`, `frame.tsx` (shared armour frame, close button, resize grip), `extras.tsx` (local kit gaps).
+
+Album window: the shared armour frame (`frame.tsx`: slices, × and resize grip) with the visualization window's ◀ ▶ buttons in the shuffle / repeat slots, which flip between the info page and the zoomed cover (`side-views.tsx` `AlbumView`), 406×300 (min 406×265; 406 is the frame's design width) left of the visor, level with it (where the closed-by-default vis and info windows also open), opened by clicking the visor's scrolling metadata. The open state is the shared `useAlbumWindow()` setting (open by default, also flipped by the stage's album button); on phones the window comes first in the one-side-window-at-a-time order.
+
+**Ported**
+- Main window: armour ring, visor UI (metadata marquee, volume and seek arcs with hover strips, logo, six-button settings group, clock), transport + pause overlay, shutter button, minimize / Return To Full Mode / close (→ `windowManager`).
+- Intro: `introStart()` and `toggleShutter()` ported statement for statement, gated on `powered`. The bronze plate shows until the first click, then 1 s later `shutter_intro.wav` starts and the plate opens at 9 s (no sound and 1 s with skin sounds off). The plate is passThrough and the visor UI is visible under it from the start, so the controls work blind during the intro (§8 #16). If you click the shutter button during the intro, `shutterStatus` desyncs as in the original and the next click replays the opening.
+- The clock's subview has zIndex 30, absolute for a subview, so the digits draw over the plate during the intro. That follows the engine semantics but wasn't checked against real WMP.
+- Side windows: playlist (the music library, open by default, size remembered), visualization (effect-name toast for 6 s, now-playing and rating overlays that fade on mouse-out with media open, size remembered), equalizer (10 bands, preset-name images `eq_N.png`, balance, SRS WOW with 300 ms label dimming, speaker sizes, TruBass/WOW, crossfade, skin-sound toggle), info (About The Game 2 pages, Screenshots 9, Web Links 4 Wayback links, 400 ms cross-fades, nav enable rules). Window open state persists (`plViewer`/`eqViewer`/`visViewer`/`infoViewer`).
+- Sounds as in §5, all through the `soundFX` preference.
+- Compact layout: one side window at a time under the main window.
+
+**Easter eggs and how to trigger them**
+1. **Shortened intro** (TheSkinsFactory's note): open the EQ and click the "wavelength" icon (top bar, left of close) to turn skin sounds off. The next time the skin loads, the plate opens after 1 s with no soundtrack instead of after 9 s. The button's own click plays before the toggle, so turning sounds off clicks and turning them on is silent.
+2. **Cinematic intro**: 17 s `shutter_intro.wav`, plate opens at 9 s.
+3. **Manual shutter**: round button at the ring's top-right, with the original's swapped sounds.
+4. **HALO 2 logo**: plays `logo.wav` and opens halo2.com's 2004 Wayback snapshot.
+5. **Info-mode music**: `imode.wav` (30 s) when the info window is opened after the intro. Windows restored at startup stay silent.
+6. **Clock**: click to switch elapsed/remaining (minus sign), remembered. On a first run (no preference) it starts on *remaining* time, because `onLoadMain()` inverts the default and toggles once.
+7. **VOL / SEEK labels**: hover an arc and its looping flicker GIF fades in (200 ms); the arc also swaps to its bright strip.
+8. **Star ratings**: hover the vis window's top right and click 1-5 stars ("Rated"), stored per song.
+9. **Keyboard**: Z/X/C/V/B transport anywhere; arrows on focused sliders (volume ±5 and any key unmutes, seek ±10 s, EQ ±1, balance ±10, TruBass/WOW ±6) and on resize grips (±20 px). **L** does nothing, as in the original (`openMediaFile()` without its argument).
+
+**Deviations**
+- Main-window buttons act directly instead of through the invisible controlView's 100 ms preference polling.
+- No upgradeView (WMP version gate), video window or video-settings remote (video only), file-open dialog ("Open Media File" opens the library).
+- `UserEffectiveRating` (auto rating) has no play history to come from, so it equals the user rating. Unrated songs show "Rate Song" and no auto stars.
+- Sounds overlap (kit `useSkinSounds`). If WMP's `theme.playSound` was single-channel like Win32 `PlaySound`, clicking a button would have cut off the intro or `imode.wav`; that wasn't verified, so it isn't emulated.
+- The vis effect name is centred in its bar. The `<text>` has `horizontalAlignment="center"` but no width; at its literal left it would sit half under the frame.
+- The vis frame art is passThrough, so a transparent drag ring over its border keeps the window draggable.
+
+**Not verified**: sound timing by ear (the browser pane was muted/hidden), the clock-over-plate z-order against real WMP, and touch on a phone.

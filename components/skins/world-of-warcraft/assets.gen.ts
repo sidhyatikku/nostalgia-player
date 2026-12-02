@@ -7,6 +7,7 @@ export type ImageName = "c_back.jpg" | "c_link_1_hov.jpg" | "c_link_1_no.jpg" | 
 export type MapName = "c_link_1_map.png" | "c_link_2_map.png" | "c_link_3_map.png" | "c_link_4_map.png" | "c_link_5_map.png" | "c_menu_map.png" | "eq_set_map.png" | "m_left_map.png" | "m_pause_map.png" | "m_right_map.png" | "m_top_map.png" | "m_trans_map.png" | "pl_set_map.png" | "vid_set_map.png" | "vis_set_map.png"
 export type PositionName = "seek_map.png" | "volume_map.png"
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "world-of-warcraft",
   "title": "World of Warcraft",
@@ -1414,5 +1417,6 @@ export const assets: {
       "region": "M0 0h15v1h-15zM0 1h16v1h-16zM0 2h17v1h-17zM0 3h18v1h-18zM0 4h19v1h-19zM0 5h20v1h-20zM0 6h21v1h-21zM0 7h22v1h-22zM0 8h23v1h-23zM0 9h24v1h-24zM0 10h25v1h-25zM0 11h26v1h-26zM0 12h27v1h-27zM0 13h28v1h-28zM0 14h29v1h-29zM0 15h30v1h-30zM0 16h31v1h-31zM0 17h33v1h-33zM1 18h33v1h-33zM3 19h32v1h-32zM4 20h32v1h-32zM5 21h32v1h-32zM6 22h32v1h-32zM7 23h32v1h-32zM8 24h32v1h-32zM9 25h32v1h-32zM10 26h32v1h-32zM11 27h32v1h-32zM12 28h32v1h-32zM13 29h32v1h-32zM14 30h32v1h-32zM15 31h32v1h-32zM16 32h32v1h-32zM17 33h32v1h-32zM18 34h32v1h-32zM19 35h32v1h-32zM20 36h32v1h-32zM21 37h32v1h-32zM22 38h32v1h-32zM23 39h32v1h-32zM24 40h32v1h-32zM25 41h32v1h-32zM26 42h32v1h-32zM27 43h32v1h-32zM28 44h32v1h-32zM29 45h33v1h-33zM30 46h33v1h-33zM31 47h33v1h-33zM33 48h32v1h-32zM34 49h32v1h-32zM35 50h32v1h-32zM36 51h32v1h-32zM37 52h32v1h-32zM38 53h32v1h-32zM39 54h32v1h-32zM40 55h32v1h-32zM41 56h32v1h-32zM42 57h32v1h-32zM43 58h32v1h-32zM44 59h32v1h-32zM45 60h32v1h-32zM46 61h32v1h-32zM47 62h32v1h-32zM48 63h32v1h-32zM49 64h32v1h-32zM50 65h32v1h-32zM51 66h32v1h-32zM52 67h32v1h-32zM53 68h32v1h-32zM54 69h32v1h-32zM55 70h31v1h-31zM56 71h30v1h-30zM57 72h29v1h-29zM58 73h28v1h-28zM59 74h27v1h-27zM60 75h26v1h-26zM62 76h24v1h-24zM63 77h23v1h-23zM64 78h22v1h-22zM65 79h21v1h-21zM66 80h20v1h-20zM67 81h19v2h-19zM68 83h18v1h-18z"
     }
   },
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

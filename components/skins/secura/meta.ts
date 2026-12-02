@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "secura",
   title: "Secura",
-  author: "TheSkinsFactory",
+  author: "Henrik Löwenadler (TheSkinsFactory) for E-monee.com",
   year: 2001,
-  preview: { src: "/skins/secura/antiglow.gif.sprite.png", w: 420, h: 420 },
+  // The archive has no preview.png: the face composed from its parts (public/previews/secura.png).
+  preview: { src: "/previews/secura.png", w: 420, h: 420 },
   main: { w: 420, h: 420 },
 }

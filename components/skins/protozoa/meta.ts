@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "protozoa",
   title: "Protozoa",
-  author: "Infinil",
+  author: "Dan Mauch (Infinil)",
   year: 2001,
-  preview: { src: "/skins/protozoa/base_clip.gif.png", w: 405, h: 417 },
+  // Composed from the skin's parts with both drawers open.
+  preview: { src: "/previews/protozoa.png", w: 405, h: 417 },
   main: { w: 405, h: 417 },
 }

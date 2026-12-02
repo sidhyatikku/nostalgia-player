@@ -6,6 +6,6 @@ export const meta: SkinMeta = {
   title: "The Unit",
   author: "TheSkinsFactory",
   year: 2001,
-  preview: { src: "/skins/the-unit/mainbody.png", w: 530, h: 347 },
+  preview: { src: "/previews/the-unit.png", w: 530, h: 347 },
   main: { w: 530, h: 347 },
 }

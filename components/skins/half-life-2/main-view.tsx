@@ -58,7 +58,8 @@ type MainViewProps = {
     eq: boolean
     vis: boolean
     info: boolean
-    toggle: (view: "pl" | "eq" | "vis" | "info") => void
+    album: boolean
+    toggle: (view: "pl" | "eq" | "vis" | "info" | "album") => void
     openLibrary: () => void
   }
 }
@@ -219,7 +220,8 @@ export function MainView({ windowManager, powered, playSound, views }: MainViewP
           scrolling
           scrollDelay={80}
           scrollAmount={2}
-          passThrough
+          tooltip={views.album ? "Hide Album Info" : "Show Album Info"}
+          onClick={() => views.toggle("album")}
         />
         <SkinText
           x={76}

@@ -28,8 +28,6 @@ type EyeProps = {
   blink: Move
   /** eyeclose1 / eyeclose2: the sleep lid. */
   sleep: Move
-  /** eyelid's onendmove: lift the lid back up. */
-  onBlinkEnd: () => void
   visible: boolean
 }
 
@@ -38,7 +36,7 @@ type EyeProps = {
  * clipped to the eye. The eye subview has no explicit size, so the pupil isn't clipped: at the
  * extreme gaze positions it overhangs the outline by a pixel or two, as in WMP.
  */
-export function Eye({ side, freaked, pupil, blink, sleep, onBlinkEnd, visible }: EyeProps) {
+export function Eye({ side, freaked, pupil, blink, sleep, visible }: EyeProps) {
   const r = side === "right"
   const white = I[r ? "righteye.gif" : "lefteye.gif"]
   const bloodshot = I[r ? "rfreak.gif" : "lfreak.gif"]
@@ -53,7 +51,7 @@ export function Eye({ side, freaked, pupil, blink, sleep, onBlinkEnd, visible }:
     >
       <Layer x={pupil.x} y={pupil.y} moveMs={pupil.ms} img={I[r ? "reye.gif" : "leye.gif"]} />
       <Layer z={2} w={22} h={30} style={{ clipPath: `path('${LID_CLIP}')` }}>
-        <Layer x={blink.x} y={blink.y} moveMs={blink.ms} img={I["eyelid.gif"]} onEndMove={onBlinkEnd} />
+        <Layer x={blink.x} y={blink.y} moveMs={blink.ms} img={I["eyelid.gif"]} />
         <Layer x={sleep.x} y={sleep.y} moveMs={sleep.ms} img={I["eyelid.gif"]} />
       </Layer>
     </Layer>

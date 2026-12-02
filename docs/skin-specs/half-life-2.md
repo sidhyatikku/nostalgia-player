@@ -280,3 +280,9 @@ Strip (w−78,5; `vis_set_*`, map `pl_set_map`): #0000ff "Previous Visualization
 7. `openDialog('FILE_OPEN')` (open button + L hotkey) → map to a YouTube URL prompt / library browser.
 
 **Where Artist → Album → Song browsing fits**: HL2's playlist window has `dropDownVisible="true"` — the native WMP playlist drop-down above the list. Render that drop-down as a themed (black/orange) selector offering "Now Playing / Artists / Albums …", with the list area showing the drill-down results (columns already include Artist and Album; double-click plays). Since the skin ships no dropdown art, a simple orange-on-black select matching `#FF7A22` is faithful. Alternative: the info window's menu/page system (λ logo) is image-driven and better left as the content gallery.
+
+## Port notes
+
+### Kit migration
+
+Checked for the kit migration: this port had no local helpers to replace (its sliders, buttons, playlist, timers and visualizer were already kit components). The frame's inline resize grip stays local (its art is drawn unclipped under a separate hit area and its arrow keys don't preventDefault, unlike the kit `ResizeGrip`).

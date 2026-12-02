@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "melvin",
   title: "Melvin",
-  author: "Ed Averett, Averett Associates",
+  author: "Ed Averett, Averett & Associates",
   year: 2000,
-  preview: { src: "/skins/melvin/trial1.gif.png", w: 171, h: 336 },
+  // Composed from the skin's parts (body, flippers, eyes, chest icons), cropped to the penguin.
+  preview: { src: "/previews/melvin.png", w: 312, h: 336 },
   main: { w: 440, h: 336 },
 }

@@ -7,6 +7,7 @@ export type ImageName = "1.gif" | "2.gif" | "3.gif" | "b1.gif" | "b2.gif" | "b3.
 export type MapName = never
 export type PositionName = never
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "zen-garden",
   "title": "Zen Garden",
@@ -265,5 +268,6 @@ export const assets: {
   },
   "maps": {},
   "positions": {},
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

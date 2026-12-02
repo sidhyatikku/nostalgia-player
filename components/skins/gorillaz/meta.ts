@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Gorillaz",
   author: "EMI Parlophone",
   year: 2001,
-  preview: { src: "/skins/gorillaz/head_bg.gif.png", w: 781, h: 410 },
+  // Composed from the skin's parts with both ear pods open.
+  preview: { src: "/previews/gorillaz.png", w: 781, h: 467 },
   main: { w: 781, h: 467 },
 }

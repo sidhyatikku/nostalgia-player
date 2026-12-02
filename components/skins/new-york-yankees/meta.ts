@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "New York Yankees",
   author: "TheSkinsFactory",
   year: 2002,
-  preview: { src: "/skins/new-york-yankees/vol.png", w: 2574, h: 74 },
+  // Composed from the skin's own art (mainbody + controls); the archive has no preview.png.
+  preview: { src: "/previews/new-york-yankees.png", w: 447, h: 226 },
   main: { w: 447, h: 226 },
 }

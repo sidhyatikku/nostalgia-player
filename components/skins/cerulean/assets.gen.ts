@@ -7,6 +7,7 @@ export type ImageName = "close_01df.bmp" | "close_02rv.bmp" | "close_03dwn.bmp" 
 export type MapName = "eq_pl_map.bmp" | "min_close_map.bmp" | "transport_map.bmp"
 export type PositionName = never
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "cerulean",
   "title": "Cerulean",
@@ -243,5 +246,6 @@ export const assets: {
     }
   },
   "positions": {},
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

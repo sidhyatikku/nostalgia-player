@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Plasma Steel",
   author: "G.K. a Gamer",
   year: 2011,
+  // Every control is painted into the background.
   preview: { src: "/skins/plasma-steel/bg.png", w: 350, h: 467 },
-  main: { w: 400, h: 500 },
+  main: { w: 350, h: 467 },
 }

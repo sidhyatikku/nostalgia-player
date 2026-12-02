@@ -1,0 +1,577 @@
+<!--
+©2000 Microsoft Corporation. All Rights Reserved
+-->
+
+<theme id="Utomjording"
+    author="Henrik Löwenadler, HL Design of SkinWerkz"
+    copyright="©2000 Microsoft Corporation. All rights reserved."
+    >
+    <view width="450" height="350"
+      backgroundColor="none"
+      transparencyColor="#FF00FF"
+      titleBar="false" resizable="false"
+      scriptFile="Utomjording.js;res://wmploc.dll/RT_TEXT/#132;"
+      onLoad="Init();"
+      onClose="OnClose();"
+      >
+      <player
+            PlayState_onchange="OnPlayStateChange();"
+            OpenState_onchange="OnOpenStateChange();"
+            >
+      </player>
+
+      <subview zIndex="-1"
+            left="127" top="104" width="200" height="148"
+             visible="true" background="BaseScreen.bmp"
+       >
+           
+		<!-- Video Subview -->
+		   
+		<subview id="Videoview" 
+                left="0" top="0" width="200" height="148"
+                backgroundImage="BaseScreen.bmp"
+                visible="true"
+                >
+    
+                <video id="vid" visible="true"
+                	left="0" top="0" width="200" height="148"
+                	onVideoStart="StartVideo();"
+                	onVideoEnd="EndVideo();"
+
+                >
+                </video>
+        </subview>
+		
+		<!-- Visualization Subview -->
+		
+        <subview id="vis"
+                left="0" top="0" width="200" height="148"
+                backgroundImage="BaseScreen.bmp"
+                visible="true"
+                >
+            <effects id="visEffects"
+                left="0" top="0" width="200" height="148"
+                windowed="false" 
+                currentEffectType="ambience"
+				visible = "wmpenabled:player.controls.stop"
+				onClick="JScript:visEffects.next();"
+				onDblClick="JScript:visEffects.settings();"
+                
+                >
+           </effects>
+		   <buttongroup left="236" top="260"
+               	  mappingImage="presetsmap.bmp"
+                  image="presets.bmp"
+            	  hoverImage="presets.bmp"
+              	  downImage="presets.bmp"
+              	  disabledImage="presets.bmp">
+      
+                  <buttonelement id="bVisToggle"
+					mappingColor="#FB0000"
+                    upToolTip="Previous visualization"
+                    onClick="VisClick();"
+                      >
+                  </buttonelement>
+                  <buttonelement id="bVisToggle"
+					mappingColor="#0903FB"
+                     upToolTip="Next visualization"
+                    onClick="VisClick2();"
+                      >
+                  </buttonelement>
+             </buttongroup>
+        
+       </subview>
+		  
+     
+	 		<!-- Playlist Subview -->
+
+          <subview id="sPlView"
+                left="0" top="0" width="200" height="148"
+                backgroundImage="BaseScreen.bmp"
+                visible="false"
+				
+                >
+                <playlist id="pl"
+                    left="0" top="0" width="200" height="148"
+					backgroundImage="BaseScreenPL.bmp"
+					foregroundColor="#5D6769"
+					backgroundColor="#A4ADAF"
+					itemPlayingbackgroundColor="#A4ADAF"
+					itemPlayingColor="#FFFFFF"
+                    columnsVisible="false"
+                    columns="name=Name;Duration=Time"
+                    editButtonsVisible="false"
+                    moveButtonsVisible="false"
+                    dropDownVisible="true"
+                    playlistItemsVisible="true"
+                    visible="false"
+					fontSize="7" fontType="Verdana"
+                    >
+                </playlist>
+            </subview>
+			
+			
+			<!-- Information Subview -->
+            
+			<subview id="sInfo"
+                left="0" top="0" width="200" height="148"
+                backgroundColor="#FFFFFF"
+                visible="false"
+                backgroundImage="BaseScreen.bmp"
+				
+                >
+               <button left="15" top="30"
+                     image="this is.bmp"
+					 enabled="true" 
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+       		         >
+			   </button>
+               <button left="15" top="47"
+                     image="moredesigns.bmp"
+					 Hoverimage="moredesignsdn.bmp"
+					 enabled="true" upToolTip="Click to go to designers website"  onclick="player.launchURL('http://www.hl-design.com');"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+   		             >
+				</button>
+
+               <button left="15" top="95"
+                     image="getmoreskins.bmp"
+					 enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+                </button>
+                <button left="20" top="105"
+                     image="HLDesign.bmp"
+					 HoverImage="HLDesigndn.bmp"
+					 upToolTip="HL Design" onclick="player.launchURL('http://www.hl-design.com');"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+               </button>
+               <button left="20" top="115"
+                     image="Deskmod.com.bmp"
+	 		   		 HoverImage="Deskmod.comdn.bmp"
+					 upToolTip="HL Design" onclick="player.launchURL('http://www.deskmod.com');"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+               </button>
+               <button left="20" top="125"
+                     image="Byteaudio.bmp"
+	 				 HoverImage="Byteaudiodn.bmp"
+					 upToolTip="HL Design" onclick="player.launchURL('http://www.byteaudio.com');"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+               </button>
+
+			    <button left="95" top="95"
+                     image="getmoremusic.bmp"
+					 enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+                </button>
+				<button left="100" top="105"
+                     image="Byteaudio.bmp"
+	 				 HoverImage="Byteaudiodn.bmp"
+					 upToolTip="HL Design" onclick="player.launchURL('http://www.byteaudio.com');"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+               </button>
+			   <button left="100" top="115"
+                     image="windowsmedia.bmp"
+	 				 HoverImage="windowsmediadn.bmp"
+					 upToolTip="HL Design" onclick="player.launchURL('http://www.windowsmedia.com/music');"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1"
+                >
+               </button>
+         
+            </subview>
+
+			
+		   <!-- Equalizer Subview -->
+			
+           <subview id="sEq"  visible="false"
+                left="0" top="0"
+	   			backgroundImage="BaseScreenEq.bmp"
+                width="200" height="148"  
+ 	         
+                >
+ 
+                <equalizerSettings id="eq" enable="true"
+				left="0" top="0" width="203" height="168"
+				backgroundImage="BaseScreenEq.bmp"
+				>
+  	
+                </equalizerSettings>
+                <slider id="eq1" borderSize="6"
+                    left="94"
+                    top="18"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                    thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel1"
+                    value_onchange="eq.gainLevel1=value;"
+                    >
+                </slider>
+                <slider id="eq2" borderSize="6"
+                    left="jscript:eq1.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                    thumbImage="Eqbutton.bmp"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel2"
+                    value_onchange="eq.gainLevel2=value;"
+                    >
+                </slider>
+                <slider id="eq3" borderSize="6"
+                    left="jscript:eq2.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel3"
+                    value_onchange="eq.gainLevel3=value;"
+                    >
+                </slider>
+                <slider id="eq4" borderSize="6"
+                    left="jscript:eq3.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel4"
+                    value_onchange="eq.gainLevel4=value;"
+                    >
+                </slider>
+                <slider id="eq5" borderSize="6"
+                    left="jscript:eq4.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel5"
+                    value_onchange="eq.gainLevel5=value;"
+                    >
+                </slider>
+                <slider id="eq6" borderSize="6"
+                    left="jscript:eq5.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel6"
+                    value_onchange="eq.gainLevel6=value;"
+                    >
+                </slider>
+                <slider id="eq7" borderSize="6"
+                    left="jscript:eq6.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel7"
+                    value_onchange="eq.gainLevel7=value;"
+                    >
+                </slider>
+                <slider id="eq8" borderSize="6"
+                    left="jscript:eq7.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel8"
+                    value_onchange="eq.gainLevel8=value;"
+                    >
+                </slider>
+                <slider id="eq9" borderSize="6"
+                    left="jscript:eq8.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                     thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel9"
+                    value_onchange="eq.gainLevel9=value;"
+                    >
+                </slider>
+                <slider id="eq10" borderSize="6"
+                    left="jscript:eq9.left+9;"
+                    top="jscript:eq1.top;"
+                    toolTip="Graphic equalizer control"
+                    backgroundimage="vertical_slider.bmp"
+                    thumbImage="Eqbutton.bmp"
+                    transparencyColor="#FF00FF"
+                    min="-14" max="14" direction="vertical"
+                    value="wmpprop:eq.gainLevel10"
+                    value_onchange="eq.gainLevel10=value;"
+                    >
+                </slider>
+				
+				<button left="63" top="19"
+                     image="reset.bmp"
+					 HoverImage="resetdn.bmp"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1" value="reset"
+                     toolTip="Reset graphic equalizer controls"
+                     onClick="eq.reset();"
+                     >
+               </button>
+			   
+           		
+				 
+			    <button id="prevpreset"  left="6" top="78"
+              	     image="prevpreset.bmp"
+             	     hoverImage="prevpresetdn.bmp"
+               		 downImage="prevpresetdn.bmp"
+              		 transparencyColor="#FF00FF"
+               		 onMouseDown="eq.previousPreset();"
+                >
+           	    </button>
+				
+				<text id="textpreset" left="21" top="76" width="50"
+               	      justification="Center" fontSize="7" foregroundColor="#424C4F"
+                	  value="wmpprop:eq.currentPresetTitle"
+                    >
+                </text>
+			      		 
+          		<button left="79" top="78"
+            	       image="nextpreset.bmp"
+             		   hoverImage="nextpresetdn.bmp"
+             		   downImage="nextpresetdn.bmp"
+             		   transparencyColor="#FF00FF"
+             		   onMouseDown="eq.nextPreset();"
+               		 >
+            	</button>
+				
+				<slider id="seek" toolTip="Seek"
+                  left="5" top="115" width="189"
+                  direction="Horizontal" tiled="true"
+                  backgroundImage="ProgressBar.bmp"
+                  thumbImage="ProgressButton.bmp"
+                  transparencyColor="#FF00FF"
+                  borderSize="2" min="0"
+                  max="wmpprop:player.currentmedia.duration"
+                  value="wmpprop:player.Controls.currentPosition"
+                  onDragEnd="player.controls.currentposition=value;"
+                  useForegroundProgress="true"
+                  foregroundProgress="wmpprop:player.network.downloadProgress"
+                  >
+              </slider>
+
+   		  </subview>
+
+        </subview>
+
+        
+		<!-- Utomjording Top Part -->
+		
+		<subview left="0" top="0"
+            backgroundImage="BaseTop.bmp"
+            transparencyColor="#FF00FF"
+            >
+			<button left="190" top="54"
+			  image="Lion.bmp" enabled="true"
+			  hoverImage="Liondn.bmp"
+			  upToolTip="Go to HL Design!" onclick="player.launchURL('http://www.hl-design.com');"
+			  >
+			</button>
+			  
+			
+			<buttongroup   left="356" top="57"
+                mappingImage="minfullclosemap.bmp"
+                image="minfullclose.bmp"
+                hoverImage="minfullclosero.bmp"
+                downImage="minfullclosedn.bmp"
+                disabledImage="minfullclose.bmp">
+				
+			 	<buttonelement 
+					mappingColor="#00FFFF" 
+                	upToolTip="Minimize"
+					onClick="view.minimize();"
+				>
+				</buttonelement>
+				
+				<buttonelement 
+					mappingColor="#00FF00" 
+                	upToolTip="Return to Full Mode"
+					onClick="view.returnToMediaCenter();"
+				>
+				</buttonelement>
+				
+				<buttonelement 
+					mappingColor="#FF0000" 
+                	upToolTip="Close"
+					onClick="view.close();"
+				>
+				</buttonelement>
+				
+			 </buttongroup>
+			 
+			 
+			  <text left="269" top="87" width="37"
+                    foregroundColor="#000000" fontSize="7" FontType="Verdana" FontStyle="Bold"
+                    justification="Left"
+                    value="wmpprop:player.controls.currentPositionString"
+                    >
+              </text>
+              <buttongroup zIndex="1"
+                	  left="57" top="46"
+               		  mappingImage="PlayControlMap.bmp"
+               		  image="PlayControl.bmp"
+              		  hoverImage="PlayControlro.bmp"
+              		  downImage="PlayControldn.bmp"
+              		  hoverDownImage="PlayControldn.bmp"
+              		  disabledImage="PlayControldis.bmp"
+                >
+                <buttonelement
+                    mappingColor="#FF0000"
+                    upToolTip="Open File"
+                    onClick="JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALL');"
+                 >
+                </buttonelement>
+                <prevelement mappingColor="#00FF00">
+                </prevelement>
+                <playelement mappingColor="#0000FF"
+                    tabStop="wmpenabled:player.controls.play"
+                    >
+                </playelement>
+                <stopelement mappingColor="#FFFF00">
+                </stopelement>
+                <nextelement mappingColor="#00FFFF">
+                </nextelement>
+         
+            </buttongroup>
+            <pausebutton left="74" top="65" zIndex="2"
+                visible="wmpenabled:player.controls.pause"
+                image="Pause.bmp"
+                hoverImage="Pausero.bmp"
+                downImage="Pausedn.bmp"
+                disabledImage="Pausedis.bmp"
+                transparencyColor="#FF00FF"
+                >
+            </pausebutton>
+        </subview>
+
+		
+		
+		<!-- Left Utomjording Part -->
+		
+        <subview left="0" top="104"
+            backgroundImage="BaseLeft.bmp"
+            transparencyColor="#FF00FF"
+            >
+		
+        </subview>
+
+		
+		<!-- Bottom Utomjording Part -->
+
+        <subview left="127" top="252"
+            backgroundImage="BaseBottom.bmp"
+            transparencyColor="#FF00FF"
+            >
+			<text id="metadata"
+                left="36" top="6" width="152" height="11"
+                justification="Left"
+                fontSize="7" 
+                ForegroundColor = "#383F41"
+                value="wmpprop:player.currentmedia.name"
+				textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+
+
+                >
+            </text>
+         	            
+        </subview>
+
+		
+		<!--  Right Utomjording Part -->
+		
+        <subview left="327" top="104"
+            backgroundImage="BaseRight.bmp"
+            transparencyColor="#FF00FF"
+            >
+		<!-- Volume -->
+			
+	    <CustomSlider 
+		   top="151"
+		   left="11"
+		   min="0"
+		   max="100"
+		   borderSize="10"
+ 		   toolTip="volume control"
+		   image="VolumeKnob.bmp"
+		   transparencyColor="#00FFFF"
+		   positionImage="VolumeMap.bmp"
+		   enabled="true"
+           value="wmpprop:player.settings.volume"
+           value_onchange="player.settings.volume = value" />
+		   
+		<buttongroup
+                left="5" top="70"
+                mappingImage="SidebuttonsMap.bmp"
+                image="Sidebuttons.bmp"
+                hoverImage="Sidebuttonsro.bmp"
+                downImage="Sidebuttonsdn.bmp"
+                disabledImage="Sidebuttonsdn.bmp"
+                >
+               <buttonelement 
+                    mappingColor="#00FFFF" 
+                    upToolTip="View Vizualisation"
+                    onClick="ToggleVis();"
+                    >
+				</buttonelement>
+				<buttonelement id="bgToggleInfo"
+                    mappingColor="#00FF00" 
+                    upToolTip="View Info Box"
+                    onClick="ToggleInfo();"
+                    >
+                </buttonelement>
+                <buttonelement id="bgTogglePl"
+                    mappingColor="#FF0000" 
+                    upToolTip="View Playlist"
+                    onClick="TogglePlaylist();"
+                    >
+                </buttonelement>
+                <buttonelement id="bgToggleEq"
+                    mappingColor="#0000FF" 
+                    upToolTip="View Graphic Equalizer"
+                    onClick="ToggleEq();"
+                    >
+                </buttonelement>
+            
+             </buttongroup>
+        
+		</subview>
+
+    </view>
+</theme>

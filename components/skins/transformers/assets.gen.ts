@@ -3,8 +3,8 @@
 
 import type { HitMap, PositionMap, SkinImage, SkinSound } from "@/components/wmp/types"
 
-export type ImageName = "about_do.jpg" | "about_no.jpg" | "about_on.jpg" | "background.png" | "btn_01.png" | "btn_02.png" | "btn_03.png" | "btn_04.png" | "btn_05.png" | "btn_06.png" | "btn_07.png" | "btn_08.png" | "btn_09.png" | "btn_10.png" | "btn_11.png" | "btn_12.png" | "btn_13.png" | "btn_14.png" | "btn_15.png" | "btn_16.png" | "btn_17.png" | "btn_18.png" | "btn_19.png" | "btn_20.png" | "btn_21.png" | "btn_22.png" | "btn_23.png" | "btn_25.png" | "btn_26.png" | "btn_27.png" | "btn_28.png" | "btn_29.png" | "btn_30.png" | "btn_31.png" | "btn_32.png" | "btn_33.png" | "btn_do_03.png" | "btn_do_05.png" | "btn_do_06.png" | "btn_do_07.png" | "btn_do_09.png" | "btn_do_11.png" | "btn_do_12.png" | "btn_do_15.png" | "btn_do_16.png" | "btn_do_21.png" | "btn_do_23.png" | "btn_do_24.png" | "btn_do_27.png" | "btn_do_29.png" | "btn_do_30.png" | "btn_hov_03.png" | "btn_hov_05.png" | "btn_hov_06.png" | "btn_hov_07.png" | "btn_hov_09.png" | "btn_hov_11.png" | "btn_hov_12.png" | "btn_hov_15.png" | "btn_hov_16.png" | "btn_hov_21.png" | "btn_hov_23.png" | "btn_hov_24.png" | "btn_hov_27.png" | "btn_hov_29.png" | "btn_hov_30.png" | "btn_nosound.png" | "btn_sound.png" | "c_back_1.png" | "c_back_2.png" | "c_back.jpg" | "c_back.png" | "drag_flash.png" | "eq_back.png" | "eq_balance.png" | "eq_hslider.png" | "eq_slider.png" | "f_bot_left.png" | "f_bot_right.png" | "f_bot_s.png" | "f_bottom_left.png" | "f_bottom_right.png" | "f_bottom.png" | "f_close_do.png" | "f_close_hov.png" | "f_close_no.png" | "f_close_on.png" | "f_left_s.png" | "f_left.png" | "f_resize.png" | "f_right_s.png" | "f_right.png" | "f_title_bk.png" | "f_title.png" | "f_top_left.png" | "f_top_right.png" | "menu_do.jpg" | "menu_no.jpg" | "menu_on.jpg" | "menu_reooo-do.jpg" | "menu_reooo-no.jpg" | "menu_reooo-on.jpg" | "menutitle.png" | "mi_do.jpg" | "mi_no.jpg" | "mi_on.jpg" | "movieinfo-do.jpg" | "movieinfo-no.jpg" | "movieinfo-on.jpg" | "n_close_do.png" | "n_close_no.png" | "n_close_on.png" | "next-do.jpg" | "next-no.jpg" | "next-on.jpg" | "next-speaker-size-do.jpg" | "next-speaker-size-no.jpg" | "next-speaker-size-on.jpg" | "pr-do.jpg" | "pr-no.jpg" | "pr-on.jpg" | "preview.png" | "reset-do.jpg" | "reset-no.jpg" | "reset-on.jpg" | "sbs-do.jpg" | "sbs-no-disable.png" | "sbs-no.jpg" | "sbs-on.jpg" | "seek_map1.png" | "seek.png" | "seek1.png" | "shutter_close.gif" | "shutter_open.gif" | "shutter_static.png" | "skininfo-do.jpg" | "skininfo-no.jpg" | "skininfo-on.jpg" | "turn-off-skinsounds-do.jpg" | "turn-off-skinsounds-no.jpg" | "turn-off-skinsounds-on.jpg" | "turn-on-coss-do.jpg" | "turn-on-coss-no.jpg" | "turn-on-coss-on.jpg" | "vioce.png"
-export type MapName = "btn_24.png"
+export type ImageName = "about_do.jpg" | "about_no.jpg" | "about_on.jpg" | "background.png" | "btn_01.png" | "btn_02.png" | "btn_03.png" | "btn_04.png" | "btn_05.png" | "btn_06.png" | "btn_07.png" | "btn_08.png" | "btn_09.png" | "btn_10.png" | "btn_11.png" | "btn_12.png" | "btn_13.png" | "btn_14.png" | "btn_15.png" | "btn_16.png" | "btn_17.png" | "btn_18.png" | "btn_19.png" | "btn_20.png" | "btn_21.png" | "btn_22.png" | "btn_23.png" | "btn_24.png" | "btn_25.png" | "btn_26.png" | "btn_27.png" | "btn_28.png" | "btn_29.png" | "btn_30.png" | "btn_31.png" | "btn_32.png" | "btn_33.png" | "btn_do_03.png" | "btn_do_05.png" | "btn_do_06.png" | "btn_do_07.png" | "btn_do_09.png" | "btn_do_11.png" | "btn_do_12.png" | "btn_do_15.png" | "btn_do_16.png" | "btn_do_21.png" | "btn_do_23.png" | "btn_do_24.png" | "btn_do_27.png" | "btn_do_29.png" | "btn_do_30.png" | "btn_hov_03.png" | "btn_hov_05.png" | "btn_hov_06.png" | "btn_hov_07.png" | "btn_hov_09.png" | "btn_hov_11.png" | "btn_hov_12.png" | "btn_hov_15.png" | "btn_hov_16.png" | "btn_hov_21.png" | "btn_hov_23.png" | "btn_hov_24.png" | "btn_hov_27.png" | "btn_hov_29.png" | "btn_hov_30.png" | "btn_nosound.png" | "btn_sound.png" | "c_back_1.png" | "c_back_2.png" | "c_back.jpg" | "c_back.png" | "drag_flash.png" | "eq_back.png" | "eq_balance.png" | "eq_hslider.png" | "eq_slider.png" | "f_bot_left.png" | "f_bot_right.png" | "f_bot_s.png" | "f_bottom_left.png" | "f_bottom_right.png" | "f_bottom.png" | "f_close_do.png" | "f_close_hov.png" | "f_close_no.png" | "f_close_on.png" | "f_left_s.png" | "f_left.png" | "f_resize.png" | "f_right_s.png" | "f_right.png" | "f_title_bk.png" | "f_title.png" | "f_top_left.png" | "f_top_right.png" | "menu_do.jpg" | "menu_no.jpg" | "menu_on.jpg" | "menu_reooo-do.jpg" | "menu_reooo-no.jpg" | "menu_reooo-on.jpg" | "menutitle.png" | "mi_do.jpg" | "mi_no.jpg" | "mi_on.jpg" | "movieinfo-do.jpg" | "movieinfo-no.jpg" | "movieinfo-on.jpg" | "n_close_do.png" | "n_close_no.png" | "n_close_on.png" | "next-do.jpg" | "next-no.jpg" | "next-on.jpg" | "next-speaker-size-do.jpg" | "next-speaker-size-no.jpg" | "next-speaker-size-on.jpg" | "pr-do.jpg" | "pr-no.jpg" | "pr-on.jpg" | "preview.png" | "reset-do.jpg" | "reset-no.jpg" | "reset-on.jpg" | "sbs-do.jpg" | "sbs-no-disable.png" | "sbs-no.jpg" | "sbs-on.jpg" | "seek_map1.png" | "seek.png" | "seek1.png" | "shutter_close.gif" | "shutter_open.gif" | "shutter_static.png" | "skininfo-do.jpg" | "skininfo-no.jpg" | "skininfo-on.jpg" | "turn-off-skinsounds-do.jpg" | "turn-off-skinsounds-no.jpg" | "turn-off-skinsounds-on.jpg" | "turn-on-coss-do.jpg" | "turn-on-coss-no.jpg" | "turn-on-coss-on.jpg" | "vioce.png"
+export type MapName = never
 export type PositionName = "eq_balance_map.png" | "eq_hslider_map.png" | "eq_slider_map.png" | "seek_map.png"
 export type SoundName = "click.wav" | "shutter_close.wav" | "shutter_open.wav"
 export type CursorName = never
@@ -159,6 +159,11 @@ export const assets: {
       "src": "/skins/transformers/btn_23.png",
       "w": 42,
       "h": 15
+    },
+    "btn_24.png": {
+      "src": "/skins/transformers/btn_24.png",
+      "w": 38,
+      "h": 35
     },
     "btn_25.png": {
       "src": "/skins/transformers/btn_25.png",
@@ -864,13 +869,7 @@ export const assets: {
       "h": 7
     }
   },
-  "maps": {
-    "btn_24.png": {
-      "w": 38,
-      "h": 35,
-      "regions": {}
-    }
-  },
+  "maps": {},
   "positions": {
     "eq_balance_map.png": {
       "w": 76,

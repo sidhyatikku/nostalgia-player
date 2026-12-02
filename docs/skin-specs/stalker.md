@@ -273,3 +273,61 @@ Everything listed in WoW.md §9 (same template), plus:
 7. Many 1-frame-per-value customSliders with custom gray maps → implement once generically (also used by WoW/HL2).
 
 **Library browsing (Artist → Album → Song)**: the playlist window's right-hand listbox (`plListBox1`, 121 px wide, black/pale-green) plus the search box is the natural home — drill down Artists → Albums → songs into `playlist1`, double-click to play (existing `playSelPlaylist` semantics). The `btnCdRip` pill (#0066ff, CD icon) can be repurposed as a "Library" toggle since ripping is impossible. The unreachable `infoView` is an empty themed frame that could also host a custom library panel without breaking the skin's look.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/stalker/`: `index.tsx` (controlView, window state, sizes, skin sounds), `main-view.tsx` (the Geiger unit, intro and shutter state machines), `side-views.tsx` (playlist, visualization, equalizer, the empty info window), `extras.tsx` (local kit gaps). The template code it shares with World of Warcraft (controlView mailboxes, alphaBlendTo, resize grip and remembered sizes, library listbox + search, vis overlays and ratings) is imported from `components/skins/world-of-warcraft/tsf-template.tsx`.
+
+Album window: the visualization window's olive frame, DGU-R1 nameplate, close and resize grip, its vis_set ◀ ▶ (with `button.wav`) flipping between info and art (`side-views.tsx` `AlbumView`), info page in the playlist's colours, 360×300 (min 355×218) left of the Geiger unit (where the visualization window, closed by default, also opens), open by default (the shared `useAlbumWindow` setting, which the stage's album button also flips; first in the phone order) and toggled by clicking the dial's title (through a new `remoteCallAlbum` mailbox; its box trimmed from 30 to 16 px tall so it doesn't cover the ring's buttons).
+
+**Ported**
+- Main window: casing (window shape), glare, needle meter, window buttons, transport (with disabled art and the pause overlay while playing), dial ring (mute, "i", EQ, open, playlist, vis, with Show/Hide tooltips), volume and seek LED arcs (32-frame strips with their brighter hover strips), title marquee and clock (#C7DAA2 Tahoma), mini spectrum under the title, shutter knob.
+- Intro (`onLoadMain` + `introStart()`, statement for statement): until the first click the grey trefoil covers the dial with the needle twitching above it; after the click (plus 150 ms for the browser's audio context to resume) `intro.wav` (7.8 s) starts, and 800 ms later the shutter plays `m_shutter_open.gif` (67 frames, 5.94 s with its flicker holds and the 1 s glow hold) and stops the view timer.
+- Shutter (`toggleShutter()`): close = glowing trefoil (`m_shutter_close.gif` over `m_shutter_static_2.png`), dial controls hidden, `shutter2.wav`; open = `m_shutter_open_2.gif`, `shutter2.wav`. Transport, window buttons and the needle keep working while it is closed. GIFs restart on every assignment and the static image sits under them.
+- Needle (`onChangeMainPlayerState()`): `m_play_anim.gif` (27 frames, looping) while playing, `m_play_idle.png` when paused or stopped, unchanged while buffering.
+- Mini spectrum: the `<bars>` element as a 54x12 canvas (13 bars, 2 px wide on a 4 px pitch, #C8DAA3, peak caps that hang 10 frames, ~30 fps) under the `vis_cover.png` scan-line grid, driven by a synthetic spectrum while playing.
+- Seek scrub preview: dragging the seek arc writes the target time into the dial clock (`updateSeekToolTip()` sets `time.value`); release seeks. Tooltip "mm:ss / duration".
+- Sounds: `button.wav`, `window.wav`, `shutter2.wav`, `intro.wav` exactly where the .wms calls `checkSoundPref()`, which reads the `soundFX` preference at the moment it plays (default on via `loadSoundPref()`).
+- controlView mailboxes (`remoteCallPl/Eq/Vis/Info`, `minimizeView`, `exitView`) polled every 100 ms; open windows persist; playlist and vis sizes persist (playlist capped at 500 px tall on load).
+- Equalizer: 10 LED-bar band sliders (16-frame strips, arrow keys ±1 dB), balance (13-frame vertical stack, ±10), presets with name, reset (+ balance), crossfade, SRS WOW (the speaker label, the TruBass/WOW labels and both SRS sliders fade to 100 when off and back to 255 when on, 300 ms), speaker size (`speaker_N.png`), TruBass/WOW (14-frame vertical stacks, ±9), glare, skin-sound switch.
+- Playlist: music library (`PlaylistControl`, formatPlColors palette), shuffle/repeat, search box + listbox (black, #C7DAA2), "Media Library" label, "N Items in Now Playing", size field, centred DGU-R1 nameplate, resize grip.
+- Visualization: simulated effect, prev/next with the effect-name band, artist/title and rating overlays, star ratings, resize grip.
+
+**Easter eggs and how to trigger them**
+1. **Power-on sequence**: load the skin and click anywhere. `intro.wav` plays and the grey trefoil flickers, glows and splits open 0.8 s later.
+2. **Radiation shutter**: the tiny knob at the casing's top right ("Close Shutter"). The glowing trefoil closes over the dial; transport and window buttons keep working. Click again to reopen.
+3. **Shutter race**: click the knob in the 0.8 s before the intro opens the shutter (the power-on click itself counts if it lands on the knob). `introStart()` then flips `shutterStatus` back, so the next click replays the opening instead of closing.
+4. **Live Geiger needle**: play something; the mSv/hr needle jitters, and rests on pause/stop.
+5. **Mini LED spectrum** under the title while playing.
+6. **Scrub preview**: drag the right-hand (SEEK) arc and watch the dial clock.
+7. **Hidden skin-sound switch**: EQ window, the middle "-|-" pill of the top-left group ("Turn Off Skin Sounds"). The group's click sound plays after the toggle, so switching off is silent and switching on clicks.
+8. **Double click sound**: Shuffle and Repeat play `button.wav` twice (element and group handlers).
+9. **"i" button**: opens the 2007 Internet Archive snapshot of stalker-videogame.com (no 2005 capture exists), with `window.wav`.
+10. **Unreachable info window**: set the `wmp:stalker:infoViewer` localStorage key to "true" and reload; an empty framed window appears (the template leftover). Its close button works.
+11. **Keyboard**: Z/X/C/V/B transport; **L** does nothing (`openMediaFile()` without its argument). Focused volume arc Right/Up +5, Left/Down −5, any key unmutes; seek ±10 s; EQ bands ±1; balance ±10; TruBass/WOW ±9; resize grips ±20 px.
+12. **"CD Drive"**: the playlist's size field always reads "CD Drive": streams have no FileSize, `calcPlSize()` returns "NaN.Na MB", and `updatePlInfo()` maps anything starting with "NaN" to "CD Drive".
+
+**Deviations**
+- Left out: the video window, the floating Video Settings window (and so the "remembered Video Settings" behaviour), CD ripping, the file dialog ("Open Media File" opens the playlist/library).
+- The dial's title, clock and spectrum are drawn above the ring buttongroup (zIndex 5 in the .wms, whose opaque display art would hide them); the skin's preview shows them on top.
+- The shutter's static image is passThrough like its parent, so the transport corners under its bounding box stay clickable.
+- The intro starts 150 ms after the first click, so the audio context is running when `intro.wav` plays.
+- Listbox/search behave as in the WoW port (albums instead of WMP playlists; a search narrows the listbox). "N Items in Now Playing" always counts the current album.
+- `UserEffectiveRating` is 0 (no play counts), so the auto-rated stars never show.
+
+**Kit gaps worked around locally**
+- `extras.tsx` `StripSlider`: customSlider with a `hoverImage` strip and with vertically stacked frames (bottom = min), plus element alpha for the SRS fades.
+- `extras.tsx` `DialBars`: `<effects>` with a nested `<bars>` definition as a tiny canvas meter.
+- Buttongroup-level `onClick` (fired after the element's) via `withGroupClick` in `side-views.tsx`.
+- Shared with WoW (`world-of-warcraft/tsf-template.tsx`): `useAlphaBlend`, `useControlView`, `ResizeGrip`, `loadViewSize`/`useSaveViewSize`, `LibraryPanel`, `VisScreen`.
+
+**Not verified**: sound timing by ear (the browser pane was muted), the needle, spectrum and scrub preview during real playback (nothing was played in the shared browser), the phone layout, and the dial z-order against real WMP.
+
+### Kit migration
+
+- From the kit: `useControlView`, `remoteCall`, `loadViewSize` / `useSaveViewSize`, `LibraryPanel`, `VisScreen` (`components/wmp/tsf.tsx`), `useAlphaBlend` (`motion.tsx`), `ResizeGrip` (`window.tsx`), and the dial's "i" link through `openArchived` (`links.ts`, same 2007 snapshot).
+- `StripSlider` (`extras.tsx`) is now a preset of the kit `CustomSlider`: `hover` → `hoverImg`; strips over 1.5 frames tall (balance_slider.png, srs_slider.png) get `layout="vertical" order="max-first"` (bottom = min), the others `horizontal` / `min-first`; while enabled, arrow keys are `preventDefault`ed and passed on, while disabled every key is ignored; `opacity` / `fadeMs` unchanged. Back to the Future no longer imports it (it uses the kit directly).
+- The vis prev/next group lost its wrapper div: each arrow carries `GroupElement` `onLeave` / `onFocus` / `onBlur` (stalker_pl.wms's per-element handlers); `withGroupClick` (the group's `button.wav`) stays local, as does `DialBars`.
+- Verified in the browser (2026-12-01): volume strip frame, hover strip and ±5 arrow keys (prevented); disabled seek ignores keys; EQ bands, stacked balance and SRS strips show the same frames as before (balance dragged 60 → -64, tooltip back to "Balance" on release); SRS on/off fades the TruBass / WOW sliders (300 ms, alpha 100) and enables their keys; vis arrows' hover / leave / focus / blur; the "i" link URL; no console errors.

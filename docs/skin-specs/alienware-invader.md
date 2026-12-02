@@ -525,3 +525,79 @@ Tahoma 8–9, Verdana 8, Arial 8; vis overlay text is the default face at 12/14 
 
 **Where Artist → Album → Song browsing fits**
 In **plView's left column**: `plListBox1` (102 px wide, under the search box at 21,141 and the album-art tile at 23,34). It already lists "Now Playing", "All Music" and playlists, and selecting an entry fills `playlist1` (the right-hand grid). Add "Artists" / "Albums" entries that drill down inside the listbox (with a "‹ Back" row), or repurpose `plLibText` ("Media Library") as a breadcrumb. The grid shows the songs, the search box already does library search, and album art is shown in the left tile.
+
+---
+
+## Port notes
+
+Hand-port in `components/skins/alienware-invader/` (December 2026): `index.tsx` (windows, prefs, sounds), `main-view.tsx` (intro + shutter state machine, controls), `frames.tsx` (intro frame streaming + canvas), `digits.tsx` (LCD time strips), `meta-view.tsx`, `eq-view.tsx`, `side-views.tsx` (playlist + visualization bezel).
+
+Album window: the visualization window's silver bezel, close button and ◀ ▶ pair, which flip between the info page and the zoomed cover (`side-views.tsx` `AlbumView`), 360×300 (min 331×277) left of the pod (where the closed-by-default EQ also opens), opened by clicking the metadata bar's scrolling title (the pod itself has no now-playing text; the bar opens from the pod's first top button). That title's click area is cut to its first line (15 px of WMP's 30) so the LCD time under it keeps its click. The open state is the shared `useAlbumWindow()` setting (open by default, also flipped by the stage's album button); on phones the window comes first in the one-side-window-at-a-time order.
+
+### What was ported
+
+- **mainView**: `toggleShutter()` statement for statement (intro, intro skip, short silent intro, shutter close 567→486 and reopen 487→568), both button groups, the pause button, both volume controls, the four-strip LCD time with the elapsed/remaining flip, the antenna playback animation, close / minimize / return-to-full-mode (mapped to `windowManager`).
+- **metaView**: logo link, scrolling metadata (`updateMetadata` status/playlist variants), `seek2` with the "[HH:]MM:SS / duration" tooltip and ±10 s arrow keys, the second time readout (shares `seekStatus`), width-only resize (`view.size('right')`, arrows ±20 px). Slices stack in WMP document order, which hides the glare slices at minimum width exactly as in WMP (matches the unused `meta_back.png` mockup).
+- **eqView**: ten bands, preset prev/next + title, reset (also balance 0), balance, SRS WOW toggle (labels fade 300 ms to alpha 255 / 100), speaker cycle with the `speaker_N.png` label, TruBass / WOW sliders with the disabled thumb, crossfade, and the skin-sounds button. Sticky buttons swap their down art to the hover art while on, as `toggleSkinFx` / `toggleXfade` / `setSrsOn` do.
+- **plView**: the full bezel (stretch / centre slices around the 331×277 design size), shuffle / repeat / album-art sticky buttons, album art (the album's cover), search box + button (disabled until text is typed, Enter searches), the `plListBox1` list, and `PlaylistControl` in `plFrame` styled with `formatPlColors()` (playing #30A3FF / white, selected #B5B8BF, Tahoma 8).
+- **visView**: bezel, prev/next preset group (name bar fades in 200 ms on hover/click, out 500 ms), the artist/title and rating overlays (fade in 200 ms on mouse move over the visualizer, out 400 ms on mouse out), the five clickable rating stars with "Rate Song" / "Rated" / "Rating".
+- **Hotkeys** Z/X/C/V/B everywhere.
+- **Sounds**: every `checkSoundPref` call, gated on the `soundFX` pref.
+
+### Intro timing and streaming
+
+- Frames advance on a wall-clock grid of **62.5 ms** (WMP's 50 ms timer rounded up to 4 × 15.6 ms ticks), which is the rate the seven music cues were tuned against. Each frame step runs `toggleShutter()`, so the cues fire at frames 1, 107, 160, 226, 299, 363 and 493 exactly as in the script; a throttled tab catches up by running the missed steps (up to 32 at a time).
+- The 568 WebP frames (11 MB) are not part of the skin's preload. `frames.tsx` streams them in playhead order, six at a time, from the intro's first frame (1, or 363 with sounds off). The intro waits only until the next 64 frames (~1.3 MB, 4 s) are in; after that a frame that hasn't arrived simply leaves the previous one on screen while the clock and music carry on. Once the intro ends or is skipped, only frames 486–568 (the shutter) are still fetched.
+- Frames are drawn on a `<canvas>` so streaming never blanks the pod. While it animates the whole 406×380 frame drags the window; at rest (open pod, closed pod) only the pod's own pixels do, via shape regions added to the importer config (`shapes: ["main_back.png", "png24/intro_anim_f486.png"]`).
+
+### Easter eggs and hidden behaviours implemented
+
+1. **"TOP SECRET / CODENAME: INVADER" boot intro** with its seven-part score: load the skin with nothing playing and click to power on.
+2. **Intro auto-skip**: start playback (or load the skin while music plays) and the pod jumps straight to the open player; the music part already playing keeps going.
+3. **Short silent intro**: EQ window → skin-sounds button (second button, tooltip "Turn Off Skin Sounds Intro Animation"), then reload or switch back to the skin. Only frames 363–568 play, silently, and they don't wait for the first click.
+4. **Shutter replays the intro's tail**: the ◎ capsule (bottom right) closes the pod over frames 567→486 with `shutter_close.wav`; the capsule on the closed pod reopens it over 487→568 with part 07. Its tooltip still says "Close Shutter" (original bug kept).
+5. **The drum is a second volume control**: drag the ribbed cylinder up/down; it turns through 16 frames. Default cursor and no tab stop, like the original.
+6. **Antenna light**: the antenna's strip flickers only while playing with the pod open.
+7. **Click the time** (main or meta readout) to flip elapsed/remaining; both windows share the setting. No minus sign in remaining mode (the original's `timeDash` is an empty image).
+8. **Logo link**: the ALIENWARE plate in the meta bar opens alienware.com, via `https://web.archive.org/web/2005/http://www.alienware.com/`.
+9. **Broken L hotkey**: L does nothing, as in the original (`openMediaFile()` without its argument).
+10. **Keyboard nudges**: focused volume slider ±5 (and unmute on any key), focused meta seek bar ±10 s, focused resize grips ±20 px.
+
+### Deviations
+
+- **Before the first click** the window shows the intro's first frame (frame 363 with sounds off) as a poster; WMP showed an empty window for the first 500 ms.
+- **Intro start waits for frames** (see above); WMP started at 500 ms regardless.
+- **"Open Media File"** opens the playlist/library window instead of a file dialog.
+- **Library list**: `plListBox1` lists "Now Playing" plus every album in the library; double-click (or Enter, or tap) plays it. Single-click only selects (the kit's playlist grid can't be pointed at another album from outside). Search filters that list to albums whose artist, album or song titles match, rather than building a temporary playlist.
+- **Ratings** are kept per song in the skin's prefs (`rating:<videoId>`). There is no WMP auto-rating, so "Auto Rated" never appears.
+- **Left out**: the video window and its settings drawer (music plays as audio), CD rip mode (the rip button is drawn but inert), the dead `infoView` / `vidRemoteView` references.
+- **Slider thumbs**: the kit slider shows the "down" thumb on hover as well as while dragging (WMP: only while dragging).
+- **View sizes** of the meta, playlist and vis windows aren't remembered across sessions (`metaWidth`, `plWidth`, ...): the kit window doesn't persist sizes.
+
+### Kit gaps worked around locally
+
+- `frames.tsx`: progressive frame-sequence loader and canvas frame player (the kit only has all-up-front preloading).
+- `main-view.tsx`: a drift-free, catch-up view clock (the kit's `useViewTimer` is a plain `setInterval`).
+- `meta-view.tsx`: width-only window resize (`view.size('right')`); the kit's grip resizes both ways.
+- `index.tsx` CSS: `cursor: default` for the drum slider and `opacity: 1` for disabled sliders (the kit slider has no `cursor`, `thumbDisabledImage` or `thumbDownImage` props), and a light `color-scheme` for the playlist's album drop-down (the kit hard-codes dark).
+- `main-view.tsx`: drops the drum slider out of the tab order after render (the kit slider has no `tabStop`).
+- `side-views.tsx`: the vis prev/next group's mouse-out is caught by a wrapper's `onPointerLeave` because `GroupElement` has `onHover` but no leave callback.
+
+### Not verified
+
+- The intro's music cues against the picture by ear (the frame rate and cue frames were checked; sound output wasn't audible in the test browser).
+- The intro with a slow network (the hold-last-frame path).
+- Drag behaviour of the meta bar's width-only resize on touch devices.
+
+### Kit migration
+
+Moved onto the shared kit (2026-12-01); behaviour unchanged.
+- `frames.tsx`'s module loader and canvas → kit `FrameSequence` / `FrameCanvas` (`components/wmp/frames`). `frames.tsx` now keeps only the frame constants and `INTRO` (frames 1–568, 406×380, `main_back.png` as extra frame `MAIN_BACK`, frames the playhead passed revisited from 486); `wantFrames` / `setPlayhead` / `bufferedAhead` → `INTRO.want` / `INTRO.setPlayhead` / `INTRO.bufferedAhead`.
+- The drift-free catch-up view clock → kit `useCatchUpTimer(timer, clockRunning, toggleShutter, () => machine.timer, 32)` (`timers`).
+- `digits.tsx`: the drawSeekDigits arithmetic → kit `seekDigits`, the cells → kit `DigitCell` (per-strip `step`, one accessible button per readout). `useSeekStatus` and the cell tables stay local.
+- Drum slider: `CustomSlider cursor="default" tabStop={false}` replaces the CSS cursor override and the post-render tabIndex patch.
+- EQ TruBass / WOW and the meta seek bar: kit `Slider` with `dimDisabled={false}` replaces the CSS `opacity: 1` override; TruBass / WOW use `thumbDisabled` (same 18×9 size as the thumb, so the same position) instead of swapping `thumb`. The meta seek bar's ±10 s keys moved from a wrapper div onto the slider's `onKeyDown`.
+- Vis prev/next: the wrapper's `onPointerLeave` → `GroupElement.onLeave` on both buttons (moving straight from one button to the other still ends on the 200 ms fade-in).
+- Logo link → kit `openArchived(2005, …)` (`links`).
+- Kept local: the meta bar's width-only resize (`view.size('right')`, no kit equivalent); the bezel's resize grip (no role, arrow keys without preventDefault, art drawn by a separate passThrough layer, unlike kit `ResizeGrip`); the light `color-scheme` CSS for the playlist drop-down (kit `PlaylistControl` hard-codes dark); ratings in `rating:<id>` prefs; the "down thumb on hover" deviation (still `thumbHover`).
+- Checked in the browser: the full intro (≈35 s at 62.5 ms a frame), shutter close (567→486, ≈5.1 s) and reopen, the short silent intro with skin sounds off (starts without a click, ≈13 s), volume and drum frames and a drum drag, the meta seek bar's ±10 s key with both readouts during playback, SRS off (disabled thumb, undimmed), the vis name bar fading in and out on the buttons, the logo URL; no console errors.

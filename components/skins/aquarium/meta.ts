@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "aquarium",
   title: "Plus! Aquarium",
-  author: "Microsoft Corporation",
+  author: "Microsoft",
   year: 2001,
-  preview: { src: "/skins/aquarium/img_base.bmp.png", w: 383, h: 490 },
+  // Composed from the skin's parts: the chest with its screen frame, closed drawers and jewels.
+  preview: { src: "/previews/aquarium.png", w: 383, h: 490 },
   main: { w: 860, h: 600 },
 }

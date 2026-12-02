@@ -7,6 +7,7 @@ export type ImageName = "c_back.jpg" | "c_back.png" | "c_link_do.jpg" | "c_link_
 export type MapName = "c_link_map.png" | "c_menu_map.png" | "m_logo_map.png" | "m_min_map.png" | "m_open_map.png" | "m_pause_map.png" | "m_trans_map.png" | "m_win_map.png" | "pl_set_map.png"
 export type PositionName = "seek_map.png" | "volume_map.png"
 export type SoundName = "s_inner1.wav" | "s_inner2.wav" | "s_outer.wav" | "s_trans.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "half-life-2",
   "title": "Half-Life 2",
@@ -1085,5 +1088,6 @@ export const assets: {
       "src": "/skins/half-life-2/s_trans.wav",
       "durationMs": 844
     }
-  }
+  },
+  "cursors": {}
 }

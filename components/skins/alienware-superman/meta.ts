@@ -4,7 +4,7 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "alienware-superman",
   title: "Alienware Area-51 Superman Edition",
-  author: "TheSkinsFactory",
+  author: "TheSkinsFactory for Alienware",
   year: 2006,
   preview: { src: "/skins/alienware-superman/preview.png", w: 322, h: 267 },
   main: { w: 322, h: 267 },

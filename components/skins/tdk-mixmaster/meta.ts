@@ -6,6 +6,6 @@ export const meta: SkinMeta = {
   title: "TDK Digital MixMaster",
   author: "TheSkinsFactory",
   year: 2001,
-  preview: { src: "/skins/tdk-mixmaster/main_bg.jpg.png", w: 420, h: 420 },
+  preview: { src: "/previews/tdk-mixmaster.png", w: 420, h: 420 },
   main: { w: 610, h: 420 },
 }

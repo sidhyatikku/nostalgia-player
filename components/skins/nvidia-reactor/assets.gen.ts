@@ -7,6 +7,7 @@ export type ImageName = "eq_back.png" | "eq_close_do.png" | "eq_close_hov.gif" |
 export type MapName = "m_audio_map.png" | "m_next_map.png" | "m_prev_map.png" | "m_set_map.png" | "m_top_map.png" | "pl_shuff_map.png" | "vid_set_map.png" | "vis_nav_map.png"
 export type PositionName = "volume_map.png"
 export type SoundName = "button.wav" | "intro.wav" | "win.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "nvidia-reactor",
   "title": "NVIDIA Reactor",
@@ -2050,5 +2053,6 @@ export const assets: {
       "src": "/skins/nvidia-reactor/win.wav",
       "durationMs": 304
     }
-  }
+  },
+  "cursors": {}
 }

@@ -7,6 +7,7 @@ export type ImageName = "balance_slider.png" | "eq_back.png" | "eq_glare.png" | 
 export type MapName = "eq_nav_map.png" | "eq_set_map.png" | "eq_srs_map.png" | "m_min_map.png" | "m_next_map.png" | "m_pause_map.png" | "m_prev_map.png" | "m_set_map.png" | "vis_set_map.png"
 export type PositionName = "eq_slider_map.png" | "seek_map.png" | "srs_slider_map.png" | "vid_slider_map.png" | "volume_map.png"
 export type SoundName = "button.wav" | "intro.wav" | "shutter2.wav" | "window.wav"
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "stalker",
   "title": "S.T.A.L.K.E.R.",
@@ -886,5 +889,6 @@ export const assets: {
       "src": "/skins/stalker/window.wav",
       "durationMs": 1393
     }
-  }
+  },
+  "cursors": {}
 }

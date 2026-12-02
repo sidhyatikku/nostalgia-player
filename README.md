@@ -6,16 +6,21 @@ The successor to [music-player-skin](https://github.com/sidhyatikku/music-player
 
 ## Status
 
-Early work in progress. **Half-Life 2** is ported: the three-stage shutter intro and its sounds, the playlist (which doubles as the music library), equalizer, visualizations, and the hidden info gallery behind the lambda logo. The other skins are being ported one at a time; see [docs/porting-a-skin.md](docs/porting-a-skin.md).
+All 60 skins are ported, each with its intros, sounds, side windows and easter eggs, plus an album window drawn in the skin's own art. New skins follow [docs/porting-a-skin.md](docs/porting-a-skin.md).
 
-Music comes from YouTube through a hidden player, so visualizations are simulated and the equalizer remembers its settings without changing the sound.
+The home screen is a plain grid of skins with one in the spotlight. Move it with the arrow keys, the arrows under the grid, the mouse, touch or a game controller; picking the spotlit skin opens it with a shuffled song loaded, ready for Play.
+
+The music library is the [record-company](https://github.com/sidhyatikku/record-company) collection (about 1,900 albums). Songs play as 30-second Deezer previews: opening an album fetches fresh preview links from Deezer's public API in the browser. Each skin's playlist browses artists, then albums, then songs, and its Shuffle button plays random songs from across the library. The audio runs through Web Audio, so visualizations react to the music and the equalizer, SRS WOW and balance change the sound.
 
 ## How it works
 
-- `scripts/skins/import-skin.mjs` turns an original `.wmz` into web-ready assets (real transparency, sprite-sheet animations, button hit regions, slider value maps, sounds) and a typed manifest.
+- `npm run skins:import <id>` (`scripts/skins/import-skin.mjs`) turns an original `.wmz` into web-ready assets (real transparency, sprite-sheet animations, button hit regions, slider value maps, sounds) and a typed manifest; `npm run skins:new <id>` scaffolds the port (meta, main window, album window, spec outline, registry entry). The whole process is in [docs/porting-a-skin.md](docs/porting-a-skin.md).
 - `components/wmp/` reimplements WMP's skin elements in React: buttons, button groups, sliders, text, windows, sounds, preferences, timers, playlist, visualizer.
 - `components/skins/<id>/` holds one hand-ported skin each, translated from the original layout and JScript.
-- `contexts/player-context.tsx` gives skins a WMP-shaped player API over the YouTube player.
+- `contexts/player-context.tsx` gives skins a WMP-shaped player API over an `<audio>` element; `lib/deezer.ts` looks up preview links (JSONP, since the API sends no CORS headers); `components/wmp/audio-engine.ts` routes the sound through the equalizer and an analyser for the visualizations.
+- `lib/library.json`, `public/album-info/` and `public/covers/` are built from record-company's `data/albums` by `npm run library:build [path/to/record-company]`.
+- `components/skin-picker.tsx` is the home screen's skin grid. Its pictures never sit on a backdrop: `npm run previews:build` cuts solid backdrops out of the skins' previews, and `npm run previews:capture -- <id>` renders a skin whose preview is a promo card (both write `components/skins/previews.gen.ts`).
+- `components/wmp/library-browser.tsx` is the artist → album → song browser the playlists share.
 - `docs/skin-specs/` has research notes for every skin, including its easter eggs.
 
 ## Getting started

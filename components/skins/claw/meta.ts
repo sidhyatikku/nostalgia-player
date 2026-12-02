@@ -4,8 +4,9 @@ import type { SkinMeta } from "../types"
 export const meta: SkinMeta = {
   id: "claw",
   title: "Claw",
-  author: "Microsoft Corporation",
+  author: "Microsoft",
   year: 2000,
-  preview: { src: "/skins/claw/background.bmp.png", w: 289, h: 283 },
+  // Composed from the skin's parts: the black screen fill, the button icons and the pearl transport.
+  preview: { src: "/previews/claw.png", w: 289, h: 283 },
   main: { w: 289, h: 283 },
 }

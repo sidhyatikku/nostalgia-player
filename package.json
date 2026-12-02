@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "skins:import": "node scripts/skins/import-skin.mjs"
+    "skins:import": "node scripts/skins/import-skin.mjs",
+    "skins:new": "node scripts/skins/new-skin.mjs",
+    "library:build": "node scripts/build-music-library.mjs",
+    "icons:build": "node scripts/build-icons.mjs",
+    "previews:build": "node scripts/build-previews.mjs",
+    "previews:capture": "node scripts/capture-previews.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

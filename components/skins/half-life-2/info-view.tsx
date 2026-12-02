@@ -9,6 +9,7 @@ import { ButtonGroup } from "@/components/wmp/button-group"
 import { ImageButton } from "@/components/wmp/image-button"
 import { Layer } from "@/components/wmp/layer"
 import { assets } from "./assets.gen"
+import { openExternal } from "@/components/wmp/links"
 
 const I = assets.images
 const M = assets.maps
@@ -179,12 +180,12 @@ export function InfoView({ onClose }: { onClose: () => void }) {
             {
               color: "0000ff",
               tooltip: "Visit the Half-Life 2 website",
-              onClick: () => window.open(LINKS.hl2, "_blank", "noopener"),
+              onClick: () => openExternal(LINKS.hl2),
             },
             {
               color: "0033ff",
               tooltip: "Visit the Windows XP website",
-              onClick: () => window.open(LINKS.winxp, "_blank", "noopener"),
+              onClick: () => openExternal(LINKS.winxp),
             },
           ]}
         />

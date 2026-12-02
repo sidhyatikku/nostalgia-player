@@ -12,7 +12,8 @@ let unlocked = false
 const listeners = new Set<() => void>()
 const buffers = new Map<string, Promise<AudioBuffer | null>>()
 
-function getContext(): AudioContext | null {
+/** The shared Web Audio context (null on the server or without Web Audio). */
+export function getContext(): AudioContext | null {
   if (typeof window === "undefined") return null
   if (!ctx) {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext

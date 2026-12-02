@@ -7,6 +7,7 @@ export type ImageName = "drawer_bkgrnd_bottom.bmp" | "drawer_bkgrnd_left.bmp" | 
 export type MapName = "minimize_close_map.bmp" | "play_controls_map.bmp"
 export type PositionName = never
 export type SoundName = never
+export type CursorName = never
 
 export const assets: {
   id: string
@@ -16,6 +17,8 @@ export const assets: {
   maps: Record<MapName, HitMap>
   positions: Record<PositionName, PositionMap>
   sounds: Record<SoundName, SkinSound>
+  /** Custom cursors: use as CSS `cursor: url(src), auto`. */
+  cursors: Record<CursorName, string>
 } = {
   "id": "headspace",
   "title": "Headspace",
@@ -441,5 +444,6 @@ export const assets: {
     }
   },
   "positions": {},
-  "sounds": {}
+  "sounds": {},
+  "cursors": {}
 }

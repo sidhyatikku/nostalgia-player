@@ -1,10 +1,12 @@
 "use client"
 
-// Half-Life 2 playlist, visualization and equalizer windows (hl2_se.wms plView / visView / eqView).
-// They share one resizable frame built from nine bitmap slices.
+// Half-Life 2 playlist, visualization and equalizer windows (hl2_se.wms plView / visView / eqView),
+// plus the album window (not in the original: the playing album's art and info). They share one
+// resizable frame built from nine bitmap slices.
 
 import { useEffect, useState, type ReactNode } from "react"
 import { usePlayer } from "@/contexts/player-context"
+import { AlbumInfoPanel, type AlbumPage } from "@/components/wmp/album-info"
 import { ButtonGroup, type GroupElement } from "@/components/wmp/button-group"
 import { useEqualizer } from "@/components/wmp/equalizer"
 import { ImageButton } from "@/components/wmp/image-button"
@@ -133,6 +135,43 @@ export function PlaylistView({ win, onClose }: { win: WindowApi; onClose: () => 
           selectedBackground: "rgba(255,122,34,0.22)",
           border: "#5a2a0c",
           font: "Tahoma",
+          sizePt: 8,
+        }}
+      />
+    </Frame>
+  )
+}
+
+/**
+ * The album window: the visualization window's frame and its ◀ ▶ ✕ strip, which here flip
+ * between the album info page (first) and the zoomed cover.
+ */
+export function AlbumView({ win, onClose }: { win: WindowApi; onClose: () => void }) {
+  const [page, setPage] = useState<AlbumPage>("info")
+  const flip = () => setPage((p) => (p === "art" ? "info" : "art"))
+  return (
+    <Frame
+      win={win}
+      set="vis"
+      elements={[
+        { color: "0000ff", tooltip: page === "art" ? "Album Info" : "Album Art", onClick: flip },
+        { color: "0033ff", tooltip: page === "art" ? "Album Info" : "Album Art", onClick: flip },
+        { color: "0066ff", tooltip: "Close", onClick: onClose },
+      ]}
+    >
+      <AlbumInfoPanel
+        w={win.w - 65}
+        h={win.h - 83}
+        page={page}
+        onPage={setPage}
+        look={{
+          background: "#000000",
+          color: "#f0d2b8",
+          accent: "#FF7A22",
+          muted: "#b0683a",
+          border: "#5a2a0c",
+          font: "Tahoma",
+          titleFont: "Trebuchet MS",
           sizePt: 8,
         }}
       />

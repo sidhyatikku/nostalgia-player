@@ -208,3 +208,50 @@ No hidden timers, click-count triggers or secret key sequences beyond the hotkey
 - Also: the three intro GIFs have many 0-cs frames — use a custom GIF player (browsers clamp to 100 ms, stretching the 5.7 s intro to ~9 s). Lenient XML parsing is mandatory (wms 257). The info link `xbox.com/tomclancysplintercell/redir-wmpskin` is dead (route via archive/toast). `openDialog` → app's search/picker. Hotkeys must not fire while the user types in the app's own search fields.
 
 **Library browsing**: the **info window** (518x495 with a 452x270 black content area) is the roomiest and most "mission-briefing" place for an Artist → Album → Song browser (e.g. three columns in green NVG text). Alternatively extend the **playlist window** (resizable, black, lime text, dropdown at top for Artist/Album selection) — but its default list area is only 282x175, so open it larger or use the info window.
+
+---
+
+## Port notes
+
+Hand-ported to `components/skins/splinter-cell/` (2026-12-01): `index.tsx` (windows, prefs, compact layout), `main-view.tsx` (the goggles), `side-views.tsx` (playlist, info, visualization and EQ windows with their two nine-slice frames), `extras.tsx` (kit gaps, below). Built from the recovered `sc.wms` / `sc.js`.
+
+Album window: the visualization window's v_* frame, × and resize grip, with its centred ◀ ▶ holder flipping between the info page and the zoomed cover (`side-views.tsx` `AlbumView`), 340×300 (min 223×170, as the vis window) left of the goggles, centred on them (where the closed-by-default vis and EQ windows also open), opened by clicking either lens's scrolling metadata. The open state is the shared `useAlbumWindow()` setting (open by default, also flipped by the stage's album button); on phones the window comes first in the one-side-window-at-a-time order.
+
+**What works**
+- Main window 409×378 with every pod button: playlist / EQ / vis toggles (Show/Hide tooltips), open, previous, play/pause (the pause button covers play while playing), stop, next, sticky mute, return-to-full-mode / minimize / close.
+- Arc sliders: seek round the left lens and volume round the right, 22-frame strips driven by the gray position maps (`CustomSlider`); seek commits on mouse-up, volume shows its value as the tooltip while it changes and "Volume" after mouse-up, and unmutes.
+- Dual HUD: "status - artist - title" (scrolling 80 ms / 2 px when too wide) and the elapsed time on both lenses.
+- Goggle power-up on load: the three play-once GIFs (iris opens, lens warms to green, Sam's thermal silhouette). No sound, so it starts as soon as the art is loaded rather than waiting for the first click.
+- Playlist window (349×399 min, resizable, size saved as `plWidth`/`plHeight`): `PlaylistControl` in the original colours (`#66b610` on black, playing `#fcf1a6` on `#399230`), Name/Artist/Album/Time columns, the album drop-down as the music library; repeat/shuffle sticky buttons; resize grip with mouse or arrow keys. "Open" and **L** open it. It starts open (it is the library); `plViewer` etc. restore the open windows on reload.
+- Info window (518×495) from the logo plate: box art and synopsis, and the "For more information visit…" link to `https://web.archive.org/web/2003/http://www.xbox.com/tomclancysplintercell/redir-wmpskin`.
+- Visualization window (223×170 min, resizable, `visWidth`/`visHeight`): `Visualizer` + `useVisPreset`, prev/next in the centred holder, the white Verdana caption (effect title at first, "Effect: Preset" after a change, hidden 6 s later).
+- EQ window (223×170): ten bands with the lit track revealed from the bottom up to the thumb (`slide="false"` foreground), prev / next / reset preset, preset title.
+- Compact (phones): one side window at a time under the goggles.
+
+**Easter eggs implemented**
+1. Winamp hotkeys Z X C V B, and L to open the library (playlist window).
+2. Goggle power-up intro on every load.
+3. Logo plate → "Splinter Cell information" window with the skin's own redirect link (archived).
+4. Arrow-key resizing (±20 px) on the playlist and vis resize grips.
+5. **Reversed volume keys** (kept): focus the right lens arc; Left/Up raise the volume 5, Right/Down lower it, and any key unmutes.
+6. Dual HUD on both lenses.
+
+**Deviations**
+- The video window is not ported (music plays as audio, and `checkPlayerState()` opens it only for items with a picture), so its eggs are unreachable: the invisible `shim.png` reset hot-spots on the drawer captions, the zoom cycle, snap-to-video and the remembered drawer.
+- Intro timing: the GIFs' 0 cs frames run at 20 ms each (`ZERO_CS_MS`) instead of the importer's/browsers' 100 ms clamp, so the side lenses take about 6.4 s (5.7 s authored plus one quick tick per 0 cs frame) instead of about 9 s.
+- Lens text z-order: the side-lens GIFs end on an opaque frame (a palette copy of the lens, not pixel-identical to `main_back.png`), and WMP's z-order (zIndex 20 over the texts' 0) would cover the HUD for good. The text stays under the irises while they open and is raised over them when the left lens finishes.
+- Sizes save whenever they change rather than in each view's `onClose`.
+- Window placement: playlist and info open to the right of the goggles, vis and EQ to the left (WMP remembered positions itself).
+
+**Kit gaps worked around locally** (`extras.tsx`): `RevealSlider` (a `<slider>` with a revealed `foregroundImage`, for the EQ), `authoredDelays()` (undo the importer's 100 ms clamp on 0 cs GIF frames).
+
+**Assets**: fine. The importer stores the intro GIFs' 0 cs delays as 100 ms; the port restores them locally. The video-window art (`vid_*`, `shim.png`) is imported but unused.
+
+**Not verified**
+- The archived info link: web.archive.org couldn't be queried from here, so whether the redirect URL itself has a capture is unknown.
+- Against real WMP: the intro's real speed for 0 cs frames, and whether WMP really drew the lens text under the finished GIFs.
+- Checked in the browser: intro, HUD on both lenses while playing, playlist, info, vis and EQ windows, reversed volume keys. Not clicked: the info link (it opens a new tab), every hover image.
+
+### Kit migration
+
+`extras.tsx` is gone. `RevealSlider` is the kit `WmpSlider` with `snap="none" keys="none" dragEmptyRange slide={false}` (tiled foreground) plus the old arrow keys (a 28th of the range, onChange only, no preventDefault). `authoredDelays()` is `gif-timing` `mapGifDelays(img, (ms) => (ms === 100 ? ZERO_CS_MS : ms))` in `main-view.tsx`, with `ZERO_CS_MS = 20` kept local: this skin deliberately doesn't use WMP's tick rounding. The playlist / vis resize grips are the kit `ResizeGrip` (identical element: art inside the clipped hit area, arrow keys ±20 px; tooltip "Resize - [use mouse or arrow keys]").

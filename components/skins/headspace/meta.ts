@@ -6,6 +6,7 @@ export const meta: SkinMeta = {
   title: "Headspace",
   author: "Microsoft",
   year: 2000,
-  preview: { src: "/skins/headspace/head.bmp.png", w: 234, h: 394 },
+  // Composed from the skin's parts with both ear drawers and the visualization chooser out.
+  preview: { src: "/previews/headspace.png", w: 760, h: 394 },
   main: { w: 760, h: 394 },
 }
