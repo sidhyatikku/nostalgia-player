@@ -15,12 +15,11 @@
  * (device pixel ratio of the render, so small skins stay sharp).
  */
 
-import { spawn } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs"
-import { tmpdir } from "node:os"
+import { mkdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
+import { launchChrome, sleep } from "./lib/chrome.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
@@ -37,49 +36,9 @@ if (!ids.length) {
   console.error("Usage: npm run previews:capture -- <skin-id> [<skin-id> …]  (with the dev server running)")
   process.exit(1)
 }
-const chrome = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 const outDir = path.join(repo, "public/previews/render")
 mkdirSync(outDir, { recursive: true })
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-
-// Headless Chrome, driven over the DevTools protocol.
-const profile = mkdtempSync(path.join(tmpdir(), "skin-capture-"))
-const proc = spawn(chrome, [
-  "--headless=new",
-  "--remote-debugging-port=0",
-  `--user-data-dir=${profile}`,
-  "--hide-scrollbars",
-  "--mute-audio",
-  "--autoplay-policy=user-gesture-required",
-  "about:blank",
-])
-const endpoint = await new Promise((resolve, reject) => {
-  let log = ""
-  proc.stderr.on("data", (d) => {
-    log += d
-    const m = log.match(/DevTools listening on (ws:\/\/\S+)/)
-    if (m) resolve(m[1])
-  })
-  proc.on("exit", () => reject(new Error(`Chrome exited:\n${log}`)))
-})
-const ws = new WebSocket(endpoint)
-await new Promise((r) => ws.addEventListener("open", r, { once: true }))
-let nextId = 0
-const pending = new Map()
-ws.addEventListener("message", (e) => {
-  const msg = JSON.parse(e.data)
-  const p = pending.get(msg.id)
-  if (!p) return
-  pending.delete(msg.id)
-  if (msg.error) p.reject(new Error(msg.error.message))
-  else p.resolve(msg.result)
-})
-const send = (method, params = {}, sessionId) =>
-  new Promise((resolve, reject) => {
-    const id = ++nextId
-    pending.set(id, { resolve, reject })
-    ws.send(JSON.stringify({ id, method, params, sessionId }))
-  })
+const chrome = await launchChrome()
 
 /** Only the main window shows; nothing behind it is painted. */
 const ISOLATE = `
@@ -90,26 +49,15 @@ const ISOLATE = `
 
 try {
   for (const id of ids) {
-    const { targetId } = await send("Target.createTarget", { url: "about:blank" })
-    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true })
-    const run = (method, params) => send(method, params, sessionId)
-    const evaluate = async (expression) =>
-      (await run("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value
-    await run("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1100, deviceScaleFactor: scale, mobile: false })
-    await run("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } })
-    await run("Page.navigate", { url: `${base}/?skin=${encodeURIComponent(id)}` })
-
-    const start = Date.now()
-    while (!(await evaluate(`!!document.querySelector('[data-window="main"]')`))) {
-      if (Date.now() - start > 90_000) throw new Error(`${id}: the main window never appeared`)
-      await sleep(500)
-    }
+    const page = await chrome.newPage({ width: 1600, height: 1100, scale, transparent: true })
+    await page.goto(`${base}/?skin=${encodeURIComponent(id)}`)
+    await page.waitFor(`!!document.querySelector('[data-window="main"]')`)
     await sleep(wait)
-    await evaluate(`(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(ISOLATE)}; document.head.append(s) })()`)
+    await page.addStyle(ISOLATE)
     await sleep(300)
 
-    const { data } = await run("Page.captureScreenshot", { format: "png" })
-    const img = sharp(Buffer.from(data, "base64"))
+    const data = await page.screenshot()
+    const img = sharp(data)
     const { data: px, info } = await img.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1
     for (let y = 0; y < info.height; y++)
@@ -122,17 +70,14 @@ try {
         }
     if (x1 < 0) throw new Error(`${id}: nothing was drawn`)
     const file = path.join(outDir, `${id}.png`)
-    const out = await sharp(Buffer.from(data, "base64"))
+    const out = await sharp(data)
       .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
       .resize(max, max, { fit: "inside", withoutEnlargement: true, kernel: "lanczos3" })
       .png({ compressionLevel: 9 })
       .toFile(file)
     console.log(`${id.padEnd(20)} ${out.width}×${out.height}  public/previews/render/${id}.png`)
-    await send("Target.closeTarget", { targetId })
+    await page.close()
   }
 } finally {
-  ws.close()
-  proc.kill()
-  await sleep(300)
-  rmSync(profile, { recursive: true, force: true })
+  await chrome.close()
 }

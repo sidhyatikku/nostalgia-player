@@ -163,7 +163,9 @@ import { meta } from "./meta"
 
 export default function ${name}({ origin, compact }: SkinProps) {
   const ready = useImagesReady(assets.images)
-  // The album window: one setting for every skin, open by default (docs/album-window.md).
+  // The album window: one setting for every skin, open by default on desktop and closed on
+  // phones and tablets (docs/album-window.md). A playlist this skin opens by itself defaults to
+  // sideOpenByDefault() from @/components/wmp/prefs, for the same reason.
   const [album, setAlbum] = useAlbumWindow()
   if (!ready) return null
   const { w, h } = meta.main

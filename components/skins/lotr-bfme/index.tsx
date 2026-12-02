@@ -13,7 +13,7 @@
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { loadViewSize, useControlView } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -33,7 +33,7 @@ export default function LotrBfme({ origin, compact, windowManager }: SkinProps) 
   // plViewer / eqViewer / visViewer / infoViewer: each window's onLoad saved "true", its close
   // "false", and onLoadSkin() reopened them. The playlist doubles as the music library, so it
   // starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

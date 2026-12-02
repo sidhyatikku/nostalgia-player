@@ -1,6 +1,6 @@
 # Migrating skins onto the shared kit
 
-> **Status (2026-12-01): migration complete.** All 56 skins use these kit modules; the temporary re-export shims (`halo-2/extras.tsx`, `gorillaz/extras.tsx`, `world-of-warcraft/tsf-template.tsx`) are removed. Intentional cross-skin imports that remain: aquarium ← da-vinci (album art, full screen), mlb ← new-york-yankees (ballpark template), plasma-steel ← daft-player (LedBars). This document stays as the reference for what each former helper became.
+> **Status (2026-12-01): migration complete.** All 56 skins of the time use these kit modules, and the four ported since (Robbie, Main Street, Utomjording, WALL-E) were built on them from the start; the temporary re-export shims (`halo-2/extras.tsx`, `gorillaz/extras.tsx`, `world-of-warcraft/tsf-template.tsx`) are removed. Intentional cross-skin imports that remain: aquarium ← da-vinci (album art, full screen), mlb ← new-york-yankees (ballpark template), plasma-steel ← daft-player (LedBars). This document stays as the reference for what each former helper became.
 
 The skin ports grew local helpers wherever `components/wmp/` fell short, so the same WMP features
 exist in many slightly different copies. Phase 1 built one shared version of each in the kit;

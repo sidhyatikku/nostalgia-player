@@ -10,7 +10,7 @@
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
@@ -26,7 +26,7 @@ type SideView = "pl" | "vis" | "album"
 export default function Frostbite({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images)
   // The playlist doubles as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (art and info about the playing album; not in the original): one setting
   // for every skin, open by default.

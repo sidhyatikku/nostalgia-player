@@ -4,6 +4,7 @@
 // Shared across components so two windows of the same skin stay in sync.
 
 import { useCallback, useSyncExternalStore } from "react"
+import { isTouch } from "@/lib/device"
 
 const listeners = new Set<() => void>()
 const memory = new Map<string, string>()
@@ -56,6 +57,13 @@ export function usePref(skin: string, key: string, fallback: string): [string, (
 }
 
 /** Boolean convenience over usePref ("true"/"false", like the original skins store them). */
+/**
+ * The default for a side window a skin opens by itself (its playlist, which doubles as the music
+ * library, or a metadata panel): open on desktop; closed on phones and tablets, where it would
+ * crowd or cover the skin. Once the user opens or closes it, that choice is saved either way.
+ */
+export const sideOpenByDefault = () => !isTouch()
+
 export function useBoolPref(skin: string, key: string, fallback: boolean): [boolean, (v: boolean) => void] {
   const [v, set] = usePref(skin, key, String(fallback))
   return [v === "true", useCallback((b: boolean) => set(String(b)), [set])]

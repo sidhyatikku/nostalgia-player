@@ -14,7 +14,7 @@
 import { useCallback } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { savePref, useBoolPref, usePref } from "@/components/wmp/prefs"
+import { savePref, sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { useHotkeys } from "@/components/wmp/timers"
 import { SkinWindow } from "@/components/wmp/window"
@@ -34,7 +34,7 @@ export default function Transformers({ origin, powered, compact, windowManager }
   const ready = useImagesReady(assets.images)
   const player = usePlayer()
   // The playlist is the music library here, so it starts open (the original's plViewer was off).
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { loadPref, savePref, useBoolPref } from "@/components/wmp/prefs"
+import { loadPref, savePref, sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useHotkeys } from "@/components/wmp/timers"
 import { SkinWindow } from "@/components/wmp/window"
 import { usePlayer } from "@/contexts/player-context"
@@ -40,7 +40,7 @@ export default function XsnSports({ origin, compact, windowManager }: SkinProps)
   const player = usePlayer()
   // loadMainPrefs(): windows whose xxxViewer preference is "true" reopen with the skin. The
   // playlist doubles as the music library, so it starts open on a first visit.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for

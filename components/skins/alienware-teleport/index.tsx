@@ -11,7 +11,7 @@
 import { useEffect } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -35,7 +35,7 @@ export default function AlienwareTeleport({ origin, powered, compact, windowMana
   const ready = useImagesReady(assets.images, LATE)
   // onLoadSkin() reopens the remembered windows. The playlist doubles as the music library, so
   // it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

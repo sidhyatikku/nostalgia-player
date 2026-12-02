@@ -14,7 +14,7 @@ import { useCallback, useEffect, useState } from "react"
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { loadPref, savePref, useBoolPref, usePref } from "@/components/wmp/prefs"
+import { loadPref, savePref, sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { useHotkeys } from "@/components/wmp/timers"
 import { loadViewSize, remoteCall, useControlView } from "@/components/wmp/tsf"
@@ -36,7 +36,7 @@ export default function AlienwareDarkstar({ origin, powered, compact, windowMana
   const player = usePlayer()
   // onLoadSkin() reopens the remembered windows. The playlist doubles as the music library, so it
   // starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (not in the original: art and info about the playing album): one setting

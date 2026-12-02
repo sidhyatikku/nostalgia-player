@@ -1,7 +1,7 @@
 // The site's name, address and description, for metadata, robots.txt, the sitemap and llms.txt.
 
 /** The public address: set NEXT_PUBLIC_SITE_URL when deploying (no trailing slash). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nostalgia.sidhyatikku.com").replace(/\/+$/, "")
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://player.sidhyatikku.com").replace(/\/+$/, "")
 
 export const SITE_NAME = "Nostalgia Media Player"
 

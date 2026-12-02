@@ -18,13 +18,16 @@ import { ptToPx } from "./geometry"
 import { useBoolPref } from "./prefs"
 import { WindowContext } from "./window"
 import { track } from "@/lib/analytics"
+import { isTouch } from "@/lib/device"
 
 /**
- * Whether the album window is shown: one setting for every skin, open by default. The library's
- * View Album button, each skin's close button and its now-playing title all flip it.
+ * Whether the album window is shown: one setting for every skin. Open by default on desktop;
+ * closed by default on phones and tablets, where it would cover the skin (one tap on View Album
+ * or the skin's toggle opens it, and that's remembered). The library's View Album button, each
+ * skin's close button and its now-playing title all flip it.
  */
 export function useAlbumWindow(): [boolean, (open: boolean) => void] {
-  const [open, set] = useBoolPref("_global", "albumWindow", true)
+  const [open, set] = useBoolPref("_global", "albumWindow", !isTouch())
   const setOpen = useCallback(
     (next: boolean) => {
       if (next !== open) track("album_info_toggle", { open: next })

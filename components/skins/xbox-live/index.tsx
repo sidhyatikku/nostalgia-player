@@ -14,7 +14,7 @@
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref, usePref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -38,7 +38,7 @@ export default function XboxLive({ origin, powered, compact, windowManager }: Sk
   // plViewer / eqViewer / infoViewer are restored at startup (loadMainPrefs). The playlist
   // doubles as the music library, so it starts open. visViewer is reset to false on close
   // (mainShutDown), so the vis window always starts closed.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
   const [vis, setVis] = useState(false)

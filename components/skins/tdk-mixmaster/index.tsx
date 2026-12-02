@@ -12,7 +12,7 @@
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { ALBUM_MIN, AlbumView } from "./album-view"
@@ -35,7 +35,7 @@ export default function TdkMixMaster({ origin, compact, windowManager }: SkinPro
   // plStatus / infoStatus: the main view's idea of whether each module is open, saved at
   // shutdown and reapplied by loadPrefs(). The playlist doubles as the music library, so with no
   // saved state it starts open (the original started with both closed).
-  const [plStatus, setPlStatus] = useBoolPref(ID, "plStatus", true)
+  const [plStatus, setPlStatus] = useBoolPref(ID, "plStatus", sideOpenByDefault())
   const [infoStatus, setInfoStatus] = useBoolPref(ID, "infoStatus", false)
   // Whether each window is actually open. Hidden behaviour: a module's own ⊠ closes it without
   // telling the main view, so the next ☰ / ⓘ click only "closes" it again and a second one opens it.

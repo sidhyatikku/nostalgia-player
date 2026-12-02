@@ -50,7 +50,7 @@ Reference implementation: **Half-Life 2**.
    - Give it a close button in the skin's style, which calls `setAlbum(false)`.
    - Where a button strip offers more, one button can flip between info and art.
    - Reuse existing button art, such as another window's close button.
-3. **Open state.** Use `const [album, setAlbum] = useAlbumWindow()` from the kit. It is one setting for every skin, open by default and remembered. The library's **View Album** button (in every playlist's browse bar) flips it too, and opens it on the album being browsed.
+3. **Open state.** Use `const [album, setAlbum] = useAlbumWindow()` from the kit. It is one setting for every skin, open by default on desktop and closed by default on phones and tablets (where it would cover the skin), and remembered. The library's **View Album** button (in every playlist's browse bar) flips it too, and opens it on the album being browsed.
 4. **Placement.**
    - Put it beside the main window, covering neither the main window nor the windows that are open by default (usually the playlist).
    - Size it at about 300–400 × 260–320 skin pixels, resizable where the frame supports it (`minW` / `minH`).

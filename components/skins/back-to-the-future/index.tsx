@@ -11,7 +11,7 @@ import { useState } from "react"
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useHotkeys } from "@/components/wmp/timers"
 import { loadViewSize } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
@@ -39,7 +39,7 @@ export default function BackToTheFuture({ origin, compact, windowManager }: Skin
   const player = usePlayer()
   // loadMainPrefs() reopens the remembered windows. The playlist doubles as the music library,
   // so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
   // The album window (not in the original: art and info about the playing album): one setting

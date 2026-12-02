@@ -11,7 +11,7 @@ import { useState } from "react"
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { useHotkeys } from "@/components/wmp/timers"
 import { SkinWindow } from "@/components/wmp/window"
@@ -32,7 +32,7 @@ export default function T3Skynet({ origin, powered, compact, windowManager }: Sk
   const ready = useImagesReady(assets.images, skipPreload)
   // loadMainPrefs() reopens whatever the xxxViewer preferences say was open. The playlist
   // doubles as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

@@ -14,6 +14,7 @@
     "previews:build": "node scripts/build-previews.mjs",
     "previews:capture": "node scripts/capture-previews.mjs",
     "lite:build": "node scripts/build-lite.mjs",
+    "docs:screenshots": "node scripts/capture-screenshots.mjs",
     "prebuild": "node scripts/build-lite.mjs"
   },
   "dependencies": {

@@ -10,7 +10,7 @@
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -34,7 +34,7 @@ export default function DarkFussioon({ origin, powered, compact, windowManager }
   // togglePlaylist() / onLoad_Playlistview() keep the 'Playlistview' preference in step with the
   // window. The original never reopens it at load; here it does, and it starts open, because
   // the playlist doubles as the music library.
-  const [pl, setPl] = useBoolPref(ID, "Playlistview", true)
+  const [pl, setPl] = useBoolPref(ID, "Playlistview", sideOpenByDefault())
   // The equalizer replays its intro (with sound) on every open, so it isn't reopened at load.
   const [eq, setEq] = useState(false)
   // The album window: one setting for every skin, open by default, also flipped by the stage's

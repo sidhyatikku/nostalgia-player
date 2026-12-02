@@ -10,7 +10,7 @@
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { loadPref, useBoolPref } from "@/components/wmp/prefs"
+import { loadPref, sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
@@ -32,7 +32,7 @@ export default function SplinterCell({ origin, compact, windowManager }: SkinPro
   const ready = useImagesReady(assets.images, skipPreload)
   // loadMainPrefs() reopens whatever was open last time. The playlist doubles as the music
   // library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

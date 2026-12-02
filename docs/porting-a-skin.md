@@ -2,6 +2,8 @@
 
 Every skin is hand-ported to React. The boring parts are automated: an import script turns the original `.wmz` into web-ready assets plus a typed manifest, a scaffold script sets up the skin's files, and a small kit in `components/wmp/` reimplements WMP's skin elements. Half-Life 2 (`components/skins/half-life-2/`) is the reference port.
 
+How the pieces fit together (the stage, the player, the sound path, lite mode) is in [ARCHITECTURE.md](ARCHITECTURE.md); what the kit offers is in [kit-migration.md](kit-migration.md); how WMP itself ran skins is in [wmp-engine-semantics.md](wmp-engine-semantics.md).
+
 ## The process
 
 1. **Import** the archive: add it to `scripts/skins/skins.config.mjs`, then `npm run skins:import <id>` (§1).
@@ -117,10 +119,11 @@ These hold for every skin; the stage and kit do most of it, but a port must not 
 
 - **The main window opens at `origin` and stays put.** The stage centres it on the size it opens at (including a size restored in its first moment, like a remembered mode) and then never moves it: drawers and panes grow outward from where it is, it can't be dragged, and the stage's scale is fixed once the opening layout settles. Open the main `SkinWindow` exactly at `origin.x` / `origin.y`: that's how the stage recognises it.
 - **Side windows** open at an offset from `origin` (use a `place()` helper like Half-Life 2's), follow the main window when the screen changes, and can be dragged. On phones (`compact`) show one side window at a time under the main window, the album window first.
+- **Phones and tablets open with the skin alone.** A side window the skin opens by itself (its playlist, a metadata panel) defaults to `sideOpenByDefault()` from `wmp/prefs.ts` (open on desktop, closed on touch devices), e.g. `useBoolPref(ID, "plViewer", sideOpenByDefault())`. The album window does the same through `useAlbumWindow()`. Once the user opens or closes a window, that's remembered either way. A window the original forced open at load (Xbox Music Mixer's equalizer, XSN Sports' HTCP notice) stays faithful.
 - **The window buttons** go through `windowManager`: minimize does nothing (there's no taskbar), close (X) stops the music and returns to the home screen, "Return to Full Mode" returns to the home screen. Don't build a skin chooser.
 - **The playlist is the music library.** Use `PlaylistControl` / `MiniPlaylist` (browse bar: back, Library › Artist › Album, View Album, Shuffle; then artists → albums → tracks). A skin with its own library list uses `useLibraryBrowser`. The `player.playlist` is one album; shuffle is library-wide.
 - **Nothing plays on its own.** Opening a skin loads a shuffled song and waits for Play; songs are 30-second Deezer previews. Intros and sounds wait for the first click (`powered`).
-- **The album window is required.** In the skin's own chrome, labelled `ALBUM_WINDOW_LABEL`, open state from `useAlbumWindow()`, toggled by the now-playing text; the stage places it clear of the skin and the panel keeps itself square. See `docs/album-window.md`.
+- **The album window is required.** In the skin's own chrome, labelled `ALBUM_WINDOW_LABEL`, open state from `useAlbumWindow()` (open by default on desktop, closed on phones and tablets), toggled by the now-playing text; the stage places it clear of the skin and the panel keeps itself square. See `docs/album-window.md`.
 - **Equalizer and visualizations are real.** Use `useEqualizer()` / `useVisPreset()` and `Visualizer`; a skin's own bars or scope read `readSpectrum` / `readWaveform` (`wmp/audio-engine.ts`).
 - **Links open in a new tab.** Use `openExternal` (live sites) or `openArchived` / `openLink` (dead 2000s promo sites, through the Internet Archive) from `wmp/links.ts`; never navigate the page.
 - **Preferences** go through `usePref(skinId, key, default)` / `useBoolPref`; the equalizer, visualization preset and album window are global (`"_global"`).
@@ -150,12 +153,12 @@ Run `npm run dev` and open `/?skin=<id>`:
 - Every button's hover glow and pressed state, and that clicks land inside each button's own shape.
 - Transport, seek, volume and mute; hotkeys (most TheSkinsFactory skins use Winamp's Z/X/C/V/B).
 - The library: browse artists → albums → tracks, View Album, Shuffle; a track plays only on Play / double-click.
-- The album window: opens by default, its close button and the now-playing text toggle it, the info page and zoomed cover, square panel, clear of the skin.
+- The album window: open by default on desktop and closed on a touch device (`?lite=1` doesn't change that; use the phone emulation), its close button and the now-playing text toggle it, the info page and zoomed cover, square panel, clear of the skin.
 - Each side window: open, close, drag, resize; reload to confirm it remembers what was open. The main window must not move while you do this.
 - Minimize (nothing), close and Return to Full Mode (home screen).
 - Every easter egg listed in the skin's spec.
 - A phone-width viewport (`compact` layout), once with `?lite=1`: phones and tablets get lite mode (`lib/device.ts`), where the service worker swaps every PNG for its lossless WebP twin (`npm run lite:build`). Nothing to do per skin, but a skin with its own `requestAnimationFrame` loop can check `isLite()` to draw less often. `?lite=0` turns it back off.
 - Its tile on the home screen: the player alone, nothing behind it.
-- `npx tsc --noEmit -p .`, `npx eslint components contexts app lib scripts` and `npm run build`.
+- `npx tsc --noEmit -p .`, `npm run lint` and `npm run build`.
 
 Finally, fill in the spec's **Port notes**: what the port does differently and why, plus the `Album window:` line.

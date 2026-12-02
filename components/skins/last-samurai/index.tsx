@@ -12,7 +12,7 @@
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { loadViewSize, useControlView } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
@@ -31,11 +31,11 @@ export default function LastSamurai({ origin, powered, compact, windowManager }:
   // plViewer / eqViewer / visViewer / infoViewer / metaViewer: each window's onLoad saved
   // "true", its close "false", and onLoadSkin() reopened them. The playlist doubles as the music
   // library and the metadata window is the skin's only track/time display, so both start open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
-  const [meta, setMeta] = useBoolPref(ID, "metaViewer", true)
+  const [meta, setMeta] = useBoolPref(ID, "metaViewer", sideOpenByDefault())
   // The album window (not in the original: art and info about the playing album): one setting
   // for every skin, open by default; the stage's album button toggles it too.
   const [album, setAlbum] = useAlbumWindow()

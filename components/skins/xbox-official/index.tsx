@@ -10,7 +10,7 @@
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
 import { useImagesReady } from "@/components/wmp/picture"
-import { useBoolPref, usePref } from "@/components/wmp/prefs"
+import { sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
@@ -31,7 +31,7 @@ export default function XboxOfficial({ origin, compact, windowManager }: SkinPro
   const ready = useImagesReady(assets.images, skipPreload)
   // plViewer / contentViewer / eqViewer preferences, as in the original. The playlist doubles
   // as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", true)
+  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
   const [content, setContent] = useBoolPref(ID, "contentViewer", false)
   const [eqViewer, setEqViewer] = useBoolPref(ID, "eqViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for
