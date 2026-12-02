@@ -13,6 +13,7 @@
 
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
 import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
@@ -36,10 +37,11 @@ export default function AlienwareSuperman({ origin, compact, windowManager }: Sk
   const player = usePlayer()
   const ready = useImagesReady(assets.images, skipPreload)
   // onLoadSkin() reopens what the xxxViewer prefs say was open. The original starts with the
-  // metadata bar closed; here it and the playlist (the music library) start open, since every
-  // other window is reached through the bar.
+  // metadata bar closed; here it starts open on desktop (closed on phones and tablets), since
+  // every other window is reached through the bar. The playlist (the music library) is one
+  // setting for every skin (useLibraryWindow), hidden until the user shows it.
   const [meta, setMeta] = useBoolPref(ID, "metaViewer", sideOpenByDefault())
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (art and info about the playing album): one setting for every skin, open by

@@ -10,11 +10,25 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - `npm run docs:screenshots` retakes the README's screenshots in headless Chrome. The Chrome driver is shared with `previews:capture` (`scripts/lib/chrome.mjs`).
 - Deployment to GitHub Pages at [player.sidhyatikku.com](https://player.sidhyatikku.com): a workflow that lints, builds and publishes on every push to `main`, and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the one-time DNS and Pages setup.
 
+- An all-skins grid in the README, retaken with `npm run docs:screenshots -- all-skins`.
+- Microsoft Clarity alongside Google Tag Manager (production builds only), with the skin on screen as a tag and every analytics event as a Clarity event.
+- The round buttons (the home screen's arrows, ← ▦ → under a skin) click with Need for Speed Underground's button sound, unless the player is muted.
+- Neighbouring skins are fetched in the background: once a skin is on screen, the next and previous skins' code and images (desktop), and on the home screen the spotlit skin's, so switching feels instant.
+- "Loading {skin}…" while a skin takes more than a moment.
+- A skin whose main window grows past the screen (NASCAR's and NVIDIA's playlist modes) is drawn smaller until it fits, and a main window that fills most of the screen can be dragged.
+
 ### Changed
 
-- On phones and tablets, skins open on their own: the album window and the playlists (and metadata panels) that skins open by themselves start closed, instead of covering the skin. One tap opens them, and the choice is remembered. Desktop is unchanged.
+- Side windows (album, playlist, equalizer…) are drawn window-sized beside the skin, about 62% of its scale and no wider than the room beside it, instead of as large as the skin. The skin keeps its size.
+- The playlist / library window is one setting for every skin: hidden by default when a skin opens, and hiding or showing it in one skin does the same in all of them.
+- On phones and tablets, skins open on their own: the album window and metadata panels start closed instead of covering the skin. One tap opens them, and the choice is remembered.
+- The service worker that serves skin images as pixel-identical WebP and caches them now runs for every visitor, desktop included (it needs HTTPS). Desktop home-screen pictures are WebP too (9 MB → 1.5 MB).
 - The site's address is now `https://player.sidhyatikku.com`.
 - `npm run lint` skips the original skins' scripts (`skins-src/`) and generated files in `public/`.
+
+### Fixed
+
+- The home page downloaded every skin's code (41 script chunks, 1.3 MB gzipped) before showing anything. Server-rendered pages now use a metadata-only skin catalog, so the home page loads 9 chunks (556 KB) and each skin's code loads when it opens.
 
 ## 2026-12-02 · Phones and tablets
 

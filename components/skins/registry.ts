@@ -1,134 +1,83 @@
-// Every skin, in carousel order (the stage's previous / next buttons). Each entry is the skin's
-// meta.ts (title, author, year, preview, main window size) plus its code, loaded on demand.
-// `npm run skins:new <id>` adds new skins at the end.
+// Every skin: its metadata from catalog.ts plus its code, loaded on demand (only the skin on
+// screen, and the neighbours prefetched after it, are downloaded). Client code only: server pages
+// import catalog.ts instead. `npm run skins:new <id>` adds new skins at the end.
 
 import { lazy, type ComponentType } from "react"
-import type { SkinDefinition, SkinMeta, SkinProps } from "./types"
-import { meta as halfLife2 } from "./half-life-2/meta"
-import { meta as halo2 } from "./halo-2/meta"
-import { meta as xboxLive } from "./xbox-live/meta"
-import { meta as xboxOfficial } from "./xbox-official/meta"
-import { meta as splinterCell } from "./splinter-cell/meta"
-import { meta as alienwareInvader } from "./alienware-invader/meta"
-import { meta as alienwareTeleport } from "./alienware-teleport/meta"
-import { meta as nvidiaReactor } from "./nvidia-reactor/meta"
-import { meta as worldOfWarcraft } from "./world-of-warcraft/meta"
-import { meta as stalker } from "./stalker/meta"
-import { meta as melvin } from "./melvin/meta"
-import { meta as zenGarden } from "./zen-garden/meta"
-import { meta as headspace } from "./headspace/meta"
-import { meta as ageOfKings } from "./age-of-kings/meta"
-import { meta as cerulean } from "./cerulean/meta"
-import { meta as windowsClassic } from "./windows-classic/meta"
-import { meta as daVinci } from "./da-vinci/meta"
-import { meta as claw } from "./claw/meta"
-import { meta as aquarium } from "./aquarium/meta"
-import { meta as theUnit } from "./the-unit/meta"
-import { meta as t3Skynet } from "./t3-skynet/meta"
-import { meta as ipodShuffleRed } from "./ipod-shuffle-red/meta"
-import { meta as toshibaSatellite } from "./toshiba-satellite/meta"
-import { meta as ocean } from "./ocean/meta"
-import { meta as biomechanical } from "./biomechanical/meta"
-import { meta as darkfussioon } from "./darkfussioon/meta"
-import { meta as tdkMixmaster } from "./tdk-mixmaster/meta"
-import { meta as alienwareSuperman } from "./alienware-superman/meta"
-import { meta as starWars } from "./star-wars/meta"
-import { meta as secura } from "./secura/meta"
-import { meta as newYorkYankees } from "./new-york-yankees/meta"
-import { meta as nfsUnderground } from "./nfs-underground/meta"
-import { meta as nascar } from "./nascar/meta"
-import { meta as mlb } from "./mlb/meta"
-import { meta as lotrBfme } from "./lotr-bfme/meta"
-import { meta as lastSamurai } from "./last-samurai/meta"
-import { meta as frostbite } from "./frostbite/meta"
-import { meta as cfs3 } from "./cfs3/meta"
-import { meta as catwoman } from "./catwoman/meta"
-import { meta as backToTheFuture } from "./back-to-the-future/meta"
-import { meta as batmanBegins } from "./batman-begins/meta"
-import { meta as alienwareDarkstar } from "./alienware-darkstar/meta"
-import { meta as ageOfMythology } from "./age-of-mythology/meta"
-import { meta as xsnSports } from "./xsn-sports/meta"
-import { meta as xboxMusicMixer } from "./xbox-music-mixer/meta"
-import { meta as pioneerAvicN3 } from "./pioneer-avic-n3/meta"
-import { meta as stargate } from "./stargate/meta"
-import { meta as gorillaz } from "./gorillaz/meta"
-import { meta as plasmaSteel } from "./plasma-steel/meta"
-import { meta as protozoa } from "./protozoa/meta"
-import { meta as daftPlayer } from "./daft-player/meta"
-import { meta as elvis } from "./elvis/meta"
-import { meta as tombRaider2 } from "./tomb-raider-2/meta"
-import { meta as transformers } from "./transformers/meta"
-import { meta as spiderMan } from "./spider-man/meta"
-import { meta as allumiJam } from "./allumi-jam/meta"
-import { meta as robbie } from "./robbie/meta"
-import { meta as mainStreet } from "./main-street/meta"
-import { meta as utomjording } from "./utomjording/meta"
-import { meta as wallE } from "./wall-e/meta"
+import { CATALOG } from "./catalog"
+import type { SkinDefinition, SkinProps } from "./types"
 
-const skin = (meta: SkinMeta, load: () => Promise<{ default: ComponentType<SkinProps> }>): SkinDefinition => ({
-  ...meta,
-  component: lazy(load),
-})
+type Loader = () => Promise<{ default: ComponentType<SkinProps> }>
 
-export const SKINS: SkinDefinition[] = [
-  skin(halfLife2, () => import("./half-life-2")),
-  skin(halo2, () => import("./halo-2")),
-  skin(xboxLive, () => import("./xbox-live")),
-  skin(xboxOfficial, () => import("./xbox-official")),
-  skin(splinterCell, () => import("./splinter-cell")),
-  skin(alienwareInvader, () => import("./alienware-invader")),
-  skin(alienwareTeleport, () => import("./alienware-teleport")),
-  skin(nvidiaReactor, () => import("./nvidia-reactor")),
-  skin(worldOfWarcraft, () => import("./world-of-warcraft")),
-  skin(stalker, () => import("./stalker")),
-  skin(melvin, () => import("./melvin")),
-  skin(zenGarden, () => import("./zen-garden")),
-  skin(headspace, () => import("./headspace")),
-  skin(ageOfKings, () => import("./age-of-kings")),
-  skin(cerulean, () => import("./cerulean")),
-  skin(windowsClassic, () => import("./windows-classic")),
-  skin(daVinci, () => import("./da-vinci")),
-  skin(claw, () => import("./claw")),
-  skin(aquarium, () => import("./aquarium")),
-  skin(theUnit, () => import("./the-unit")),
-  skin(t3Skynet, () => import("./t3-skynet")),
-  skin(ipodShuffleRed, () => import("./ipod-shuffle-red")),
-  skin(toshibaSatellite, () => import("./toshiba-satellite")),
-  skin(ocean, () => import("./ocean")),
-  skin(biomechanical, () => import("./biomechanical")),
-  skin(darkfussioon, () => import("./darkfussioon")),
-  skin(tdkMixmaster, () => import("./tdk-mixmaster")),
-  skin(alienwareSuperman, () => import("./alienware-superman")),
-  skin(starWars, () => import("./star-wars")),
-  skin(secura, () => import("./secura")),
-  skin(newYorkYankees, () => import("./new-york-yankees")),
-  skin(nfsUnderground, () => import("./nfs-underground")),
-  skin(nascar, () => import("./nascar")),
-  skin(mlb, () => import("./mlb")),
-  skin(lotrBfme, () => import("./lotr-bfme")),
-  skin(lastSamurai, () => import("./last-samurai")),
-  skin(frostbite, () => import("./frostbite")),
-  skin(cfs3, () => import("./cfs3")),
-  skin(catwoman, () => import("./catwoman")),
-  skin(backToTheFuture, () => import("./back-to-the-future")),
-  skin(batmanBegins, () => import("./batman-begins")),
-  skin(alienwareDarkstar, () => import("./alienware-darkstar")),
-  skin(ageOfMythology, () => import("./age-of-mythology")),
-  skin(xsnSports, () => import("./xsn-sports")),
-  skin(xboxMusicMixer, () => import("./xbox-music-mixer")),
-  skin(pioneerAvicN3, () => import("./pioneer-avic-n3")),
-  skin(stargate, () => import("./stargate")),
-  skin(gorillaz, () => import("./gorillaz")),
-  skin(plasmaSteel, () => import("./plasma-steel")),
-  skin(protozoa, () => import("./protozoa")),
-  skin(daftPlayer, () => import("./daft-player")),
-  skin(elvis, () => import("./elvis")),
-  skin(tombRaider2, () => import("./tomb-raider-2")),
-  skin(transformers, () => import("./transformers")),
-  skin(spiderMan, () => import("./spider-man")),
-  skin(allumiJam, () => import("./allumi-jam")),
-  skin(robbie, () => import("./robbie")),
-  skin(mainStreet, () => import("./main-street")),
-  skin(utomjording, () => import("./utomjording")),
-  skin(wallE, () => import("./wall-e")),
-]
+const LOADERS: Record<string, Loader> = {
+  "half-life-2": () => import("./half-life-2"),
+  "halo-2": () => import("./halo-2"),
+  "xbox-live": () => import("./xbox-live"),
+  "xbox-official": () => import("./xbox-official"),
+  "splinter-cell": () => import("./splinter-cell"),
+  "alienware-invader": () => import("./alienware-invader"),
+  "alienware-teleport": () => import("./alienware-teleport"),
+  "nvidia-reactor": () => import("./nvidia-reactor"),
+  "world-of-warcraft": () => import("./world-of-warcraft"),
+  "stalker": () => import("./stalker"),
+  "melvin": () => import("./melvin"),
+  "zen-garden": () => import("./zen-garden"),
+  "headspace": () => import("./headspace"),
+  "age-of-kings": () => import("./age-of-kings"),
+  "cerulean": () => import("./cerulean"),
+  "windows-classic": () => import("./windows-classic"),
+  "da-vinci": () => import("./da-vinci"),
+  "claw": () => import("./claw"),
+  "aquarium": () => import("./aquarium"),
+  "the-unit": () => import("./the-unit"),
+  "t3-skynet": () => import("./t3-skynet"),
+  "ipod-shuffle-red": () => import("./ipod-shuffle-red"),
+  "toshiba-satellite": () => import("./toshiba-satellite"),
+  "ocean": () => import("./ocean"),
+  "biomechanical": () => import("./biomechanical"),
+  "darkfussioon": () => import("./darkfussioon"),
+  "tdk-mixmaster": () => import("./tdk-mixmaster"),
+  "alienware-superman": () => import("./alienware-superman"),
+  "star-wars": () => import("./star-wars"),
+  "secura": () => import("./secura"),
+  "new-york-yankees": () => import("./new-york-yankees"),
+  "nfs-underground": () => import("./nfs-underground"),
+  "nascar": () => import("./nascar"),
+  "mlb": () => import("./mlb"),
+  "lotr-bfme": () => import("./lotr-bfme"),
+  "last-samurai": () => import("./last-samurai"),
+  "frostbite": () => import("./frostbite"),
+  "cfs3": () => import("./cfs3"),
+  "catwoman": () => import("./catwoman"),
+  "back-to-the-future": () => import("./back-to-the-future"),
+  "batman-begins": () => import("./batman-begins"),
+  "alienware-darkstar": () => import("./alienware-darkstar"),
+  "age-of-mythology": () => import("./age-of-mythology"),
+  "xsn-sports": () => import("./xsn-sports"),
+  "xbox-music-mixer": () => import("./xbox-music-mixer"),
+  "pioneer-avic-n3": () => import("./pioneer-avic-n3"),
+  "stargate": () => import("./stargate"),
+  "gorillaz": () => import("./gorillaz"),
+  "plasma-steel": () => import("./plasma-steel"),
+  "protozoa": () => import("./protozoa"),
+  "daft-player": () => import("./daft-player"),
+  "elvis": () => import("./elvis"),
+  "tomb-raider-2": () => import("./tomb-raider-2"),
+  "transformers": () => import("./transformers"),
+  "spider-man": () => import("./spider-man"),
+  "allumi-jam": () => import("./allumi-jam"),
+  "robbie": () => import("./robbie"),
+  "main-street": () => import("./main-street"),
+  "utomjording": () => import("./utomjording"),
+  "wall-e": () => import("./wall-e"),
+}
+
+export const SKINS: SkinDefinition[] = CATALOG.map((meta) => ({ ...meta, component: lazy(LOADERS[meta.id]) }))
+
+const requested = new Set<string>()
+
+/** Starts downloading a skin's code ahead of time (a neighbour about to be opened). */
+export function preloadSkinCode(id: string) {
+  if (requested.has(id) || !LOADERS[id]) return
+  requested.add(id)
+  LOADERS[id]().catch(() => requested.delete(id))
+}

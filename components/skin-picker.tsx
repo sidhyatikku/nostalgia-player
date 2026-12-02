@@ -15,6 +15,8 @@ import { usePlayer } from "@/contexts/player-context"
 import { Chevron, NAV_BUTTON, navButtonSize } from "@/components/nav-button"
 import { track } from "@/lib/analytics"
 import { isLite } from "@/lib/device"
+import { playUiClick } from "@/components/wmp/sounds"
+import { prefetchSkins } from "@/lib/prefetch"
 
 /** Tile order: games, then film & sci-fi, music & sport, desktop (skins not listed go last). */
 const ORDER = [
@@ -30,8 +32,11 @@ const ORDER = [
 
 /** A skin's picture on the home screen: never on a backdrop (see scripts/build-previews.mjs). */
 const fullPreviewOf = (s: SkinDefinition) => (CUT_PREVIEWS[s.id] ?? s.preview).src
-/** The same picture; in lite mode a small WebP of it (scripts/build-lite.mjs). */
-const previewOf = (s: SkinDefinition) => (isLite() ? `/lite/previews/${s.id}.webp` : fullPreviewOf(s))
+/**
+ * The same picture as WebP (scripts/build-lite.mjs): full size on desktops, a small one in lite
+ * mode. A checkout without the lite build falls back to the original (the img's onError).
+ */
+const previewOf = (s: SkinDefinition) => (isLite() ? `/lite/previews/${s.id}.webp` : `/lite/previews-hd/${s.id}.webp`)
 
 const TILES: SkinDefinition[] = [
   ...ORDER.flatMap((id) => SKINS.filter((s) => s.id === id)),
@@ -101,7 +106,7 @@ function useRepeat(fn: () => void) {
   return { start, stop }
 }
 
-function Arrow({ dir, size, onMove, style }: { dir: Dir; size: number; onMove: (d: Dir) => void; style: CSSProperties }) {
+function Arrow({ dir, size, onMove, click, style }: { dir: Dir; size: number; onMove: (d: Dir) => void; click: () => void; style: CSSProperties }) {
   const move = useCallback(() => onMove(dir), [dir, onMove])
   const { start, stop } = useRepeat(move)
   return (
@@ -111,6 +116,7 @@ function Arrow({ dir, size, onMove, style }: { dir: Dir; size: number; onMove: (
       onPointerDown={(e) => {
         e.stopPropagation()
         e.preventDefault()
+        click()
         start()
       }}
       onPointerUp={stop}
@@ -120,6 +126,7 @@ function Arrow({ dir, size, onMove, style }: { dir: Dir; size: number; onMove: (
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault()
           e.stopPropagation()
+          click()
           move()
         }
       }}
@@ -188,6 +195,17 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
     [go],
   )
   const moveByArrows = useCallback((d: Dir) => move(d, "arrows"), [move])
+  // The skin in the spotlight is the likely next click: once the grid has stopped on it, fetch it.
+  const spotId = skinAt(at.row, at.col).id
+  useEffect(() => {
+    const t = window.setTimeout(() => prefetchSkins([spotId]), 700)
+    return () => window.clearTimeout(t)
+  }, [spotId])
+
+  // The arrows' click sound (Need for Speed Underground's button), silent while muted.
+  const uiClick = useCallback(() => {
+    if (!player.mute) playUiClick()
+  }, [player.mute])
 
   /**
    * Opens the centred skin, the art filling the screen. Shuffle goes on and a random song is
@@ -390,7 +408,7 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
                 src={previewOf(s)}
                 alt=""
                 draggable={false}
-                // A lite thumbnail that wasn't built (a development checkout): the full picture.
+                // A WebP that wasn't built (a development checkout): the original picture.
                 onError={(e) => {
                   if (e.currentTarget.src.includes("/lite/")) e.currentTarget.src = fullPreviewOf(s)
                 }}
@@ -430,10 +448,10 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
           zIndex: 4,
         }}
       >
-        <Arrow dir="up" size={button} onMove={moveByArrows} style={{ left: (pad - button) / 2, top: 0 }} />
-        <Arrow dir="left" size={button} onMove={moveByArrows} style={{ left: 0, top: (pad - button) / 2 }} />
-        <Arrow dir="right" size={button} onMove={moveByArrows} style={{ right: 0, top: (pad - button) / 2 }} />
-        <Arrow dir="down" size={button} onMove={moveByArrows} style={{ left: (pad - button) / 2, bottom: 0 }} />
+        <Arrow dir="up" size={button} onMove={moveByArrows} click={uiClick} style={{ left: (pad - button) / 2, top: 0 }} />
+        <Arrow dir="left" size={button} onMove={moveByArrows} click={uiClick} style={{ left: 0, top: (pad - button) / 2 }} />
+        <Arrow dir="right" size={button} onMove={moveByArrows} click={uiClick} style={{ right: 0, top: (pad - button) / 2 }} />
+        <Arrow dir="down" size={button} onMove={moveByArrows} click={uiClick} style={{ left: (pad - button) / 2, bottom: 0 }} />
       </div>
     </div>
   )

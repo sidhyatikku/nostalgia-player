@@ -12,8 +12,9 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { loadPref, savePref, sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
+import { loadPref, savePref, useBoolPref, usePref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { loadViewSize, useControlView } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
@@ -33,9 +34,10 @@ const MAIN_H = 288
 
 export default function Stalker({ origin, powered, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
-  // plViewer / eqViewer / visViewer / infoViewer, reopened by onLoadSkin(). The playlist doubles
-  // as the music library, so it starts open. Nothing ever sets infoViewer.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // plViewer / eqViewer / visViewer / infoViewer, reopened by onLoadSkin(). The playlist doubles as
+  // the music library; whether it shows is one setting for every skin (useLibraryWindow), hidden
+  // until the user shows it. Nothing ever sets infoViewer.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

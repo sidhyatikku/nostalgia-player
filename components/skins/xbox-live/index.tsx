@@ -13,8 +13,9 @@
 
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
+import { useBoolPref, usePref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -35,10 +36,11 @@ const savedSize = (raw: string, min: number) => (raw === "--" ? min : Math.max(m
 
 export default function XboxLive({ origin, powered, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
-  // plViewer / eqViewer / infoViewer are restored at startup (loadMainPrefs). The playlist
-  // doubles as the music library, so it starts open. visViewer is reset to false on close
-  // (mainShutDown), so the vis window always starts closed.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // plViewer / eqViewer / infoViewer are restored at startup (loadMainPrefs). The playlist doubles
+  // as the music library; whether it shows is one setting for every skin (useLibraryWindow), hidden
+  // until the user shows it. visViewer is reset to false on close (mainShutDown), so the vis window
+  // always starts closed.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
   const [vis, setVis] = useState(false)

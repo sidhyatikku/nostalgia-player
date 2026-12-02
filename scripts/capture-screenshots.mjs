@@ -6,13 +6,14 @@
  *   npm run docs:screenshots                   every shot
  *   npm run docs:screenshots -- home wall-e    only these
  *
- * Desktop shots are 1440×900; phone shots are a 390×844 phone at 2×, in lite mode as a real phone
+ * "all-skins" is a grid of every skin as a 2000×1105 desktop shows it, with its album window and
+ * library open (about 6 minutes). Desktop shots are 1440×900; phone shots are a 390×844 phone at 2×, in lite mode as a real phone
  * gets it. Each skin is "powered on" with a click and given time for its intro. The album shown is
  * whatever the shuffle picks, so retake a shot if it lands on an awkward one.
  * Options: --url http://localhost:3100.
  */
 
-import { mkdirSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
@@ -28,10 +29,14 @@ mkdirSync(outDir, { recursive: true })
 const DESKTOP = { width: 1440, height: 900, scale: 1 }
 const PHONE = { width: 390, height: 844, scale: 2, mobile: true }
 
-/** Saved prefs to start from: the home screen's spotlit skin, and the album window on or off. */
-const prefs = ({ spot, alone = false }) => ({
+/**
+ * Saved prefs to start from: the home screen's spotlit skin, the album window (off for `alone`
+ * shots, else the device's default) and the library window (`library`).
+ */
+const prefs = ({ spot, alone = false, library = false }) => ({
   ...(spot ? { "wmp:_app:skin": spot } : {}),
-  "wmp:_global:albumWindow": String(!alone),
+  ...(alone ? { "wmp:_global:albumWindow": "false" } : {}),
+  "wmp:_global:libraryWindow": String(library),
 })
 
 /**
@@ -50,17 +55,53 @@ const SHOTS = {
   "xbox-live": { ...DESKTOP, skin: "xbox-live", alone: true, wait: 9 },
   "wall-e": { ...DESKTOP, skin: "wall-e", alone: true, wait: 6 },
   robbie: { ...DESKTOP, skin: "robbie", alone: true, wait: 6 },
-  "album-window": { ...DESKTOP, skin: "alienware-invader", wait: 14 },
+  "album-window": { ...DESKTOP, skin: "alienware-invader", wait: 14, library: true },
   "phone-home": { ...PHONE, spot: "robbie" },
   "phone-skin": { ...PHONE, skin: "nvidia-reactor", wait: 9 },
 }
 
-const only = args.length ? args : Object.keys(SHOTS)
+/** Every skin, alphabetically, in a 6-column grid of 2000×1105 screenshots. */
+async function allSkins(chrome) {
+  const ids = readdirSync(path.join(repo, "components/skins"))
+    .filter((d) => existsSync(path.join(repo, "components/skins", d, "meta.ts")))
+    .sort()
+  const page = await chrome.newPage({ width: 2000, height: 1105 })
+  const cw = 400
+  const ch = Math.round((cw * 1105) / 2000)
+  const gap = 6
+  const tiles = []
+  for (const [i, id] of ids.entries()) {
+    await page.goto(`${base}/`)
+    await page.waitFor(`document.readyState === "complete"`)
+    await page.evaluate(`localStorage.clear(); localStorage.setItem("wmp:_global:libraryWindow", "true")`)
+    await page.goto(`${base}/?skin=${id}`)
+    await page.waitFor(`!!document.querySelector('[data-window="main"]')`)
+    await sleep(1200)
+    await page.click(3, 3)
+    await sleep(3500)
+    const shot = await sharp(await page.screenshot()).resize(cw, ch).png().toBuffer()
+    tiles.push({ input: shot, left: (i % 6) * (cw + gap), top: Math.floor(i / 6) * (ch + gap) })
+    process.stdout.write(`\r${i + 1}/${ids.length} ${id}`.padEnd(40))
+  }
+  await page.close()
+  const rows = Math.ceil(ids.length / 6)
+  const out = await sharp({ create: { width: 6 * (cw + gap) - gap, height: rows * (ch + gap) - gap, channels: 4, background: "#ffffff" } })
+    .composite(tiles)
+    .webp({ quality: 86, effort: 6 })
+    .toFile(path.join(outDir, "all-skins.webp"))
+  console.log(`\nall-skins            ${out.width}×${out.height}  ${(out.size / 1024).toFixed(0)} KB  docs/images/all-skins.webp`)
+}
+
+const only = args.length ? args : [...Object.keys(SHOTS), "all-skins"]
 const chrome = await launchChrome()
 try {
   for (const name of only) {
+    if (name === "all-skins") {
+      await allSkins(chrome)
+      continue
+    }
     const shot = SHOTS[name]
-    if (!shot) throw new Error(`No shot named ${name}. Shots: ${Object.keys(SHOTS).join(", ")}`)
+    if (!shot) throw new Error(`No shot named ${name}. Shots: ${Object.keys(SHOTS).join(", ")}, all-skins`)
     const page = await chrome.newPage(shot)
     // A first visit sets the saved prefs; the real visit starts from them.
     await page.goto(`${base}/`)

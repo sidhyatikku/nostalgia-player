@@ -1,10 +1,11 @@
-// Lite mode's service worker (lib/device.ts), registered only on phones and tablets.
+// The site's service worker (registered by components/app.tsx for every production visitor).
 // `npm run lite:build` writes it to public/lite-sw.js with the cache version filled in.
 //
 // - A skin PNG (/skins/<id>/<file>.png) is answered with its lossless WebP twin
 //   (/lite/skins/<id>/<file>.webp): the same pixels, about 40% fewer bytes. If the twin is
 //   missing, the PNG itself is used.
-// - Skin images and lite files are kept in a cache, so a skin opened before opens instantly,
+// - Skin images and lite files (and the images lib/prefetch.ts fetches ahead) are kept in a
+//   cache, so a skin opened or prefetched before opens instantly,
 //   without asking the server whether each of its hundreds of images changed. The cache is named
 //   after the assets' version: a deploy that changes them starts a fresh one.
 // - Audio is left alone (media elements need range requests), as is everything else.

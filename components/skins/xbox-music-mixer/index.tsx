@@ -12,8 +12,9 @@
 
 import { useEffect, useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { savePref, sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
+import { savePref, useBoolPref } from "@/components/wmp/prefs"
 import { loadViewSize, useControlView } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -37,8 +38,9 @@ const skipPreload = (name: string) => name.startsWith("vid_") || name === "previ
 export default function XboxMusicMixer({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
   // plViewer / eqViewer / visViewer: each window's onLoad saved "true", its × "false", and
-  // onLoadSkin() reopened them. The playlist doubles as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // onLoadSkin() reopened them. The playlist doubles as the music library; whether it shows is one
+  // setting for every skin (useLibraryWindow), hidden until the user shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for

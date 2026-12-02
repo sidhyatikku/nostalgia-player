@@ -44,13 +44,14 @@ Nostalgia Media Player brings back the era when a music player could look like a
 | --- | --- |
 | **60 skins, ported by hand** | Each skin's layout (`.wms`) and JScript are translated into React, quirks included: intros, shutters, drawers, sounds, hotkeys and easter eggs. |
 | **A home screen to browse them** | An endless grid with one skin in the spotlight. Move with the arrow keys, WASD, the on-screen arrows, the scroll wheel, a swipe or a game controller. |
-| **A real music library** | The [record-company](https://github.com/sidhyatikku/record-company) collection: 1,254 artists, 1,944 albums, 21,776 songs. Every skin's playlist browses **artist → album → song**, with **View Album** and a library-wide **Shuffle**. |
+| **A real music library** | The [record-company](https://github.com/sidhyatikku/record-company) collection: 1,254 artists, 1,944 albums, 21,776 songs. Every skin's playlist browses **artist → album → song**, with **View Album** and a library-wide **Shuffle**. The playlist is hidden until you open it, and stays open or hidden across every skin. |
 | **Live Deezer previews** | Opening an album fetches fresh 30-second preview links from Deezer's public API, straight from the browser. Nothing plays until you press Play. |
 | **Real sound processing** | The audio runs through Web Audio: the 10-band equalizer and its presets, SRS WOW, TruBass and balance change what you hear, and the visualizations react to the music. |
 | **An album window for every skin** | Album and artist details, links and cover art, drawn in each skin's own chrome so it looks like it shipped with it. |
-| **Behaves like the desktop app** | Windows drag, resize and remember their state; the main window stays centred; **X** stops the music and goes home; **Return to Full Mode** opens the skin grid. |
-| **Phones and tablets** | Lite mode: the same pixels from about 40% smaller images, a service-worker cache, a 30 fps visualizer, and layouts that stack windows under the player. Skins open on their own, with the album window and playlist a tap away. |
-| **Static, no keys** | A fully static site on GitHub Pages: no server, no API keys. Analytics (Google Tag Manager) load only in production builds. |
+| **Behaves like the desktop app** | The skin stays big and centred; its album, playlist and other windows open beside it at window size, and can be dragged, resized and hidden. A skin that grows past the screen (a playlist mode) shrinks to fit and can be dragged. **X** stops the music and goes home; **Return to Full Mode** opens the skin grid. |
+| **Phones and tablets** | Lite mode: small thumbnails, a 30 fps visualizer, no blur or shadows, and layouts that stack windows under the player. Skins open on their own, with the album window and playlist a tap away. |
+| **Fast to load and switch** | Only the skin on screen downloads, as pixel-identical WebP images that a service worker keeps; the next and previous skins (and the one in the home screen's spotlight) are fetched in the background, so ← and → feel instant. |
+| **Static, no keys** | A fully static site on GitHub Pages: no server, no API keys. Analytics (Google Tag Manager, Microsoft Clarity) load only in production builds. |
 
 ## Screenshots
 
@@ -63,6 +64,12 @@ Nostalgia Media Player brings back the era when a music player could look like a
 | ![Alienware Invader skin](docs/images/alienware-invader.webp) | ![Xbox Live Remix skin](docs/images/xbox-live.webp) |
 | **WALL-E (2008)** | **Robbie (2000)** |
 | ![WALL-E skin](docs/images/wall-e.webp) | ![Robbie skin](docs/images/robbie.webp) |
+
+### Every skin
+
+All 60, as a 2000 × 1105 screen shows them with the album window and the library open:
+
+![A grid of all 60 skins, each with its album window and library open](docs/images/all-skins.webp)
 
 <details>
 <summary><strong>The album window and the library</strong></summary>
@@ -79,7 +86,7 @@ Alienware Invader with its album window (left) and its playlist browsing the lib
 <p align="center">
   <img src="docs/images/phone-home.webp" width="280" alt="The home grid on a phone, with Robbie in the spotlight" />
   &nbsp;&nbsp;
-  <img src="docs/images/phone-skin.webp" width="280" alt="The NVIDIA Reactor skin on a phone, with its album window underneath" />
+  <img src="docs/images/phone-skin.webp" width="280" alt="The NVIDIA Reactor skin on a phone" />
 </p>
 
 </details>
@@ -185,6 +192,10 @@ The id is the skin's folder name under [`components/skins/`](components/skins/).
 
 Phones and tablets get lite mode automatically. Add `?lite=1` to try it on a desktop, or `?lite=0` to turn it off on a phone. The choice is remembered.
 
+### Sound
+
+The round buttons (the home screen's arrows, ← ▦ → under a skin) click with Need for Speed Underground's button sound, unless the player is muted.
+
 ## Quick start
 
 ### Prerequisites
@@ -218,7 +229,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run previews:capture -- <id>` | Render a skin's main window as its home-screen preview (needs `npm run dev`) |
 | `npm run lite:build` | Lossless WebP twins of the skin images, thumbnails and the lite service worker |
 | `npm run icons:build` | Favicons and app icons from `scripts/brand/app-icon.png` |
-| `npm run docs:screenshots [names]` | Retake the README's screenshots (needs `npm run dev`) |
+| `npm run docs:screenshots [names]` | Retake the README's screenshots, including the all-skins grid (needs `npm run dev`) |
 
 ### Environment variables
 
@@ -261,7 +272,8 @@ flowchart LR
 1. **Importing a skin.** `skins:import` unpacks an original `.wmz` and turns its BMPs into transparent PNGs. It also builds sprite sheets for animated GIFs, extracts button hit regions and slider value maps, converts the sounds, and writes a typed manifest (`assets.gen.ts`).
 2. **Porting it.** Each skin in `components/skins/<id>/` is a hand translation of the original layout and JScript onto the kit in `components/wmp/`, which reimplements WMP's skin elements in React. Every skin has research notes in [`docs/skin-specs/`](docs/skin-specs/).
 3. **Playing music.** `PlayerProvider` gives every skin the same WMP-shaped player. Opening an album asks Deezer, over JSONP, for fresh signed preview links. The `<audio>` element runs through a Web Audio graph (preamp → 10-band EQ → TruBass → WOW → balance → analyser → volume), so the equalizer and the visualizations are real.
-4. **Fitting the screen.** The stage scales skin pixels to the screen, keeps the main window centred and lets side windows open around it. Phones, and tablets held upright, stack windows under the player.
+4. **Fitting the screen.** The stage scales skin pixels to the screen and keeps the main window centred; side windows are drawn at window size beside it, and a skin that grows past the screen shrinks to fit. Phones, and tablets held upright, stack windows under the player.
+5. **Loading fast.** The home page carries no skin code; a skin's code and images load when it opens, as WebP through a service worker that keeps them, and its neighbours are fetched in the background.
 
 From the original to the port: the Half-Life 2 skin's mute button, as WMP read it…
 

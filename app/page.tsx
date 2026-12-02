@@ -1,5 +1,5 @@
 import { App } from "@/components/app"
-import { SKINS } from "@/components/skins/registry"
+import { CATALOG as SKINS } from "@/components/skins/catalog"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site"
 
 export default function Home() {

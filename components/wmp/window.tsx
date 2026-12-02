@@ -25,12 +25,39 @@ type StageApi = {
    * Where the skin's main window opens (x, y) and the point it stays centred on (cx, cy). The
    * window a skin opens exactly at (x, y) is its main window.
    */
-  main?: { x: number; y: number; cx: number; cy: number }
+  main?: { x: number; y: number; cx: number; cy: number; w?: number; h?: number }
   /** Windows report their role, where they open (offset from `main.x/y`) and their size; null on close. */
   report?: (id: string, r: WindowReport | null) => void
   /** Where the stage put an album window so that it clears the skin (undefined: its own spot). */
   spotOf?: (id: string) => { x: number; y: number } | undefined
+  /**
+   * How much smaller than the skin the other windows (album, playlist, equalizer...) are drawn:
+   * 1 = the same scale, 0.6 = 60%. They shrink toward the main window, so attached ones stay
+   * attached. Undefined = 1.
+   */
+  sideZoom?: number
+  /** The desk y the windows keep above (the round buttons are below it). */
+  floor?: number
+  /** The main window fills most of the screen (a big mode): it can be dragged, to see past it. */
+  mainDraggable?: boolean
 }
+
+type Box = { x: number; y: number; w: number; h: number }
+
+/**
+ * A window's box drawn `zoom` times its size, shrunk toward point `c` (the main window's centre):
+ * the point of the box nearest `c` stays put. A window to the right of the skin keeps its left
+ * edge, one below it keeps its top edge, and one beside it stays centred on the skin's middle.
+ */
+export function shrinkToward(box: Box, c: { x: number; y: number }, zoom: number): Box {
+  if (zoom === 1) return box
+  const px = Math.max(box.x, Math.min(c.x, box.x + box.w))
+  const py = Math.max(box.y, Math.min(c.y, box.y + box.h))
+  return { x: px - (px - box.x) * zoom, y: py - (py - box.y) * zoom, w: box.w * zoom, h: box.h * zoom }
+}
+
+/** The scale a window is drawn at relative to the stage: its side-window zoom, shrunk further to fit a narrow desk. */
+export const windowZoom = (deskW: number, w: number, sideZoom = 1) => sideZoom * Math.min(1, deskW / (w * sideZoom))
 
 /** The album window's label: the stage keeps the window with this label clear of the skin. */
 export const ALBUM_WINDOW_LABEL = "Album"
@@ -46,6 +73,11 @@ export const WindowContext = createContext<WindowApi | null>(null)
 export type WindowApi = {
   w: number
   h: number
+  /**
+   * How much the window is drawn smaller than the stage's scale (side windows, windows shrunk to
+   * fit a phone). A drag in screen pixels moves skin pixels at stage.scale * zoom.
+   */
+  zoom: number
   /** Start a bottom-right resize drag (WMP view.size('bottomright')). */
   startResize: (e: ReactPointerEvent) => void
   /** Resize by a delta, clamped to the minimum (WMP arrow-key resizing). */
@@ -97,12 +129,16 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
     const t = window.setTimeout(() => setSettled(true), 1200)
     return () => window.clearTimeout(t)
   }, [centered])
+  // A big main window the user dragged aside (see stage.mainDraggable); reset when it re-centres.
+  const [shift, setShift] = useState({ dx: 0, dy: 0 })
   if (
     centered &&
     stage.main &&
     (anchor.cx !== stage.main.cx || anchor.cy !== stage.main.cy || (!settled && (anchor.w !== size.w || anchor.h !== size.h)))
-  )
+  ) {
     setAnchor({ w: size.w, h: size.h, cx: stage.main.cx, cy: stage.main.cy })
+    if (shift.dx || shift.dy) setShift({ dx: 0, dy: 0 })
+  }
   const role: WindowReport["role"] = centered ? "main" : label === ALBUM_WINDOW_LABEL && !dragged ? "album" : "side"
 
   const { report } = stage
@@ -128,7 +164,15 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
 
   const onPointerDown = (e: ReactPointerEvent) => {
     setZ(stage.bringToFront())
-    if (e.button !== 0 || centered) return
+    if (e.button !== 0) return
+    if (centered) {
+      // The main window stays put, except a big one (a playlist mode filling the screen), which
+      // can be dragged to see past it.
+      if (!stage.mainDraggable) return
+      const from = shift
+      track(e, (dx, dy) => setShift({ dx: from.dx + dx, dy: from.dy + dy }))
+      return
+    }
     // Drag from where it is now (a placed album window keeps that spot from here on).
     const base = stage.main ?? { x: 0, y: 0 }
     const start = { dx: left - base.x, dy: top - base.y }
@@ -138,6 +182,30 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
     })
   }
 
+  // Side windows are drawn smaller than the skin (the stage's sideZoom), and any window wider
+  // than the desk (phones) shrinks to fit rather than hang off-screen.
+  const main = stage.main ?? { x: 0, y: 0, cx: 0, cy: 0 }
+  const fit = centered ? Math.min(1, stage.desk.w / size.w) : windowZoom(stage.desk.w, size.w, stage.sideZoom)
+  const spot = role === "album" ? stage.spotOf?.(id) : undefined
+  // Until dragged, a smaller side window shrinks toward the skin, so it stays attached to it.
+  const own = dragged
+    ? { x: main.x + offset.dx, y: main.y + offset.dy }
+    : shrinkToward({ x: main.x + offset.dx, y: main.y + offset.dy, w: size.w, h: size.h }, { x: main.cx, y: main.cy }, fit)
+  // The main window: centred on its opening size and growing from its top-left, but kept on
+  // screen when it grows past an edge (a window bigger than the screen can be dragged across it).
+  const floor = stage.floor ?? stage.desk.h
+  const within = (v: number, extent: number, room: number) => Math.round(Math.min(Math.max(v, Math.min(0, room - extent)), Math.max(0, room - extent)))
+  const left = centered
+    ? within(main.cx - (anchor.w * fit) / 2 + shift.dx, size.w * fit, stage.desk.w)
+    : spot
+      ? spot.x
+      : Math.round(Math.max(0, Math.min(own.x, stage.desk.w - size.w * fit)))
+  const top = centered
+    ? within(main.cy - (anchor.h * fit) / 2 + shift.dy, size.h * fit, floor)
+    : spot
+      ? spot.y
+      : Math.round(Math.max(0, Math.min(own.y, stage.desk.h - size.h * fit - 70)))
+
   const setSize = useCallback(
     (nw: number, nh: number) => setSizeState({ w: Math.max(minW, Math.round(nw)), h: Math.max(minH, Math.round(nh)) }),
     [minW, minH],
@@ -146,29 +214,16 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
   const api: WindowApi = {
     w: size.w,
     h: size.h,
+    zoom: fit,
     startResize: (e) => {
       e.stopPropagation()
       const start = size
-      track(e, (dx, dy) => setSize(start.w + dx, start.h + dy))
+      // track() measures in desk pixels; the window is drawn `fit` times that.
+      track(e, (dx, dy) => setSize(start.w + dx / fit, start.h + dy / fit))
     },
     resizeBy: (dw, dh) => setSize(size.w + dw, size.h + dh),
     setSize,
   }
-
-  // Windows wider than the desk (phones) shrink to fit rather than hang off-screen.
-  const fit = Math.min(1, stage.desk.w / size.w)
-  const main = stage.main ?? { x: 0, y: 0, cx: 0, cy: 0 }
-  const spot = role === "album" ? stage.spotOf?.(id) : undefined
-  const left = centered
-    ? Math.max(0, Math.round(main.cx - (anchor.w * fit) / 2))
-    : spot
-      ? spot.x
-      : Math.round(Math.max(0, Math.min(main.x + offset.dx, stage.desk.w - size.w * fit)))
-  const top = centered
-    ? Math.max(0, Math.round(main.cy - (anchor.h * fit) / 2))
-    : spot
-      ? spot.y
-      : Math.round(Math.max(0, Math.min(main.y + offset.dy, stage.desk.h - size.h * fit - 70)))
 
   return (
     <div
@@ -307,9 +362,10 @@ export function useTopRightResize(win: WindowApi, minW: number, minH: number) {
     const sx = e.clientX
     const sy = e.clientY
     const start = { w: win.w, h: win.h, lift }
+    const scale = stage.scale * win.zoom
     const move = (ev: PointerEvent) => {
-      const nw = Math.max(minW, Math.round(start.w + (ev.clientX - sx) / stage.scale))
-      const nh = Math.max(minH, Math.round(start.h - (ev.clientY - sy) / stage.scale))
+      const nw = Math.max(minW, Math.round(start.w + (ev.clientX - sx) / scale))
+      const nh = Math.max(minH, Math.round(start.h - (ev.clientY - sy) / scale))
       win.setSize(nw, nh)
       setLift(start.lift + nh - start.h)
     }

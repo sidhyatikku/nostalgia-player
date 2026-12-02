@@ -395,3 +395,12 @@ Shared pieces that came out of giving every skin an album window. New ports use 
 | `wmp/audio-engine.ts` | The Web Audio chain (EQ, SRS WOW, balance, analyser, volume), `readSpectrum` / `readWaveform` for a skin's own bars. |
 | `wmp/links.ts` | `openExternal` (new tab); every skin's links go through it, `openArchived` or `openLink`. |
 
+
+## Added with window sizing, the shared library window and faster loading (December 2026)
+
+- **`useLibraryWindow()`** (`library-browser.tsx`): whether the playlist / library window shows. One setting for every skin, hidden by default; it replaced each skin's own `plViewer` / `Playlistview` / `plStatus` pref.
+- **`sideOpenByDefault()`** (`prefs.ts`): the default for another side window a skin opens by itself (a metadata panel): open on desktop, closed on touch devices.
+- **Side-window sizing** (`window.tsx`): the stage's `sideZoom` draws non-main windows smaller than the skin. `shrinkToward()` keeps them attached to the main window, and `windowZoom()` combines the zoom with the phone fit. `WindowApi.zoom` is how much smaller the window is drawn: divide pointer deltas by `stage.scale * win.zoom` when resizing.
+- **Big main windows** (`window.tsx`, `stage.tsx`): the stage fits a main window that has grown past the screen and passes `mainDraggable` when it fills most of it. `floor` is the desk height windows stay above.
+- **`playUiClick()`** (`sounds.ts`): the app's own button click (NFS Underground's `button.wav`), loaded on the first gesture.
+- **`catalog.ts` / `registry.ts`** (`components/skins/`): server code imports the catalog (metadata only); the registry adds lazy loaders and `preloadSkinCode()`, which `lib/prefetch.ts` uses for neighbours.

@@ -2,6 +2,9 @@
 // container; GA4 receives them through a GA4 Event tag on a Custom Event trigger, with the
 // parameters below as Data Layer Variables).
 //
+// Microsoft Clarity (also loaded in app/layout.tsx) gets each event's name as a Clarity event and
+// the skin on screen as the "skin" tag, so recordings and heatmaps can be filtered by both.
+//
 // Every event carries the skin on screen (skin_id, skin_title). GTM keeps dataLayer values
 // between pushes, so each push also clears the parameters earlier events set and this one
 // doesn't, so nothing leaks from one event into the next.
@@ -22,6 +25,7 @@
 //   library_album_open   artist, album
 //   album_view           artist, album, open (the library's View Album)
 //   album_info_toggle    open
+//   library_toggle       open (the playlist / library window, one setting for every skin)
 //   album_cover_zoom     artist, album
 //   album_more_by_play   artist, album
 //   eq_preset            preset
@@ -34,6 +38,7 @@ export type EventParams = Record<string, Value | null | undefined>
 declare global {
   interface Window {
     dataLayer?: unknown[]
+    clarity?: (...args: unknown[]) => void
   }
 }
 
@@ -43,6 +48,7 @@ const seen = new Set<string>()
 /** The skin on screen (null on the home screen): every event carries it. */
 export function setAnalyticsSkin(next: { id: string; title: string } | null) {
   skin = next ? { skin_id: next.id, skin_title: next.title } : null
+  if (typeof window !== "undefined" && typeof window.clarity === "function") window.clarity("set", "skin", next?.id ?? "home")
 }
 
 /** Pushes `event` with `params` (plus the skin on screen) to the dataLayer. */
@@ -57,6 +63,7 @@ export function track(event: string, params: EventParams = {}) {
   for (const k of seen) if (!(k in data)) data[k] = undefined
   for (const k of Object.keys(data)) seen.add(k)
   ;(window.dataLayer = window.dataLayer || []).push({ event, ...data })
+  if (typeof window.clarity === "function") window.clarity("event", event)
 }
 
 /** A song's identifying parameters. */

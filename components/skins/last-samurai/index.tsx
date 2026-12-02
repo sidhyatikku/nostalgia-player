@@ -11,6 +11,7 @@
 
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
 import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
@@ -28,10 +29,12 @@ const skipPreload = (name: string) => name.startsWith("c_sub_") || name.startsWi
 
 export default function LastSamurai({ origin, powered, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
-  // plViewer / eqViewer / visViewer / infoViewer / metaViewer: each window's onLoad saved
-  // "true", its close "false", and onLoadSkin() reopened them. The playlist doubles as the music
-  // library and the metadata window is the skin's only track/time display, so both start open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // plViewer / eqViewer / visViewer / infoViewer / metaViewer: each window's onLoad saved "true",
+  // its close "false", and onLoadSkin() reopened them. The metadata window is the skin's only
+  // track/time display, so it starts open on desktop (closed on phones and tablets). The playlist
+  // (the music library) is one setting for every skin (useLibraryWindow), hidden until the user
+  // shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)

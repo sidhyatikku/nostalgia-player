@@ -44,7 +44,7 @@ In the repository on GitHub, under **Settings → Pages**:
 
 1. **Build and deployment → Source:** choose **GitHub Actions**.
 2. **Custom domain:** enter `player.sidhyatikku.com` and save. Wait for *DNS check successful*.
-3. **Enforce HTTPS:** tick it once GitHub has issued the certificate (usually minutes, at most a day).
+3. **Enforce HTTPS:** tick it once GitHub has issued the certificate (usually minutes, at most a day). This matters for speed, not just security: without HTTPS, browsers use HTTP/1.1 (six image requests at a time instead of all at once) and the service worker that caches skins can't run.
 
 With an Actions deployment the custom domain lives in these settings, so the repository has no `CNAME` file (GitHub ignores one for Actions deployments).
 
@@ -84,7 +84,8 @@ Then open [http://localhost:8080](http://localhost:8080). Google Tag Manager loa
 - [ ] `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/manifest.webmanifest` load and use the `player.sidhyatikku.com` address
 - [ ] A link to the site shows the preview image (in a chat app, or with an Open Graph checker)
 - [ ] On a phone: lite mode is on and the service worker is running (`lite-sw.js` shows in the browser's developer tools under Application → Service workers)
-- [ ] Analytics: events arrive in Google Tag Manager's preview mode; if a GA4 data stream lists allowed domains, add `player.sidhyatikku.com`
+- [ ] Analytics: events arrive in Google Tag Manager's preview mode (if a GA4 data stream lists allowed domains, add `player.sidhyatikku.com`), and sessions show up in Microsoft Clarity (project `zmy8apo2ph`)
+- [ ] The service worker is running on desktop too (developer tools → Application → Service workers), and a second visit to a skin loads its images from it
 
 ## Limits
 
@@ -96,6 +97,7 @@ GitHub Pages serves sites up to **1 GB** (this one is about 315 MB) with a soft 
 | --- | --- |
 | Images and scripts 404 at `sidhyatikku.github.io/nostalgia-player/` | The site needs to be at the root of a domain: asset paths are absolute (`/skins/...`) and the service worker must sit at `/`. Use the custom domain. |
 | *DNS check unsuccessful* | Check the `CNAME` with `dig`; it can take a while to propagate. The target is `sidhyatikku.github.io`, without the repository name. |
+| The site is slow, and `https://` shows a certificate error | GitHub hasn't issued the certificate yet, so visitors fall back to `http://`: HTTP/1.1 and no service worker. Check Settings → Pages; if it's stuck, remove and re-add the custom domain. |
 | *Enforce HTTPS* stays greyed out | The certificate is still being issued. Wait, or remove and re-add the custom domain to retry. |
 | The custom domain disappeared | Re-enter it under Settings → Pages. Actions deployments don't change it, but deleting and recreating the Pages site does. |
 | A phone shows old skin images | The lite cache is renamed whenever skin files change, so a deploy that changes them refreshes it. A reload after the new service worker activates picks up the rest. |

@@ -9,8 +9,9 @@
 // remember whether they were open (plViewer / visViewer), as the original did.
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
+import { useBoolPref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
@@ -25,8 +26,9 @@ type SideView = "pl" | "vis" | "album"
 
 export default function Frostbite({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images)
-  // The playlist doubles as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // The playlist doubles as the music library; whether it shows is one setting for every skin
+  // (useLibraryWindow), hidden until the user shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (art and info about the playing album; not in the original): one setting
   // for every skin, open by default.

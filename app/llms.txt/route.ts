@@ -1,4 +1,4 @@
-import { SKINS } from "@/components/skins/registry"
+import { CATALOG as SKINS } from "@/components/skins/catalog"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_REPO, SITE_URL, skinUrl } from "@/lib/site"
 
 export const dynamic = "force-static"

@@ -164,8 +164,8 @@ import { meta } from "./meta"
 export default function ${name}({ origin, compact }: SkinProps) {
   const ready = useImagesReady(assets.images)
   // The album window: one setting for every skin, open by default on desktop and closed on
-  // phones and tablets (docs/album-window.md). A playlist this skin opens by itself defaults to
-  // sideOpenByDefault() from @/components/wmp/prefs, for the same reason.
+  // phones and tablets (docs/album-window.md). A playlist window takes its open state from
+  // useLibraryWindow() (@/components/wmp/library-browser): one setting for every skin.
   const [album, setAlbum] = useAlbumWindow()
   if (!ready) return null
   const { w, h } = meta.main
@@ -337,16 +337,24 @@ for (const [rel, text] of Object.entries(files)) {
   wrote++
 }
 
-// Registry: the meta import after the last one, the entry at the end of SKINS.
-const registryFile = path.join(repo, "components/skins/registry.ts")
-let registry = readFileSync(registryFile, "utf8")
-if (registry.includes(`"./${id}/meta"`)) console.log(`  kept     components/skins/registry.ts (has ${id})`)
+// Catalog (metadata, for server pages) and registry (the code loader): the skin goes at the end of both.
+const catalogFile = path.join(repo, "components/skins/catalog.ts")
+let catalog = readFileSync(catalogFile, "utf8")
+if (catalog.includes(`"./${id}/meta"`)) console.log(`  kept     components/skins/catalog.ts (has ${id})`)
 else {
-  const imports = [...registry.matchAll(/^import \{ meta as \w+ \} from "\.\/[^"]+\/meta"$/gm)]
+  const imports = [...catalog.matchAll(/^import \{ meta as \w+ \} from "\.\/[^"]+\/meta"$/gm)]
   const last = imports[imports.length - 1]
   const at = last.index + last[0].length
-  registry = `${registry.slice(0, at)}\nimport { meta as ${camel} } from "./${id}/meta"${registry.slice(at)}`
-  registry = registry.replace(/\n\]\s*$/, `\n  skin(${camel}, () => import("./${id}")),\n]\n`)
+  catalog = `${catalog.slice(0, at)}\nimport { meta as ${camel} } from "./${id}/meta"${catalog.slice(at)}`
+  catalog = catalog.replace(/\n\]\s*$/, `\n  ${camel},\n]\n`)
+  writeFileSync(catalogFile, catalog)
+  console.log(`  added    ${id} to components/skins/catalog.ts`)
+}
+const registryFile = path.join(repo, "components/skins/registry.ts")
+let registry = readFileSync(registryFile, "utf8")
+if (registry.includes(`"./${id}"`)) console.log(`  kept     components/skins/registry.ts (has ${id})`)
+else {
+  registry = registry.replace(/\n\}\n\nexport const SKINS/, `\n  "${id}": () => import("./${id}"),\n}\n\nexport const SKINS`)
   writeFileSync(registryFile, registry)
   console.log(`  added    ${id} to components/skins/registry.ts`)
 }

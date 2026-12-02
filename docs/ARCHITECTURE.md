@@ -10,6 +10,7 @@ How Nostalgia Media Player is put together: where the skins and the music come f
 - [Runtime](#runtime)
 - [The player and the sound](#the-player-and-the-sound)
 - [The stage: size, placement, window manager](#the-stage-size-placement-window-manager)
+- [Loading fast](#loading-fast)
 - [Phones and tablets: lite mode](#phones-and-tablets-lite-mode)
 - [Analytics](#analytics)
 - [Caching summary](#caching-summary)
@@ -25,7 +26,7 @@ How Nostalgia Media Player is put together: where the skins and the music come f
 | Music | The [record-company](https://github.com/sidhyatikku/record-company) collection: 1,254 artists, 1,944 albums, 21,776 songs |
 | Previews | Deezer's public API, called from the browser over JSONP (no key, no server) |
 | Asset tooling | `sharp` (images), `fflate` (`.wmz` archives), headless Chrome over the DevTools protocol (renders and screenshots) |
-| Analytics | Google Tag Manager (`GTM-KDDLXRF3`), production builds only |
+| Analytics | Google Tag Manager (`GTM-KDDLXRF3`) and Microsoft Clarity (`zmy8apo2ph`), production builds only |
 | Hosting | GitHub Pages at [player.sidhyatikku.com](https://player.sidhyatikku.com), deployed by GitHub Actions on every push to `main` ([DEPLOYMENT.md](DEPLOYMENT.md)) |
 
 ## The big picture
@@ -97,7 +98,7 @@ app/page.tsx                    static HTML: title, description, a link to every
                     └── SkinWindow (album)   the album window (docs/album-window.md)
 ```
 
-- **Skins are code-split.** `components/skins/registry.ts` lists each skin's metadata and a lazy `component`, so the home screen loads only names and previews, and a skin's code loads when it opens.
+- **Skins are code-split.** `components/skins/catalog.ts` lists every skin's metadata; `components/skins/registry.ts` adds each skin's code as a lazy `component`. Only client code imports the registry: server-rendered pages (the home page's skin links, `sitemap.xml`, `llms.txt`) import the catalog, because a server import of the lazy imports would make every skin's code part of the first page load. See [Loading fast](#loading-fast).
 - **A skin is a translation, not an emulator.** Each port reads the original `.wms` layout and JScript and rewrites them as React components over the kit, keeping their quirks (and bugs, where they show). Every skin's research notes, element map and easter eggs are in [`docs/skin-specs/`](skin-specs/).
 - **Shared behaviour** (how every skin behaves in this app: centred main window, no minimize, X goes home, nothing autoplays) is listed under *House rules* in [porting-a-skin.md](porting-a-skin.md#5-house-rules-how-skins-behave-in-this-app).
 
@@ -199,14 +200,45 @@ flowchart TD
 ```
 
 - **Scale.** Skin pixels are scaled to the screen (up to 2.6×). The scale is worked out once the skin's opening windows have settled (900 ms with no change), then **locked**: opening a playlist or equalizer later never rescales or moves the skin.
-- **The main window stays centred.** Side windows open at their own offsets; the main window never moves when they do.
+- **The main window stays centred.** Side windows open at their own offsets; the main window never moves when they do. If it grows past the screen (NASCAR's or NVIDIA's playlist mode), the stage draws everything smaller until it fits and re-centres it; when it shrinks back, so does the scale. A main window that fills most of the screen can be dragged.
+- **Side windows are window-sized.** The album window, playlist, equalizer and the rest are drawn smaller than the skin (`sideZoom`): about 62% of its scale and no wider than the room beside it, between 0.9× and 1.4× skin pixels (phones keep the skin's scale). Each shrinks toward the main window (`shrinkToward`), so a window to the right keeps its left edge and stays attached. Pointer maths inside them is unaffected: the kit's `localPoint` reads the drawn size, and resizes divide by `stage.scale × win.zoom`.
+- **The library window is one setting.** Whether a skin's playlist / library window shows comes from `useLibraryWindow()` (`_global/libraryWindow`): hidden by default, and hiding or showing it in one skin does the same in all of them.
 - **The album window** keeps its own spot if it's clear; otherwise it goes under or over the main window, beside another side window, or beside the main window; failing all of those, wherever it covers least. Overlap is allowed: windows can be dragged or hidden.
-- **Phones and tablets open with the skin alone.** The album window and the side windows a skin opens by itself (its playlist) start closed on touch devices (`useAlbumWindow()`, `sideOpenByDefault()`); on desktop they start open. Either way the user's choice is remembered.
+- **Phones and tablets open with the skin alone.** The album window and metadata panels start closed on touch devices (`useAlbumWindow()`, `sideOpenByDefault()`) and open on desktop; the library window is hidden everywhere until opened. Either way the user's choice is remembered.
 - **Window manager.** Minimize does nothing (there's no taskbar). Close (X) stops the music and goes home. "Return to Full Mode" goes home too.
+
+## Loading fast
+
+- **The first page carries no skin code.** The home page loads 9 script chunks (556 KB gzipped, most of it the music library). Before the catalog / registry split it loaded all 41 chunks, every skin's code, 1.3 MB gzipped.
+- **A skin loads what it needs when it opens:** its code chunk and its images. Its images come through the service worker below as pixel-identical WebP, and stay cached.
+- **Neighbours are fetched ahead** (`lib/prefetch.ts`). Once a skin is on screen, the next and previous skins' code and images (`public/lite/prefetch/<id>.json`: a skin's top-level images, without its intro frame sequences, at most 4 MB) are fetched in the background, four at a time; on the home screen, the spotlit skin's. A skin that starts loading stops the batch, so it gets the network to itself. Images are prefetched on desktops only, and not on Save-Data or 2G/3G connections.
+- **The home grid's pictures are WebP** (`public/lite/previews-hd/`, 1.5 MB in all instead of 9 MB of PNG; phones get 360-px thumbnails).
+- **"Loading {skin}…"** shows if a skin takes more than 300 ms.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant St as Stage
+  participant R as registry.ts
+  participant P as lib/prefetch.ts
+  participant SW as Service worker
+
+  U->>St: open Halo 2
+  St->>P: cancel (Halo 2 gets the network)
+  St->>R: load Halo 2's code
+  R-->>St: skin renders once its images are in (through SW, as WebP)
+  St->>P: after 800 ms: prefetch [next, previous]
+  P->>R: their code
+  P->>SW: their images, 4 at a time (kept in the cache)
+  U->>St: → (next skin)
+  St-->>U: code and images already here: instant
+```
 
 ## Phones and tablets: lite mode
 
-Touch-only devices get **lite mode** (`lib/device.ts`). It looks the same and is lighter to load and run. A script in `app/layout.tsx` marks `<html data-touch data-lite>` before the page hydrates; CSS and code read the marks. `?lite=1` / `?lite=0` force it on or off on any device, and are remembered.
+Touch-only devices get **lite mode** (`lib/device.ts`). It looks the same and is lighter to run. A script in `app/layout.tsx` marks `<html data-touch data-lite>` before the page hydrates; CSS and code read the marks. `?lite=1` / `?lite=0` force it on or off on any device, and are remembered.
+
+The service worker (`public/lite-sw.js`, from `npm run lite:build`) runs for every production visitor, desktop included, since its images are pixel-identical; it needs HTTPS.
 
 ```mermaid
 sequenceDiagram
@@ -234,9 +266,10 @@ sequenceDiagram
 
 | | Desktop | Lite (phones, tablets) |
 | --- | --- | --- |
-| Skin PNGs | original PNGs (67.7 MB in all) | lossless WebP twins (41.2 MB), pixel-identical, so hit maps still work |
-| Home-screen pictures | full previews (9.0 MB) | 360-px WebP thumbnails (1.0 MB) |
-| Reopening a skin | HTTP cache (revalidates each image) | service-worker cache, no round trips |
+| Skin images | lossless WebP twins through the service worker (41.2 MB in all instead of 67.7 MB of PNG), pixel-identical, so hit maps still work | the same |
+| Home-screen pictures | full-size WebP (1.5 MB in all) | 360-px WebP thumbnails (1.0 MB) |
+| Reopening a skin | service-worker cache, no round trips | the same |
+| Prefetching neighbours | code and images | code only |
 | Visualizer | the screen's frame rate | 30 fps |
 | Blur behind the round buttons, spotlight shadow | on | off |
 | Layout | desktop | phone; tablets held upright get the tablet layout |
@@ -245,7 +278,7 @@ Audio is never routed through the service worker: media elements need range requ
 
 ## Analytics
 
-`lib/analytics.ts` pushes events to Google Tag Manager's `dataLayer` (production builds only). Every event carries the skin on screen (`skin_id`, `skin_title`).
+`lib/analytics.ts` pushes events to Google Tag Manager's `dataLayer` (production builds only), and passes each event's name to Microsoft Clarity as a Clarity event, with the skin on screen as Clarity's `skin` tag, so recordings and heatmaps can be filtered by both. Every event carries the skin on screen (`skin_id`, `skin_title`).
 
 | Event | Parameters |
 | --- | --- |
@@ -257,6 +290,7 @@ Audio is never routed through the service worker: media elements need range requ
 | `shuffle_all`, `shuffle_toggle`, `repeat_toggle`, `mute_toggle`, `srs_wow` | `enabled` |
 | `library_artist_open`, `library_album_open`, `album_view` | `artist`, `album` |
 | `album_info_toggle`, `album_cover_zoom`, `album_more_by_play` | the album window |
+| `library_toggle` | `open`: the playlist / library window (one setting for every skin) |
 | `eq_preset`, `vis_preset` | `preset` |
 | `outbound_link` | `url`, `domain` |
 
@@ -264,8 +298,8 @@ Audio is never routed through the service worker: media elements need range requ
 
 | Resource | Where | Lifetime |
 | --- | --- | --- |
-| Skin images (desktop) | browser HTTP cache | per the host's headers |
-| Skin images and home thumbnails (lite) | service-worker cache | until the assets' version changes |
+| Skin images, prefetched neighbours' images, home pictures | service-worker cache | until the assets' version changes |
+| Skins' code | browser HTTP cache (hashed file names) | per the host's headers |
 | Skin images loaded by a skin | in memory | for the visit: reopening a skin is instant |
 | Deezer preview links | in memory | until about 5 minutes before they expire |
 | Preferences (EQ, windows, theme colours, last skin) | `localStorage`, `wmp:<skin>:<key>` | permanent |

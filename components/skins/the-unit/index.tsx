@@ -9,6 +9,7 @@
 // as a web-port convenience; the original opened neither at start-up, and neither does this.
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
 import { useBoolPref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
@@ -26,10 +27,9 @@ type SideView = "pl" | "info" | "album"
 
 export default function TheUnit({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images)
-  // The playlist doubles as the music library. Unlike the 2003+ TSF skins it starts closed, as in
-  // the original: the 530-px-wide main window leaves no room beside it on a typical desk, so an
-  // open playlist would cover the screen. ⏏ (Open Files) and ☰ open it.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", false)
+  // The playlist doubles as the music library. It starts closed, as in the original, and follows
+  // the one library setting every skin shares (useLibraryWindow). ⏏ (Open Files) and ☰ open it.
+  const [pl, setPl] = useLibraryWindow()
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for
   // every skin, open by default, also flipped by the stage's album button.

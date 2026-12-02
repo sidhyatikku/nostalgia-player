@@ -9,8 +9,9 @@
 // here as audio) and the file-open dialog ("Open File" shows the library instead).
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref, usePref } from "@/components/wmp/prefs"
+import { useBoolPref, usePref } from "@/components/wmp/prefs"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
 import { assets } from "./assets.gen"
@@ -29,9 +30,10 @@ const savedSize = (raw: string, fallback: number, min: number) =>
 
 export default function XboxOfficial({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
-  // plViewer / contentViewer / eqViewer preferences, as in the original. The playlist doubles
-  // as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // plViewer / contentViewer / eqViewer preferences, as in the original. The playlist doubles as
+  // the music library; whether it shows is one setting for every skin (useLibraryWindow), hidden
+  // until the user shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [content, setContent] = useBoolPref(ID, "contentViewer", false)
   const [eqViewer, setEqViewer] = useBoolPref(ID, "eqViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for

@@ -9,7 +9,13 @@
  *                                        exact colours), about 40% smaller. public/lite-sw.js
  *                                        serves them in place of the PNGs.
  *   public/lite/previews/<id>.webp       the home screen's picture of each skin (the same one
- *                                        components/skin-picker.tsx shows), at most 360 px, lossy.
+ *                                        components/skin-picker.tsx shows), at most 360 px, lossy,
+ *                                        for phones and tablets.
+ *   public/lite/previews-hd/<id>.webp    the same picture at full size (at most 1024 px) for
+ *                                        desktops: WebP instead of PNG, a fraction of the bytes.
+ *   public/lite/prefetch/<id>.json       the images to fetch ahead of time when this skin is a
+ *                                        neighbour of the one on screen (lib/prefetch.ts): its
+ *                                        top-level images, without intro frame sequences.
  *   public/lite-sw.js                    the service worker that serves them (from
  *                                        scripts/lite-sw.js), stamped with a version of the skin
  *                                        assets so a deploy that changes them refreshes phones' caches.
@@ -28,6 +34,11 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const pub = path.join(repo, "public")
 const force = process.argv.includes("--force")
 const PREVIEW_MAX = 360
+const PREVIEW_HD_MAX = 1024
+/** Prefetch lists leave out single images over this size and stop at this total per skin. */
+const PREFETCH_FILE_MAX = 400_000
+const PREFETCH_TOTAL_MAX = 4_000_000
+const IMAGE = /\.(png|jpe?g|gif|webp)$/i
 
 /** [source, destination, convert] for every file that needs (re)converting. */
 const jobs = []
@@ -74,6 +85,34 @@ for (const id of readdirSync(skinsDir)) {
           .resize(PREVIEW_MAX, PREVIEW_MAX, { fit: "inside", withoutEnlargement: true })
           .webp({ quality: 80, alphaQuality: 90, effort: 5 }),
     ])
+  const hd = path.join(pub, "lite/previews-hd", `${id}.webp`)
+  if (stale(src, hd))
+    jobs.push([
+      src,
+      hd,
+      (img) =>
+        img
+          .resize(PREVIEW_HD_MAX, PREVIEW_HD_MAX, { fit: "inside", withoutEnlargement: true })
+          .webp({ quality: 88, alphaQuality: 95, effort: 5 }),
+    ])
+
+  // What to prefetch for this skin: images in its own folder (not the frame sequences kept in
+  // subfolders), in name order, within the budget.
+  const dir = path.join(pub, "skins", id)
+  if (existsSync(dir)) {
+    let total = 0
+    const list = []
+    for (const name of readdirSync(dir).sort()) {
+      const file = path.join(dir, name)
+      if (!IMAGE.test(name) || !statSync(file).isFile()) continue
+      const size = statSync(file).size
+      if (size > PREFETCH_FILE_MAX || total + size > PREFETCH_TOTAL_MAX) continue
+      total += size
+      list.push(`/skins/${id}/${name}`)
+    }
+    mkdirSync(path.join(pub, "lite/prefetch"), { recursive: true })
+    writeFileSync(path.join(pub, "lite/prefetch", `${id}.json`), JSON.stringify(list))
+  }
 }
 
 let done = 0

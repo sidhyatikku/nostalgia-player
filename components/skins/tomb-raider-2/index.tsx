@@ -8,6 +8,7 @@
 // File" opens the playlist window instead). The skin has no sounds or hotkeys.
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useBoolPref } from "@/components/wmp/prefs"
 import { useImagesReady } from "@/components/wmp/picture"
 import { SkinWindow } from "@/components/wmp/window"
@@ -23,7 +24,7 @@ export default function TombRaider({ origin, compact, windowManager }: SkinProps
   const ready = useImagesReady(assets.images)
   // skin_init(): every view whose "<x>Viewer" preference is "true" reopens at load. Each view's
   // onLoad stores "true" and its close button "false".
-  const [pl, setPl] = useBoolPref(ID, "plViewer", false)
+  const [pl, setPl] = useLibraryWindow()
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [eq, setEq] = useBoolPref(ID, "EQViewer", false)
   const [links, setLinks] = useBoolPref(ID, "webViewer", false)

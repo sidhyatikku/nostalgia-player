@@ -5,12 +5,13 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { usePlayer } from "@/contexts/player-context"
-import { useAudioUnlocked } from "@/components/wmp/sounds"
-import { StageContext, type WindowReport } from "@/components/wmp/window"
+import { playUiClick, useAudioUnlocked } from "@/components/wmp/sounds"
+import { shrinkToward, StageContext, windowZoom, type WindowReport } from "@/components/wmp/window"
 import { Chevron, NAV_BUTTON } from "@/components/nav-button"
 import { SKINS } from "@/components/skins/registry"
 import type { SkinDefinition } from "@/components/skins/types"
 import { setAnalyticsSkin, track } from "@/lib/analytics"
+import { cancelPrefetch, prefetchSkins } from "@/lib/prefetch"
 import { isTouch } from "@/lib/device"
 
 function useViewport() {
@@ -49,6 +50,22 @@ function scaleFor(vp: { w: number; h: number }, skin: SkinDefinition) {
 
 type Box = { x: number; y: number; w: number; h: number }
 
+/** The width side windows are sized for, in skin pixels (most playlist and album windows are ~400). */
+const SIDE_W = 400
+
+/**
+ * How much smaller than the skin its side windows are drawn. The skin keeps its size; side
+ * windows are drawn at about 62% of its scale and no wider than the room beside the skin, between
+ * 0.9× and 1.4× skin pixels, so on a large screen they stay window-sized instead of growing with
+ * the skin. Never larger than the skin; phones keep 1.
+ */
+function sideZoomFor(vp: { w: number; h: number }, skin: SkinDefinition, scale: number) {
+  if (layoutOf(vp) === "phone") return 1
+  const beside = (vp.w - skin.main.w * scale) / 2 - 12
+  const side = Math.min(1.4, Math.max(0.9, Math.min(scale * 0.62, beside / SIDE_W)))
+  return Math.min(1, side / scale)
+}
+
 /** The desk at a scale: its size, the main window's centre and the skin's opening spot. */
 function deskAt(vp: { w: number; h: number }, skin: SkinDefinition, scale: number) {
   const desk = { w: vp.w / scale, h: vp.h / scale }
@@ -81,16 +98,20 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
   const base = fixed ?? scaleFor(vp, skin)
   // Always at the skin's own size: no zooming out to make room.
   fixed = base
+  const sideZoom = sideZoomFor(vp, skin, base)
   const all = Object.entries(reports)
   const albums = all.filter(([, r]) => r.role === "album")
   const main = all.find(([, r]) => r.role === "main")?.[1]
   const sides = all.filter(([, r]) => r.role === "side").map(([, r]) => r)
   // Room for the round buttons along the bottom.
   const navPx = vp.w >= 768 ? 82 : 64
+  // A main window that has grown past the screen (a playlist mode, a drawer) is drawn smaller
+  // until it fits; when it shrinks back, so does this.
+  const fitMain = main ? Math.min((vp.w * 0.96) / main.w, ((vp.h - navPx) * 0.96) / main.h) : Infinity
   // A locked scale (the skin has settled on screen) is the only one tried.
   const steps = fixed ? 0 : 8
   for (let k = 0; k <= steps; k++) {
-    const scale = base * Math.pow(0.94, k)
+    const scale = Math.min(base * Math.pow(0.94, k), fitMain)
     const { desk, center, origin } = deskAt(vp, skin, scale)
     const shrink = (w: number) => Math.min(1, desk.w / w)
     const mw = (main?.w ?? skin.main.w) * shrink(main?.w ?? skin.main.w)
@@ -100,9 +121,11 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
     // lands on the main window because the screen edge pushed it there needs a smaller scale.
     let pushed = false
     const placed = sides.map((r) => {
-      const w = r.w * shrink(r.w)
-      const h = r.h * shrink(r.w)
-      const own = { x: origin.x + r.dx, y: origin.y + r.dy, w, h }
+      // Where SkinWindow draws it: at its own scale, shrunk toward the main window.
+      const box = { x: origin.x + r.dx, y: origin.y + r.dy, w: r.w, h: r.h }
+      const zoom = windowZoom(desk.w, r.w, sideZoom)
+      const { w, h, ...at } = shrinkToward(box, center, zoom)
+      const own = { ...at, w, h }
       const kept = {
         x: Math.max(0, Math.min(own.x, desk.w - w)),
         y: Math.max(0, Math.min(own.y, desk.h - h - 70)),
@@ -118,10 +141,11 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
     const spots: Record<string, { x: number; y: number }> = {}
     let ok = true
     for (const [id, r] of albums) {
-      const w = r.w * shrink(r.w)
-      const h = r.h * shrink(r.w)
+      const zoom = windowZoom(desk.w, r.w, sideZoom)
+      const w = r.w * zoom
+      const h = r.h * zoom
       const tries = [
-        { x: origin.x + r.dx, y: origin.y + r.dy },
+        shrinkToward({ x: origin.x + r.dx, y: origin.y + r.dy, w: r.w, h: r.h }, center, zoom),
         { x: M.x + M.w / 2 - w / 2, y: M.y + M.h + GAP },
         { x: M.x + M.w / 2 - w / 2, y: M.y - GAP - h },
         ...placed.flatMap((o) => [
@@ -145,7 +169,7 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
       spots[id] = { x: Math.round(spot.x), y: Math.round(spot.y) }
       taken.push(spot)
     }
-    if (ok) return { scale, spots }
+    if (ok) return { scale, base, spots, sideZoom }
   }
   // No clear spot even zoomed out: the usual size, with each album window where it covers least.
   return arrange(vp, skin, reports, base)
@@ -213,26 +237,60 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
   const lockKey = vp ? `${skin.id}:${generation}:${vp.w}x${vp.h}` : ""
   const [locked, setLocked] = useState<{ key: string; scale: number } | null>(null)
   const fixed = locked?.key === lockKey ? locked.scale : undefined
-  const arranged = useMemo(() => (vp ? arrange(vp, skin, reports, fixed) : { scale: 1, spots: {} }), [vp, skin, reports, fixed])
+  const arranged = useMemo(() => (vp ? arrange(vp, skin, reports, fixed) : { scale: 1, base: 1, spots: {}, sideZoom: 1 }), [vp, skin, reports, fixed])
   const hasMain = Object.values(reports).some((r) => r.role === "main")
+
+  // A skin that is still loading gets the network to itself; once it's on screen, its neighbours
+  // (what ← and → open) are fetched in the background so switching is instant.
+  const prevId = SKINS[(index - 1 + SKINS.length) % SKINS.length].id
+  const nextId = SKINS[(index + 1) % SKINS.length].id
+  useEffect(() => {
+    if (!hasMain) {
+      cancelPrefetch()
+      return
+    }
+    const t = window.setTimeout(() => prefetchSkins([nextId, prevId]), 800)
+    return () => window.clearTimeout(t)
+  }, [hasMain, nextId, prevId])
+
+  // "Loading…" while a skin's images arrive, unless it's quick.
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    if (hasMain) return
+    const t = window.setTimeout(() => setSlow(true), 300)
+    return () => {
+      window.clearTimeout(t)
+      setSlow(false)
+    }
+  }, [hasMain, skin.id, generation])
   useEffect(() => {
     if (fixed !== undefined || !hasMain) return
-    const scale = arranged.scale
+    // The skin's own scale is locked, not the fitted one, so it comes back after a big mode.
+    const scale = arranged.base
     const t = window.setTimeout(() => setLocked({ key: lockKey, scale }), 900)
     return () => window.clearTimeout(t)
-  }, [fixed, hasMain, arranged.scale, reports, lockKey])
+  }, [fixed, hasMain, arranged.base, reports, lockKey])
   const scale = arranged.scale
   const { desk, center, origin } = vp ? deskAt(vp, skin, scale) : { desk: { w: 0, h: 0 }, center: { x: 0, y: 0 }, origin: { x: 0, y: 0 } }
+  // Windows stay above the round buttons. A main window that fills most of the screen (a big
+  // mode) can be dragged, to see past it.
+  const navPx = vp && vp.w >= 768 ? 82 : 64
+  const floor = desk.h - navPx / scale
+  const mainNow = Object.values(reports).find((r) => r.role === "main")
+  const mainDraggable = !!vp && !!mainNow && (mainNow.w * scale > vp.w * 0.8 || mainNow.h * scale > (vp.h - navPx) * 0.85)
   const stageApi = useMemo(
     () => ({
       scale,
       bringToFront: () => ++z.current,
       desk,
-      main: { ...origin, cx: center.x, cy: center.y },
+      floor,
+      main: { ...origin, cx: center.x, cy: center.y, w: mainNow?.w, h: mainNow?.h },
       report,
       spotOf: (id: string) => (arranged.spots as Record<string, { x: number; y: number }>)[id],
+      sideZoom: arranged.sideZoom,
+      mainDraggable,
     }),
-    [scale, desk.w, desk.h, origin.x, origin.y, report, arranged], // eslint-disable-line react-hooks/exhaustive-deps
+    [scale, desk.w, desk.h, floor, origin.x, origin.y, mainNow?.w, mainNow?.h, report, arranged, mainDraggable], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   const switchTo = (i: number) => {
@@ -240,6 +298,10 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
     track("skin_open", { skin_id: next.id, skin_title: next.title, method: i < index ? "previous" : "next" })
     onSwitch(next.id)
     setGeneration((g) => g + 1)
+  }
+  // The round buttons' click sound (Need for Speed Underground's button), silent while muted.
+  const click = () => {
+    if (!player.mute) playUiClick()
   }
   const goHome = (via: string) => {
     track("return_home", { via })
@@ -286,6 +348,15 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
           </Suspense>
         </div>
 
+        {!hasMain && slow && (
+          <p
+            role="status"
+            className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 animate-pulse text-center text-sm tracking-wide text-white/60"
+          >
+            Loading {skin.title}…
+          </p>
+        )}
+
         {!unlocked && (
           <p className="pointer-events-none absolute inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] text-center text-xs tracking-wide text-white/50">
             {isTouch() ? "Tap" : "Click"} anywhere to power on
@@ -300,18 +371,27 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
         >
           <button
             aria-label={`Previous skin (now ${skin.title})`}
-            onClick={() => switchTo(index - 1)}
+            onClick={() => {
+              click()
+              switchTo(index - 1)
+            }}
             disabled={SKINS.length < 2}
             className={NAV_BUTTON}
           >
             <Chevron direction="left" />
           </button>
-          <button aria-label="All skins" title="All skins" onClick={() => goHome("grid_button")} className={NAV_BUTTON}>
+          <button aria-label="All skins" title="All skins" onClick={() => {
+              click()
+              goHome("grid_button")
+            }} className={NAV_BUTTON}>
             <GridIcon />
           </button>
           <button
             aria-label={`Next skin (now ${skin.title})`}
-            onClick={() => switchTo(index + 1)}
+            onClick={() => {
+              click()
+              switchTo(index + 1)
+            }}
             disabled={SKINS.length < 2}
             className={NAV_BUTTON}
           >

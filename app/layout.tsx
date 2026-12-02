@@ -6,7 +6,9 @@ import "./globals.css";
 
 /** Google Tag Manager container (GA4 and its events are configured there). */
 const GTM_ID = "GTM-KDDLXRF3";
-/** Analytics only in production builds, so local development doesn't count as visits. */
+/** Microsoft Clarity project (heatmaps and session recordings). */
+const CLARITY_ID = "zmy8apo2ph";
+/** Analytics (Tag Manager, Clarity) only in production builds, so local development doesn't count as visits. */
 const ANALYTICS = process.env.NODE_ENV === "production";
 
 const title = `${SITE_NAME}: ${SITE_TAGLINE}`;
@@ -110,6 +112,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
             </Script>
             <Script id="gtm" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+            {/* Not id="clarity": an element's id becomes a window property, and window.clarity must be Clarity's function. */}
+            <Script id="ms-clarity-init" strategy="afterInteractive">
+              {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
+            </Script>
           </>
         )}
       </body>

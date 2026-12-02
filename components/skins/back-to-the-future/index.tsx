@@ -10,8 +10,9 @@
 import { useState } from "react"
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
+import { useBoolPref } from "@/components/wmp/prefs"
 import { useHotkeys } from "@/components/wmp/timers"
 import { loadViewSize } from "@/components/wmp/tsf"
 import { SkinWindow } from "@/components/wmp/window"
@@ -37,9 +38,10 @@ function savedSize(wKey: string, hKey: string, def: { w: number; h: number }, mi
 export default function BackToTheFuture({ origin, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
   const player = usePlayer()
-  // loadMainPrefs() reopens the remembered windows. The playlist doubles as the music library,
-  // so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // loadMainPrefs() reopens the remembered windows. The playlist doubles as the music library;
+  // whether it shows is one setting for every skin (useLibraryWindow), hidden until the user shows
+  // it.
+  const [pl, setPl] = useLibraryWindow()
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   const [info, setInfo] = useBoolPref(ID, "infoViewer", false)
   // The album window (not in the original: art and info about the playing album): one setting

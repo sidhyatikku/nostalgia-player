@@ -9,8 +9,8 @@
 
 import { useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -20,7 +20,6 @@ import { EQ_H, EQ_W, EqView } from "./eq-view"
 import { MainView } from "./main-view"
 import { PL_H, PL_MIN_H, PL_MIN_W, PL_W, PlaylistView } from "./playlist-view"
 
-const ID = assets.id
 // preview.png is only the chooser thumbnail. The video window isn't ported, but its frame
 // (*_vd, vdb*, close_vd*) is the album window's, which opens at load, so it's preloaded.
 const skipPreload = (name: string) => name === "preview.png"
@@ -31,9 +30,9 @@ type SideView = "pl" | "eq" | "album"
 export default function Biomechanical({ origin, powered, compact, windowManager }: SkinProps) {
   const ready = useImagesReady(assets.images, skipPreload)
   // togglePlaylist() / onLoad_Playlistview() keep the 'Playlistview' preference in step with the
-  // window. The original never reopens it at load; here it does, and it starts open, because the
-  // playlist doubles as the music library.
-  const [pl, setPl] = useBoolPref(ID, "Playlistview", sideOpenByDefault())
+  // window. The original never reopens it at load; here it follows the one library setting every
+  // skin shares (useLibraryWindow): hidden until the user shows it, then remembered.
+  const [pl, setPl] = useLibraryWindow()
   // toggleEqualizer() / onLoad_EqualizerView() do the same with 'EqualizerView'.
   const [eq, setEq] = useState(false)
   // The album window: one setting for every skin, open by default, also flipped by the stage's

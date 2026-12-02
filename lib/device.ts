@@ -1,9 +1,10 @@
 // Phones and tablets: touch input and "lite" mode.
 //
-// Lite mode makes the site cheaper to load and run on phones and tablets: lossless WebP copies of
-// the skins' PNGs served by a service worker (public/lite-sw.js, from `npm run lite:build`),
-// small WebP thumbnails on the home screen, a 30 fps visualizer, no blur or drop shadows. It
-// looks the same; desktop browsers never get it unless asked.
+// Lite mode makes the site cheaper to run on phones and tablets: small WebP thumbnails on the
+// home screen, a 30 fps visualizer, no blur or drop shadows, and no image prefetching. It looks
+// the same; desktop browsers never get it unless asked. (The service worker that serves the
+// skins' images as WebP, public/lite-sw.js, runs for everyone. Touch devices also open skins
+// without their album and playlist windows: see isTouch().)
 //
 // It's on for touch-only devices (no mouse or trackpad). `?lite=1` / `?lite=0` turn it on or off
 // on any device and are remembered. DEVICE_SCRIPT runs in the page's <head>, before anything is

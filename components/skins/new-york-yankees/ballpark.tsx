@@ -11,8 +11,9 @@
 // plays here as audio) and the file-open dialog ("Open File" shows the library instead).
 
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
+import { useBoolPref } from "@/components/wmp/prefs"
 import { loadViewSize } from "@/components/wmp/tsf"
 import type { HitMap, PositionMap, SkinImage } from "@/components/wmp/types"
 import { SkinWindow } from "@/components/wmp/window"
@@ -70,9 +71,10 @@ const ALBUM = { w: 400, h: 450, painted: 316 }
 
 export function BallparkSkin({ cfg, origin, compact, windowManager }: SkinProps & { cfg: BallparkConfig }) {
   const ready = useImagesReady(cfg.images)
-  // loadPrefs(): views whose eqViewer / plViewer preference is "true" reopen with the skin.
-  // The playlist doubles as the music library, so it starts open on a first visit.
-  const [pl, setPl] = useBoolPref(cfg.id, "plViewer", sideOpenByDefault())
+  // loadPrefs(): views whose eqViewer / plViewer preference is "true" reopen with the skin. The
+  // playlist doubles as the music library; whether it shows is one setting for every skin
+  // (useLibraryWindow), hidden until the user shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(cfg.id, "eqViewer", false)
   // The album window (the playing album's info and art, not in the original): one setting for
   // every skin, open by default, also flipped by the stage's album button.

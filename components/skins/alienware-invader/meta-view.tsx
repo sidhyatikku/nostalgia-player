@@ -64,7 +64,7 @@ export function MetaView({
     e.stopPropagation()
     const sx = e.clientX
     const start = win.w
-    const move = (ev: PointerEvent) => win.setSize(start + (ev.clientX - sx) / stage.scale, META_H)
+    const move = (ev: PointerEvent) => win.setSize(start + (ev.clientX - sx) / (stage.scale * win.zoom), META_H)
     const up = () => {
       window.removeEventListener("pointermove", move)
       window.removeEventListener("pointerup", up)

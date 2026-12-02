@@ -30,6 +30,7 @@ export function installAudioUnlock() {
     const c = getContext()
     c?.resume().catch(() => {})
     unlocked = true
+    void loadBuffer(UI_CLICK)
     listeners.forEach((l) => l())
     window.removeEventListener("pointerdown", unlock, true)
     window.removeEventListener("keydown", unlock, true)
@@ -47,6 +48,30 @@ export function useAudioUnlocked(): boolean {
     () => unlocked,
     () => false,
   )
+}
+
+/** The app's own button click: Need for Speed Underground's (public/skins/nfs-underground/button.wav). */
+const UI_CLICK = "/skins/nfs-underground/button.wav"
+
+/**
+ * Plays the click for the app's own buttons (the home screen's arrows, ← ▦ → under a skin). It
+ * loads on the first gesture, so nothing plays before the page is unlocked.
+ */
+export function playUiClick(volume = 0.5) {
+  const c = getContext()
+  if (!c) return
+  const play = () =>
+    loadBuffer(UI_CLICK).then((buf) => {
+      if (!buf) return
+      const node = c.createBufferSource()
+      const gain = c.createGain()
+      gain.gain.value = volume
+      node.buffer = buf
+      node.connect(gain).connect(c.destination)
+      node.start()
+    })
+  if (c.state === "running") void play()
+  else c.resume().then(play).catch(() => {})
 }
 
 function loadBuffer(src: string): Promise<AudioBuffer | null> {

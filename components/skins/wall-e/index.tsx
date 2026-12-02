@@ -15,8 +15,9 @@
 
 import { useEffect, useState } from "react"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { loadPref, savePref, useBoolPref } from "@/components/wmp/prefs"
+import { loadPref, savePref } from "@/components/wmp/prefs"
 import { useControlView } from "@/components/wmp/tsf"
 import { ALBUM_WINDOW_LABEL, SkinWindow } from "@/components/wmp/window"
 import type { SkinProps } from "../types"
@@ -38,7 +39,7 @@ export default function WALLE({ origin, compact, windowManager }: SkinProps) {
   // The album window: one setting for every skin, open by default (docs/album-window.md).
   const [album, setAlbum] = useAlbumWindow()
   // The library window (the Open button's file dialog), remembered like the template's plViewer.
-  const [lib, setLib] = useBoolPref(ID, "plViewer", false)
+  const [lib, setLib] = useLibraryWindow()
   const [libSize] = useState(() => {
     const w = Number(loadPref(ID, "plWidth", "--"))
     const h = Number(loadPref(ID, "plHeight", "--"))

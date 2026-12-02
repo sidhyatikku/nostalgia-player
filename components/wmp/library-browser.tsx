@@ -9,12 +9,32 @@
 // - BrowseBar: back, the "Library › Artist › Album" trail, "show the playing album", View Album
 //   (the album window, for the album browsed or playing) and the Shuffle button (library-wide
 //   shuffle, starting a random track when turned on).
+// - useLibraryWindow(): whether the playlist / library window is shown, one setting for every skin.
 
-import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow, useViewedAlbum, viewAlbum } from "./album-info"
 import type { Album, Artist, Song } from "@/lib/music-library"
 import { track } from "@/lib/analytics"
+import { useBoolPref } from "./prefs"
+
+/**
+ * Whether the playlist / music library window is shown: one setting for every skin and every
+ * mode, hidden by default. Hiding it in one skin hides it in all of them, and showing it shows it
+ * in all of them, until the user changes it again. A skin with a separate playlist window reads
+ * its open state from here instead of a pref of its own.
+ */
+export function useLibraryWindow(): [boolean, (open: boolean) => void] {
+  const [open, set] = useBoolPref("_global", "libraryWindow", false)
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (next !== open) track("library_toggle", { open: next })
+      set(next)
+    },
+    [open, set],
+  )
+  return [open, setOpen]
+}
 
 export type BrowseLevel =
   | { kind: "artists" }

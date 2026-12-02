@@ -9,8 +9,9 @@
 
 import { usePlayer } from "@/contexts/player-context"
 import { useAlbumWindow } from "@/components/wmp/album-info"
+import { useLibraryWindow } from "@/components/wmp/library-browser"
 import { useImagesReady } from "@/components/wmp/picture"
-import { sideOpenByDefault, useBoolPref } from "@/components/wmp/prefs"
+import { useBoolPref } from "@/components/wmp/prefs"
 import { useSkinSounds } from "@/components/wmp/sounds"
 import { useHotkeys } from "@/components/wmp/timers"
 import { SkinWindow } from "@/components/wmp/window"
@@ -29,9 +30,10 @@ const skipPreload = (name: string) => name.startsWith("vid_")
 export default function StarWars({ origin, powered, compact, windowManager }: SkinProps) {
   const player = usePlayer()
   const ready = useImagesReady(assets.images, skipPreload)
-  // onLoadSkin() reopens whatever the xxxViewer preferences say was open. The playlist doubles
-  // as the music library, so it starts open.
-  const [pl, setPl] = useBoolPref(ID, "plViewer", sideOpenByDefault())
+  // onLoadSkin() reopens whatever the xxxViewer preferences say was open. The playlist doubles as
+  // the music library; whether it shows is one setting for every skin (useLibraryWindow), hidden
+  // until the user shows it.
+  const [pl, setPl] = useLibraryWindow()
   const [eq, setEq] = useBoolPref(ID, "eqViewer", false)
   const [vis, setVis] = useBoolPref(ID, "visViewer", false)
   // The album window (art and info about the playing album): one setting for every skin, open by
