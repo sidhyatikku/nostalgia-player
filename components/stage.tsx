@@ -11,6 +11,7 @@ import { Chevron, NAV_BUTTON } from "@/components/nav-button"
 import { SKINS } from "@/components/skins/registry"
 import type { SkinDefinition } from "@/components/skins/types"
 import { setAnalyticsSkin, track } from "@/lib/analytics"
+import { isTouch } from "@/lib/device"
 
 function useViewport() {
   const [vp, setVp] = useState<{ w: number; h: number } | null>(null)
@@ -25,13 +26,24 @@ function useViewport() {
 }
 
 /**
+ * "phone": narrow screens. "tablet": touch screens held upright that are wider than that (tablets
+ * in portrait). Both stack side windows under the main window (skins get `compact`). "desktop":
+ * everything else, including every desktop browser at least 760 px wide.
+ */
+type Layout = "phone" | "tablet" | "desktop"
+const layoutOf = (vp: { w: number; h: number }): Layout =>
+  vp.w < 760 ? "phone" : isTouch() && vp.h > vp.w * 1.15 ? "tablet" : "desktop"
+
+/**
  * The skin's size: the main window fills about 60% of the width or 78% of the height above the
- * buttons (phones: nearly the full width). Side windows may overlap it; they can be dragged or
- * hidden.
+ * buttons (phones: nearly the full width; tablets in portrait: up to 42% of the height, leaving
+ * room under it for the album window). Side windows may overlap it; they can be dragged or hidden.
  */
 function scaleFor(vp: { w: number; h: number }, skin: SkinDefinition) {
   const room = vp.h - (vp.w >= 768 ? 82 : 64)
-  if (vp.w < 760) return Math.max(0.3, Math.min((vp.w * 0.96) / skin.main.w, (room * 0.72) / skin.main.h, 2))
+  const layout = layoutOf(vp)
+  if (layout === "phone") return Math.max(0.3, Math.min((vp.w * 0.96) / skin.main.w, (room * 0.72) / skin.main.h, 2))
+  if (layout === "tablet") return Math.max(0.5, Math.min((vp.w * 0.8) / skin.main.w, (room * 0.42) / skin.main.h, 2.6))
   return Math.max(0.5, Math.min((vp.w * 0.6) / skin.main.w, (room * 0.78) / skin.main.h, 2.6))
 }
 
@@ -42,7 +54,15 @@ function deskAt(vp: { w: number; h: number }, skin: SkinDefinition, scale: numbe
   const desk = { w: vp.w / scale, h: vp.h / scale }
   // The main window's centre: the middle of the screen, a little higher to leave room for the
   // skin buttons (and, on phones, for side windows underneath).
-  const center = { x: desk.w / 2, y: desk.h / 2 - (vp.w < 760 ? desk.h * 0.12 : 24) }
+  const layout = layoutOf(vp)
+  const y =
+    layout === "desktop"
+      ? desk.h / 2 - 24
+      : layout === "phone"
+        ? desk.h * 0.38
+        : // Tablets: near the top, so the album window fits underneath.
+          Math.min(desk.h * 0.38, desk.h * 0.06 + skin.main.h / 2)
+  const center = { x: desk.w / 2, y }
   const origin = { x: Math.round(center.x - skin.main.w / 2), y: Math.round(center.y - skin.main.h / 2) }
   return { desk, center, origin }
 }
@@ -260,21 +280,24 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
               key={`${skin.id}-${generation}`}
               origin={origin}
               powered={unlocked}
-              compact={vp.w < 760}
+              compact={layoutOf(vp) !== "desktop"}
               windowManager={windowManager}
             />
           </Suspense>
         </div>
 
         {!unlocked && (
-          <p className="pointer-events-none absolute inset-x-0 bottom-28 text-center text-xs tracking-wide text-white/50">
-            Click anywhere to power on
+          <p className="pointer-events-none absolute inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] text-center text-xs tracking-wide text-white/50">
+            {isTouch() ? "Tap" : "Click"} anywhere to power on
           </p>
         )}
 
         {/* Previous / next skin: round chevron buttons, as on music-player-skin, around a
             button back to the skin-select screen. */}
-        <nav aria-label="Skins" className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 md:bottom-8 md:gap-4">
+        <nav
+          aria-label="Skins"
+          className="absolute bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 md:bottom-[calc(2rem+env(safe-area-inset-bottom))] md:gap-4"
+        >
           <button
             aria-label={`Previous skin (now ${skin.title})`}
             onClick={() => switchTo(index - 1)}

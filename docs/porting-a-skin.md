@@ -154,7 +154,7 @@ Run `npm run dev` and open `/?skin=<id>`:
 - Each side window: open, close, drag, resize; reload to confirm it remembers what was open. The main window must not move while you do this.
 - Minimize (nothing), close and Return to Full Mode (home screen).
 - Every easter egg listed in the skin's spec.
-- A phone-width viewport (`compact` layout).
+- A phone-width viewport (`compact` layout), once with `?lite=1`: phones and tablets get lite mode (`lib/device.ts`), where the service worker swaps every PNG for its lossless WebP twin (`npm run lite:build`). Nothing to do per skin, but a skin with its own `requestAnimationFrame` loop can check `isLite()` to draw less often. `?lite=0` turns it back off.
 - Its tile on the home screen: the player alone, nothing behind it.
 - `npx tsc --noEmit -p .`, `npx eslint components contexts app lib scripts` and `npm run build`.
 

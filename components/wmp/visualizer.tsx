@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react"
 import { readSpectrum, readWaveform } from "./audio-engine"
 import { savePref, usePref } from "./prefs"
 import { track } from "@/lib/analytics"
+import { isLite } from "@/lib/device"
 
 export const VIS_PRESETS = [
   { effect: "Bars and Waves", preset: "Bars" },
@@ -99,10 +100,18 @@ export function Visualizer({ w, h, preset, playing, background = "#000" }: Visua
     let energy = 0
     let raf = 0
     const start = performance.now()
+    // Lite mode (phones, tablets) draws at about 30 frames a second instead of the screen's rate.
+    const every = isLite() ? 30 : 0
+    let last = -Infinity
     g.fillStyle = background
     g.fillRect(0, 0, w, h)
 
     const frame = (now: number) => {
+      if (now - last < every) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      last = now
       const t = (now - start) / 1000
       energy += ((playingRef.current ? 1 : 0) - energy) * 0.06
       if (readSpectrum(raw) && readWaveform(wave)) {

@@ -8,7 +8,7 @@ export const CUT_PREVIEWS: Record<string, StaticImage> = {
   "age-of-kings": { src: "/previews/cut/age-of-kings.png", w: 269, h: 363 },
   "allumi-jam": { src: "/previews/cut/allumi-jam.png", w: 786, h: 137 },
   "cfs3": { src: "/previews/render/cfs3.png", w: 480, h: 263 },
-  "darkfussioon": { src: "/previews/render/darkfussioon.png", w: 216, h: 376 },
+  "darkfussioon": { src: "/previews/render/darkfussioon.png", w: 275, h: 480 },
   "halo-2": { src: "/previews/render/halo-2.png", w: 480, h: 431 },
   "ipod-shuffle-red": { src: "/previews/cut/ipod-shuffle-red.png", w: 224, h: 208 },
   "main-street": { src: "/previews/cut/main-street.png", w: 336, h: 404 },

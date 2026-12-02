@@ -11,6 +11,7 @@ import { SKINS } from "@/components/skins/registry"
 import { SkinPicker } from "@/components/skin-picker"
 import { Stage } from "@/components/stage"
 import { track, trackOutbound } from "@/lib/analytics"
+import { isLite, liteForced } from "@/lib/device"
 
 const urlSkin = () => {
   const id = new URLSearchParams(window.location.search).get("skin")
@@ -20,6 +21,19 @@ const skinUrl = (id: string | null) => `${window.location.pathname}${id ? `?skin
 
 export function App() {
   useEffect(() => installAudioUnlock(), [])
+  // Lite mode (phones, tablets) serves the skins' images through a service worker; anywhere else
+  // a lite worker left from an earlier visit is removed. In development it runs only with ?lite=1.
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return
+    if (isLite() && (process.env.NODE_ENV === "production" || liteForced())) {
+      navigator.serviceWorker.register("/lite-sw.js").catch(() => {})
+      return
+    }
+    navigator.serviceWorker
+      .getRegistrations()
+      .then((all) => all.filter((r) => (r.active ?? r.waiting ?? r.installing)?.scriptURL.endsWith("/lite-sw.js")).forEach((r) => r.unregister()))
+      .catch(() => {})
+  }, [])
   // Links to other sites always open in a new tab, so the music keeps playing here.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

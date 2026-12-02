@@ -14,6 +14,7 @@ import type { SkinDefinition } from "@/components/skins/types"
 import { usePlayer } from "@/contexts/player-context"
 import { Chevron, NAV_BUTTON, navButtonSize } from "@/components/nav-button"
 import { track } from "@/lib/analytics"
+import { isLite } from "@/lib/device"
 
 /** Tile order: games, then film & sci-fi, music & sport, desktop (skins not listed go last). */
 const ORDER = [
@@ -28,7 +29,9 @@ const ORDER = [
 ]
 
 /** A skin's picture on the home screen: never on a backdrop (see scripts/build-previews.mjs). */
-const previewOf = (s: SkinDefinition) => (CUT_PREVIEWS[s.id] ?? s.preview).src
+const fullPreviewOf = (s: SkinDefinition) => (CUT_PREVIEWS[s.id] ?? s.preview).src
+/** The same picture; in lite mode a small WebP of it (scripts/build-lite.mjs). */
+const previewOf = (s: SkinDefinition) => (isLite() ? `/lite/previews/${s.id}.webp` : fullPreviewOf(s))
 
 const TILES: SkinDefinition[] = [
   ...ORDER.flatMap((id) => SKINS.filter((s) => s.id === id)),
@@ -131,6 +134,7 @@ function Arrow({ dir, size, onMove, style }: { dir: Dir; size: number; onMove: (
 export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter: (id: string) => void }) {
   const vp = useViewport()
   const player = usePlayer()
+  const [lite] = useState(isLite)
   // The centred cell, anywhere on the endless grid.
   const [at, setAt] = useState<Cell>(() => {
     const i = Math.max(0, TILES.findIndex((s) => s.id === initialId))
@@ -386,13 +390,18 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
                 src={previewOf(s)}
                 alt=""
                 draggable={false}
+                // A lite thumbnail that wasn't built (a development checkout): the full picture.
+                onError={(e) => {
+                  if (e.currentTarget.src.includes("/lite/")) e.currentTarget.src = fullPreviewOf(s)
+                }}
                 style={{
                   position: "absolute",
                   inset: 0,
                   width: "100%",
                   height: "100%",
                   objectFit: "contain",
-                  filter: spot ? "drop-shadow(0 18px 32px rgba(0, 0, 0, 0.6))" : undefined,
+                  // Lite mode skips the spotlight's shadow: redrawing it as the grid glides is costly on phones.
+                  filter: spot && !lite ? "drop-shadow(0 18px 32px rgba(0, 0, 0, 0.6))" : undefined,
                 }}
               />
             </button>
@@ -410,7 +419,16 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
       <div
         role="group"
         aria-label="Move the spotlight"
-        style={{ position: "absolute", left: "50%", bottom: Math.round(Math.max(16, vp.h * 0.03)), width: pad, height: pad, transform: "translateX(-50%)", zIndex: 4 }}
+        style={{
+          position: "absolute",
+          left: "50%",
+          // Clear of an iPhone's home indicator too (0 everywhere else).
+          bottom: `calc(${Math.round(Math.max(16, vp.h * 0.03))}px + env(safe-area-inset-bottom, 0px))`,
+          width: pad,
+          height: pad,
+          transform: "translateX(-50%)",
+          zIndex: 4,
+        }}
       >
         <Arrow dir="up" size={button} onMove={moveByArrows} style={{ left: (pad - button) / 2, top: 0 }} />
         <Arrow dir="left" size={button} onMove={moveByArrows} style={{ left: 0, top: (pad - button) / 2 }} />

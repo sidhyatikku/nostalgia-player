@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { SITE_COLOR, SITE_DESCRIPTION, SITE_NAME, SITE_REPO, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { DEVICE_SCRIPT } from "@/lib/device";
 import "./globals.css";
 
 /** Google Tag Manager container (GA4 and its events are configured there). */
@@ -52,6 +53,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   formatDetection: { telephone: false, email: false, address: false },
+  // Added to an iPhone or iPad home screen, it opens full screen like an app.
+  appleWebApp: { capable: true, title: "Nostalgia", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -59,6 +62,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  // Phones with a notch or home indicator: the page runs edge to edge and keeps its buttons clear
+  // of them with env(safe-area-inset-*). Desktop browsers have no insets, so nothing changes there.
+  viewportFit: "cover",
 };
 
 /** Structured data: the site is a free, browser-based music player. */
@@ -80,8 +86,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    // data-touch / data-lite are set on <html> by DEVICE_SCRIPT before the page hydrates (lib/device.ts).
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        <Script id="device" strategy="beforeInteractive">
+          {DEVICE_SCRIPT}
+        </Script>
         {ANALYTICS && (
           <noscript>
             <iframe

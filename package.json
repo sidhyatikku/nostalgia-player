@@ -12,7 +12,9 @@
     "library:build": "node scripts/build-music-library.mjs",
     "icons:build": "node scripts/build-icons.mjs",
     "previews:build": "node scripts/build-previews.mjs",
-    "previews:capture": "node scripts/capture-previews.mjs"
+    "previews:capture": "node scripts/capture-previews.mjs",
+    "lite:build": "node scripts/build-lite.mjs",
+    "prebuild": "node scripts/build-lite.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
