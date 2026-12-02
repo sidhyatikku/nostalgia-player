@@ -17,7 +17,7 @@ How the pieces fit together (the stage, the player, the sound path, lite mode) i
 
 ## 1. Import the assets
 
-1. Copy the original archive to `skins-src/<id>.wmz` (lowercase, dashes: `halo-2`, `world-of-warcraft`). The archives are gitignored (they're large), so keep your own copies to re-run an import.
+1. Copy the original archive to `skins-src/<id>.wmz` (lowercase, dashes: `halo-2`, `world-of-warcraft`). Commit the archive with the port: the README's skins table links to it for download, and it's what `skins:import` re-runs from.
 2. Add an entry to `scripts/skins/skins.config.mjs`:
 
    ```js

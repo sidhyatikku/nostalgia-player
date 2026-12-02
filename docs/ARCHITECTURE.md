@@ -201,7 +201,7 @@ flowchart TD
 
 - **Scale.** Skin pixels are scaled to the screen (up to 2.6×). The scale is worked out once the skin's opening windows have settled (900 ms with no change), then **locked**: opening a playlist or equalizer later never rescales or moves the skin.
 - **The main window stays centred.** Side windows open at their own offsets; the main window never moves when they do. If it grows past the screen (NASCAR's or NVIDIA's playlist mode), the stage draws everything smaller until it fits and re-centres it; when it shrinks back, so does the scale. A main window that fills most of the screen can be dragged.
-- **Side windows are window-sized.** The album window, playlist, equalizer and the rest are drawn smaller than the skin (`sideZoom`): about 62% of its scale and no wider than the room beside it, between 0.9× and 1.4× skin pixels (phones keep the skin's scale). Each shrinks toward the main window (`shrinkToward`), so a window to the right keeps its left edge and stays attached. Pointer maths inside them is unaffected: the kit's `localPoint` reads the drawn size, and resizes divide by `stage.scale × win.zoom`.
+- **Side windows are window-sized.** The album window, playlist, equalizer and the rest are drawn smaller than the skin (`sideZoom`): about 62% of its scale and no wider than the room beside it, between 0.9× and 1.4× skin pixels (phones keep the skin's scale). Each shrinks toward the main window (`shrinkToward`), so a window to the right keeps its left edge and stays attached. A window whose original offset would put it over more than 12% of itself on the skin opens beside the skin instead (below, above, right or left, wherever covers least), unless the user has dragged it. Pointer maths inside them is unaffected: the kit's `localPoint` reads the drawn size, and resizes divide by `stage.scale × win.zoom`.
 - **The library window is one setting.** Whether a skin's playlist / library window shows comes from `useLibraryWindow()` (`_global/libraryWindow`): hidden by default, and hiding or showing it in one skin does the same in all of them.
 - **The album window** keeps its own spot if it's clear; otherwise it goes under or over the main window, beside another side window, or beside the main window; failing all of those, wherever it covers least. Overlap is allowed: windows can be dragged or hidden.
 - **Phones and tablets open with the skin alone.** The album window and metadata panels start closed on touch devices (`useAlbumWindow()`, `sideOpenByDefault()`) and open on desktop; the library window is hidden everywhere until opened. Either way the user's choice is remembered.
@@ -211,7 +211,7 @@ flowchart TD
 
 - **The first page carries no skin code.** The home page loads 9 script chunks (556 KB gzipped, most of it the music library). Before the catalog / registry split it loaded all 41 chunks, every skin's code, 1.3 MB gzipped.
 - **A skin loads what it needs when it opens:** its code chunk and its images. Its images come through the service worker below as pixel-identical WebP, and stay cached.
-- **Neighbours are fetched ahead** (`lib/prefetch.ts`). Once a skin is on screen, the next and previous skins' code and images (`public/lite/prefetch/<id>.json`: a skin's top-level images, without its intro frame sequences, at most 4 MB) are fetched in the background, four at a time; on the home screen, the spotlit skin's. A skin that starts loading stops the batch, so it gets the network to itself. Images are prefetched on desktops only, and not on Save-Data or 2G/3G connections.
+- **Neighbours are fetched ahead** (`lib/prefetch.ts`). Once a skin is on screen, the next and previous skins' code and images (`public/lite/prefetch/<id>.json`: a skin's top-level images, without its intro frame sequences, at most 4 MB) are fetched in the background, two at a time; on the home screen, the spotlit skin's. A skin that starts loading stops the batch, so it gets the network to itself. Images are prefetched on desktops only, and not on Save-Data or 2G/3G connections.
 - **The home grid's pictures are WebP** (`public/lite/previews-hd/`, 1.5 MB in all instead of 9 MB of PNG; phones get 360-px thumbnails).
 - **"Loading {skin}…"** shows if a skin takes more than 300 ms.
 
@@ -229,7 +229,7 @@ sequenceDiagram
   R-->>St: skin renders once its images are in (through SW, as WebP)
   St->>P: after 800 ms: prefetch [next, previous]
   P->>R: their code
-  P->>SW: their images, 4 at a time (kept in the cache)
+  P->>SW: their images, 2 at a time (kept in the cache)
   U->>St: → (next skin)
   St-->>U: code and images already here: instant
 ```

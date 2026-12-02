@@ -120,6 +120,11 @@ export function ButtonGroup({
               if (pressed === el.color) fire()
               setPressed(null)
             }}
+            // A click with no pointer behind it (screen readers, switch and voice control) acts on
+            // this button, wherever its shape is; pointer clicks already fired on pointer-up.
+            onClick={(e) => {
+              if (e.detail === 0) fire()
+            }}
             onPointerEnter={() => {
               if (!enabled) return
               setHovered(el.color)

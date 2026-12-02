@@ -5,7 +5,8 @@
 // (small); their images on desktops with a decent connection, from the lists
 // `npm run lite:build` writes (public/lite/prefetch/<id>.json: a skin's top-level images, without
 // its intro frame sequences). Images go through the service worker, which keeps them, so the
-// skin's own loading finds them already there. Only one batch runs at a time: a newer call
+// skin's own loading finds them already there. Two requests at a time, so the host isn't flooded.
+// Only one batch runs at a time: a newer call
 // (the user moved on) stops the previous one.
 
 import { preloadSkinCode } from "@/components/skins/registry"
@@ -20,7 +21,7 @@ function roomy() {
   return !c?.saveData && !/(^|-)(2g|3g)$/.test(c?.effectiveType ?? "")
 }
 
-/** Fetches these skins' code, then (desktop) their images, one skin after another, 4 at a time. */
+/** Fetches these skins' code, then (desktop) their images, one skin after another, 2 at a time (gentle on the host). */
 export function prefetchSkins(ids: string[]) {
   const gen = ++generation
   for (const id of ids) preloadSkinCode(id)
@@ -41,7 +42,7 @@ export function prefetchSkins(ids: string[]) {
             .catch(() => {})
         }
       }
-      await Promise.all([worker(), worker(), worker(), worker()])
+      await Promise.all([worker(), worker()])
       if (gen === generation) fetched.add(id)
     }
   })()

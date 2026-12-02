@@ -63,7 +63,15 @@ export const windowZoom = (deskW: number, w: number, sideZoom = 1) => sideZoom *
 export const ALBUM_WINDOW_LABEL = "Album"
 
 /** What a window tells the stage: sizes unscaled, offsets from the main window's opening spot. */
-export type WindowReport = { role: "main" | "side" | "album"; dx: number; dy: number; w: number; h: number }
+export type WindowReport = {
+  role: "main" | "side" | "album"
+  dx: number
+  dy: number
+  w: number
+  h: number
+  /** The user dragged it: it stays where they put it. */
+  moved?: boolean
+}
 
 export const StageContext = createContext<StageApi>({ scale: 1, bringToFront: () => 1, desk: { w: 1e4, h: 1e4 } })
 
@@ -143,8 +151,8 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
 
   const { report } = stage
   useLayoutEffect(() => {
-    report?.(id, { role, dx: offset.dx, dy: offset.dy, w: size.w, h: size.h })
-  }, [report, id, role, offset.dx, offset.dy, size.w, size.h])
+    report?.(id, { role, dx: offset.dx, dy: offset.dy, w: size.w, h: size.h, moved: dragged })
+  }, [report, id, role, offset.dx, offset.dy, size.w, size.h, dragged])
   useLayoutEffect(() => () => report?.(id, null), [report, id])
 
   const track = (e: ReactPointerEvent, onMove: (dx: number, dy: number) => void) => {
@@ -186,7 +194,9 @@ export function SkinWindow({ x, y, w, h, minW = 0, minH = 0, label, children }: 
   // than the desk (phones) shrinks to fit rather than hang off-screen.
   const main = stage.main ?? { x: 0, y: 0, cx: 0, cy: 0 }
   const fit = centered ? Math.min(1, stage.desk.w / size.w) : windowZoom(stage.desk.w, size.w, stage.sideZoom)
-  const spot = role === "album" ? stage.spotOf?.(id) : undefined
+  // The stage's spot for it: always for the album window, and for another window the user hasn't
+  // dragged that would otherwise cover the skin.
+  const spot = role === "album" || (role === "side" && !dragged) ? stage.spotOf?.(id) : undefined
   // Until dragged, a smaller side window shrinks toward the skin, so it stays attached to it.
   const own = dragged
     ? { x: main.x + offset.dx, y: main.y + offset.dy }

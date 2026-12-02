@@ -116,9 +116,15 @@ export function useImagesReady(images: Readonly<Record<string, SkinImage>>, skip
       srcs.map(
         (src) =>
           new Promise<void>((resolve) => {
-            const im = new Image()
-            im.onload = im.onerror = () => resolve()
-            im.src = src
+            // A failed image is tried once more (the host sometimes fails a request under load);
+            // a second failure counts as done, so the skin still appears.
+            const load = (retry: boolean) => {
+              const im = new Image()
+              im.onload = () => resolve()
+              im.onerror = () => (retry ? window.setTimeout(() => load(false), 700) : resolve())
+              im.src = src
+            }
+            load(true)
           }),
       ),
     ).then(() => alive && setReady(true))

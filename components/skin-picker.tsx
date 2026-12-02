@@ -448,6 +448,21 @@ export function SkinPicker({ initialId, onEnter }: { initialId: string; onEnter:
           zIndex: 4,
         }}
       >
+        {/* A soft disc of the background behind the pad, so a tile under it doesn't show through. */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: pad * 1.9,
+            height: pad * 1.9,
+            transform: "translate(-50%, -50%)",
+            borderRadius: "50%",
+            background: `radial-gradient(circle, ${BACKGROUND} 52%, transparent 70%)`,
+            pointerEvents: "none",
+          }}
+        />
         <Arrow dir="up" size={button} onMove={moveByArrows} click={uiClick} style={{ left: (pad - button) / 2, top: 0 }} />
         <Arrow dir="left" size={button} onMove={moveByArrows} click={uiClick} style={{ left: 0, top: (pad - button) / 2 }} />
         <Arrow dir="right" size={button} onMove={moveByArrows} click={uiClick} style={{ right: 0, top: (pad - button) / 2 }} />

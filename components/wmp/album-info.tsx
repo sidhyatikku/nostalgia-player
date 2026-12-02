@@ -83,9 +83,12 @@ const cache = new Map<string, Promise<AlbumInfo | null>>()
 export function loadAlbumInfo(album: Album): Promise<AlbumInfo | null> {
   let p = cache.get(album.id)
   if (!p) {
-    p = fetch(albumInfoUrl(album))
-      .then((r) => (r.ok ? (r.json() as Promise<AlbumInfo>) : null))
-      .catch(() => null)
+    const get = () =>
+      fetch(albumInfoUrl(album))
+        .then((r) => (r.ok ? (r.json() as Promise<AlbumInfo>) : null))
+        .catch(() => null)
+    // The host sometimes fails a request under load: one more try a second later.
+    p = get().then((info) => info ?? new Promise<AlbumInfo | null>((resolve) => setTimeout(() => resolve(get()), 1000)))
     cache.set(album.id, p)
     p.then((info) => info === null && cache.delete(album.id))
   }

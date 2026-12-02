@@ -37,14 +37,14 @@ const layoutOf = (vp: { w: number; h: number }): Layout =>
 
 /**
  * The skin's size: the main window fills about 60% of the width or 78% of the height above the
- * buttons (phones: nearly the full width; tablets in portrait: up to 42% of the height, leaving
- * room under it for the album window). Side windows may overlap it; they can be dragged or hidden.
+ * buttons (phones: nearly the full width; tablets in portrait: up to 46% of the height, centred,
+ * with room above and below for windows). Side windows may overlap it; they can be dragged or hidden.
  */
 function scaleFor(vp: { w: number; h: number }, skin: SkinDefinition) {
   const room = vp.h - (vp.w >= 768 ? 82 : 64)
   const layout = layoutOf(vp)
   if (layout === "phone") return Math.max(0.3, Math.min((vp.w * 0.96) / skin.main.w, (room * 0.72) / skin.main.h, 2))
-  if (layout === "tablet") return Math.max(0.5, Math.min((vp.w * 0.8) / skin.main.w, (room * 0.42) / skin.main.h, 2.6))
+  if (layout === "tablet") return Math.max(0.5, Math.min((vp.w * 0.8) / skin.main.w, (room * 0.46) / skin.main.h, 2.6))
   return Math.max(0.5, Math.min((vp.w * 0.6) / skin.main.w, (room * 0.78) / skin.main.h, 2.6))
 }
 
@@ -77,8 +77,9 @@ function deskAt(vp: { w: number; h: number }, skin: SkinDefinition, scale: numbe
       ? desk.h / 2 - 24
       : layout === "phone"
         ? desk.h * 0.38
-        : // Tablets: near the top, so the album window fits underneath.
-          Math.min(desk.h * 0.38, desk.h * 0.06 + skin.main.h / 2)
+        : // Tablets: a little above the middle (the skin opens on its own there; windows opened
+          // later go above or below it).
+          desk.h * 0.45
   const center = { x: desk.w / 2, y }
   const origin = { x: Math.round(center.x - skin.main.w / 2), y: Math.round(center.y - skin.main.h / 2) }
   return { desk, center, origin }
@@ -86,6 +87,11 @@ function deskAt(vp: { w: number; h: number }, skin: SkinDefinition, scale: numbe
 
 const GAP = 10
 const overlaps = (a: Box, b: Box) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1
+/** How much of `a` lies over `b` (area). */
+const overlapArea = (a: Box, b: Box) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
+/** A side window that would cover more than this share of itself over the skin is moved clear. */
+const SIDE_COVER_MAX = 0.12
 
 /**
  * Places the album window. It keeps its own spot if that is clear of the main window and the
@@ -102,7 +108,7 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
   const all = Object.entries(reports)
   const albums = all.filter(([, r]) => r.role === "album")
   const main = all.find(([, r]) => r.role === "main")?.[1]
-  const sides = all.filter(([, r]) => r.role === "side").map(([, r]) => r)
+  const sides = all.filter(([, r]) => r.role === "side")
   // Room for the round buttons along the bottom.
   const navPx = vp.w >= 768 ? 82 : 64
   // A main window that has grown past the screen (a playlist mode, a drawer) is drawn smaller
@@ -119,8 +125,12 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
     const M = { x: center.x - mw / 2, y: center.y - mh / 2, w: mw, h: mh }
     // Side windows where SkinWindow puts them: at their offset, kept on screen. One that only
     // lands on the main window because the screen edge pushed it there needs a smaller scale.
+    // One the user hasn't dragged that would cover the skin is moved beside it (spots).
     let pushed = false
-    const placed = sides.map((r) => {
+    const floor = desk.h - navPx / scale
+    const spots: Record<string, { x: number; y: number }> = {}
+    const placed: Box[] = []
+    for (const [id, r] of sides) {
       // Where SkinWindow draws it: at its own scale, shrunk toward the main window.
       const box = { x: origin.x + r.dx, y: origin.y + r.dy, w: r.w, h: r.h }
       const zoom = windowZoom(desk.w, r.w, sideZoom)
@@ -133,12 +143,33 @@ function arrange(vp: { w: number; h: number }, skin: SkinDefinition, reports: Re
         h,
       }
       if (!overlaps(own, M) && overlaps(kept, M)) pushed = true
-      return kept
-    })
+      let box2: Box = kept
+      if (!r.moved && overlapArea(kept, M) > SIDE_COVER_MAX * w * h) {
+        // Beside the skin instead: below, above, right or left of it, on screen, wherever covers
+        // the skin and the windows already placed least.
+        const onScreen = (p: { x: number; y: number }) => ({
+          x: Math.max(0, Math.min(p.x, desk.w - w)),
+          y: Math.max(0, Math.min(p.y, floor - h)),
+          w,
+          h,
+        })
+        const cost = (p: Box) => 3 * overlapArea(p, M) + placed.reduce((n, o) => n + overlapArea(p, o), 0)
+        const best = [
+          kept,
+          onScreen({ x: kept.x, y: M.y + M.h + GAP }),
+          onScreen({ x: kept.x, y: M.y - GAP - h }),
+          onScreen({ x: M.x + M.w + GAP, y: kept.y }),
+          onScreen({ x: M.x - GAP - w, y: kept.y }),
+        ].sort((a, b) => cost(a) - cost(b))[0]
+        if (best !== kept) {
+          box2 = best
+          spots[id] = { x: Math.round(best.x), y: Math.round(best.y) }
+        }
+      }
+      placed.push(box2)
+    }
     if (pushed && k < steps) continue
     const taken: Box[] = [M, ...placed]
-    const floor = desk.h - navPx / scale
-    const spots: Record<string, { x: number; y: number }> = {}
     let ok = true
     for (const [id, r] of albums) {
       const zoom = windowZoom(desk.w, r.w, sideZoom)
@@ -227,7 +258,7 @@ export function Stage({ skinId, onSwitch, onHome }: { skinId: string; onSwitch: 
         delete next[id]
         return next
       }
-      if (old && old.role === r.role && old.dx === r.dx && old.dy === r.dy && old.w === r.w && old.h === r.h) return prev
+      if (old && old.role === r.role && old.dx === r.dx && old.dy === r.dy && old.w === r.w && old.h === r.h && old.moved === r.moved) return prev
       return { ...prev, [id]: r }
     })
   }, [])

@@ -94,68 +94,70 @@ Alienware Invader with its album window (left) and its playlist browsing the lib
 <details>
 <summary><strong>All 60 skins</strong></summary>
 
-| Skin | Year | Made by | Open |
-| --- | :---: | --- | --- |
-| [Age of Kings](docs/skin-specs/age-of-kings.md) | 2000 | Microsoft | `?skin=age-of-kings` |
-| [Cerulean](docs/skin-specs/cerulean.md) | 2000 | Microsoft | `?skin=cerulean` |
-| [Claw](docs/skin-specs/claw.md) | 2000 | Microsoft | `?skin=claw` |
-| [Headspace](docs/skin-specs/headspace.md) | 2000 | Microsoft | `?skin=headspace` |
-| [Main Street](docs/skin-specs/main-street.md) | 2000 | ess-vid of SkinWerkz | `?skin=main-street` |
-| [Melvin](docs/skin-specs/melvin.md) | 2000 | Ed Averett, Averett & Associates | `?skin=melvin` |
-| [Ocean](docs/skin-specs/ocean.md) | 2000 | Saltmine, LLC | `?skin=ocean` |
-| [Robbie](docs/skin-specs/robbie.md) | 2000 | Hypnosis | `?skin=robbie` |
-| [Toshiba Satellite](docs/skin-specs/toshiba-satellite.md) | 2000 | Toshiba Corporation (artwork by Keith Comer) | `?skin=toshiba-satellite` |
-| [Utomjording](docs/skin-specs/utomjording.md) | 2000 | Henrik Löwenadler, HL Design of SkinWerkz | `?skin=utomjording` |
-| [Zen Garden](docs/skin-specs/zen-garden.md) | 2000 | Ed Averett, Averett & Associates | `?skin=zen-garden` |
-| [Gorillaz](docs/skin-specs/gorillaz.md) | 2001 | EMI Parlophone | `?skin=gorillaz` |
-| [Plus! Aquarium](docs/skin-specs/aquarium.md) | 2001 | Microsoft | `?skin=aquarium` |
-| [Plus! da Vinci](docs/skin-specs/da-vinci.md) | 2001 | Microsoft | `?skin=da-vinci` |
-| [Protozoa](docs/skin-specs/protozoa.md) | 2001 | Dan Mauch (Infinil) | `?skin=protozoa` |
-| [Secura](docs/skin-specs/secura.md) | 2001 | Henrik Löwenadler (TheSkinsFactory) for E-monee.com | `?skin=secura` |
-| [Spider-Man](docs/skin-specs/spider-man.md) | 2001 | Sony Pictures Digital Entertainment Inc. | `?skin=spider-man` |
-| [TDK Digital MixMaster](docs/skin-specs/tdk-mixmaster.md) | 2001 | TheSkinsFactory | `?skin=tdk-mixmaster` |
-| [The Unit](docs/skin-specs/the-unit.md) | 2001 | TheSkinsFactory | `?skin=the-unit` |
-| [Windows Classic](docs/skin-specs/windows-classic.md) | 2001 | Microsoft | `?skin=windows-classic` |
-| [Age of Mythology](docs/skin-specs/age-of-mythology.md) | 2002 | TheSkinsFactory for Microsoft Game Studios | `?skin=age-of-mythology` |
-| [Back to the Future Trilogy](docs/skin-specs/back-to-the-future.md) | 2002 | TheSkinsFactory for Universal | `?skin=back-to-the-future` |
-| [Combat Flight Simulator 3](docs/skin-specs/cfs3.md) | 2002 | TheSkinsFactory for Microsoft Game Studios | `?skin=cfs3` |
-| [Elvis](docs/skin-specs/elvis.md) | 2002 | Joe Walker & Jon Munro, Tattoo Media | `?skin=elvis` |
-| [Major League Baseball](docs/skin-specs/mlb.md) | 2002 | TheSkinsFactory | `?skin=mlb` |
-| [New York Yankees](docs/skin-specs/new-york-yankees.md) | 2002 | TheSkinsFactory | `?skin=new-york-yankees` |
-| [Splinter Cell](docs/skin-specs/splinter-cell.md) | 2002 | TheSkinsFactory for Ubisoft and Microsoft | `?skin=splinter-cell` |
-| [Xbox](docs/skin-specs/xbox-official.md) | 2002 | TheSkinsFactory for Microsoft | `?skin=xbox-official` |
-| [DaftPlayer](docs/skin-specs/daft-player.md) | 2003 | Uncredited | `?skin=daft-player` |
-| [Frostbite](docs/skin-specs/frostbite.md) | 2003 | TheSkinsFactory | `?skin=frostbite` |
-| [Need for Speed Underground](docs/skin-specs/nfs-underground.md) | 2003 | TheSkinsFactory for Electronic Arts | `?skin=nfs-underground` |
-| [T3: Skynet Media Player](docs/skin-specs/t3-skynet.md) | 2003 | TheSkinsFactory | `?skin=t3-skynet` |
-| [The Last Samurai](docs/skin-specs/last-samurai.md) | 2003 | TheSkinsFactory for Warner Bros. | `?skin=last-samurai` |
-| [Tomb Raider: The Cradle of Life](docs/skin-specs/tomb-raider-2.md) | 2003 | Petrol Designs for Paramount Pictures | `?skin=tomb-raider-2` |
-| [XBOX Music Mixer](docs/skin-specs/xbox-music-mixer.md) | 2003 | TheSkinsFactory for Microsoft | `?skin=xbox-music-mixer` |
-| [Xbox: Live Remix](docs/skin-specs/xbox-live.md) | 2003 | TheSkinsFactory for Microsoft | `?skin=xbox-live` |
-| [XSN Sports](docs/skin-specs/xsn-sports.md) | 2003 | TheSkinsFactory | `?skin=xsn-sports` |
-| [Alienware Teleport](docs/skin-specs/alienware-teleport.md) | 2004 | TheSkinsFactory for Alienware | `?skin=alienware-teleport` |
-| [Catwoman](docs/skin-specs/catwoman.md) | 2004 | TheSkinsFactory for Warner Bros. | `?skin=catwoman` |
-| [Half-Life 2](docs/skin-specs/half-life-2.md) | 2004 | TheSkinsFactory for Valve | `?skin=half-life-2` |
-| [Halo 2](docs/skin-specs/halo-2.md) | 2004 | TheSkinsFactory for Microsoft and Bungie | `?skin=halo-2` |
-| [NVIDIA Reactor](docs/skin-specs/nvidia-reactor.md) | 2004 | TheSkinsFactory for NVIDIA | `?skin=nvidia-reactor` |
-| [Stargate](docs/skin-specs/stargate.md) | 2004 | Fireball | `?skin=stargate` |
-| [The Lord of the Rings: The Battle for Middle-earth](docs/skin-specs/lotr-bfme.md) | 2004 | TheSkinsFactory for EA Games | `?skin=lotr-bfme` |
-| [Alienware Darkstar](docs/skin-specs/alienware-darkstar.md) | 2005 | TheSkinsFactory for Alienware | `?skin=alienware-darkstar` |
-| [Alienware Invader](docs/skin-specs/alienware-invader.md) | 2005 | TheSkinsFactory for Alienware | `?skin=alienware-invader` |
-| [Batman Begins](docs/skin-specs/batman-begins.md) | 2005 | TheSkinsFactory for Warner Bros. | `?skin=batman-begins` |
-| [Biomechanical](docs/skin-specs/biomechanical.md) | 2005 | KkoNne (DaRkFuSsIoOn) | `?skin=biomechanical` |
-| [NASCAR](docs/skin-specs/nascar.md) | 2005 | TheSkinsFactory for Cisnet | `?skin=nascar` |
-| [S.T.A.L.K.E.R.](docs/skin-specs/stalker.md) | 2005 | TheSkinsFactory for THQ and GSC Game World | `?skin=stalker` |
-| [Star Wars](docs/skin-specs/star-wars.md) | 2005 | TheSkinsFactory for Alienware | `?skin=star-wars` |
-| [World of Warcraft](docs/skin-specs/world-of-warcraft.md) | 2005 | TheSkinsFactory for Blizzard Entertainment | `?skin=world-of-warcraft` |
-| [Alienware Area-51 Superman Edition](docs/skin-specs/alienware-superman.md) | 2006 | TheSkinsFactory for Alienware | `?skin=alienware-superman` |
-| [DaRkFuSsIoOn](docs/skin-specs/darkfussioon.md) | 2006 | DaRkFuSsIoOn | `?skin=darkfussioon` |
-| [Pioneer AVIC-N3](docs/skin-specs/pioneer-avic-n3.md) | 2006 | ChoiceInteractive.com | `?skin=pioneer-avic-n3` |
-| [Transformers](docs/skin-specs/transformers.md) | 2007 | Sean King (reooo.com) | `?skin=transformers` |
-| [WALL-E](docs/skin-specs/wall-e.md) | 2008 | TheSkinsFactory for Disney/Pixar | `?skin=wall-e` |
-| [Allumi-Jam](docs/skin-specs/allumi-jam.md) | 2011 | Walt Fuller | `?skin=allumi-jam` |
-| [Plasma Steel](docs/skin-specs/plasma-steel.md) | 2011 | G.K. a Gamer | `?skin=plasma-steel` |
-| [iPod Shuffle Red](docs/skin-specs/ipod-shuffle-red.md) | 2020 | Mediaworks | `?skin=ipod-shuffle-red` |
+**Original** downloads the skin's `.wmz` as it was distributed, from [`skins-src/`](skins-src/). The archives open in Windows Media Player 7–12 on Windows.
+
+| Skin | Year | Made by | Open | Original |
+| --- | :---: | --- | --- | --- |
+| [Age of Kings](docs/skin-specs/age-of-kings.md) | 2000 | Microsoft | `?skin=age-of-kings` | [.wmz, 132 KB](skins-src/age-of-kings.wmz) |
+| [Cerulean](docs/skin-specs/cerulean.md) | 2000 | Microsoft | `?skin=cerulean` | [.wmz, 212 KB](skins-src/cerulean.wmz) |
+| [Claw](docs/skin-specs/claw.md) | 2000 | Microsoft | `?skin=claw` | [.wmz, 100 KB](skins-src/claw.wmz) |
+| [Headspace](docs/skin-specs/headspace.md) | 2000 | Microsoft | `?skin=headspace` | [.wmz, 236 KB](skins-src/headspace.wmz) |
+| [Main Street](docs/skin-specs/main-street.md) | 2000 | ess-vid of SkinWerkz | `?skin=main-street` | [.wmz, 198 KB](skins-src/main-street.wmz) |
+| [Melvin](docs/skin-specs/melvin.md) | 2000 | Ed Averett, Averett & Associates | `?skin=melvin` | [.wmz, 77 KB](skins-src/melvin.wmz) |
+| [Ocean](docs/skin-specs/ocean.md) | 2000 | Saltmine, LLC | `?skin=ocean` | [.wmz, 294 KB](skins-src/ocean.wmz) |
+| [Robbie](docs/skin-specs/robbie.md) | 2000 | Hypnosis | `?skin=robbie` | [.wmz, 369 KB](skins-src/robbie.wmz) |
+| [Toshiba Satellite](docs/skin-specs/toshiba-satellite.md) | 2000 | Toshiba Corporation (artwork by Keith Comer) | `?skin=toshiba-satellite` | [.wmz, 170 KB](skins-src/toshiba-satellite.wmz) |
+| [Utomjording](docs/skin-specs/utomjording.md) | 2000 | Henrik Löwenadler, HL Design of SkinWerkz | `?skin=utomjording` | [.wmz, 194 KB](skins-src/utomjording.wmz) |
+| [Zen Garden](docs/skin-specs/zen-garden.md) | 2000 | Ed Averett, Averett & Associates | `?skin=zen-garden` | [.wmz, 160 KB](skins-src/zen-garden.wmz) |
+| [Gorillaz](docs/skin-specs/gorillaz.md) | 2001 | EMI Parlophone | `?skin=gorillaz` | [.wmz, 232 KB](skins-src/gorillaz.wmz) |
+| [Plus! Aquarium](docs/skin-specs/aquarium.md) | 2001 | Microsoft | `?skin=aquarium` | [.wmz, 507 KB](skins-src/aquarium.wmz) |
+| [Plus! da Vinci](docs/skin-specs/da-vinci.md) | 2001 | Microsoft | `?skin=da-vinci` | [.wmz, 477 KB](skins-src/da-vinci.wmz) |
+| [Protozoa](docs/skin-specs/protozoa.md) | 2001 | Dan Mauch (Infinil) | `?skin=protozoa` | [.wmz, 186 KB](skins-src/protozoa.wmz) |
+| [Secura](docs/skin-specs/secura.md) | 2001 | Henrik Löwenadler (TheSkinsFactory) for E-monee.com | `?skin=secura` | [.wmz, 800 KB](skins-src/secura.wmz) |
+| [Spider-Man](docs/skin-specs/spider-man.md) | 2001 | Sony Pictures Digital Entertainment Inc. | `?skin=spider-man` | [.wmz, 272 KB](skins-src/spider-man.wmz) |
+| [TDK Digital MixMaster](docs/skin-specs/tdk-mixmaster.md) | 2001 | TheSkinsFactory | `?skin=tdk-mixmaster` | [.wmz, 723 KB](skins-src/tdk-mixmaster.wmz) |
+| [The Unit](docs/skin-specs/the-unit.md) | 2001 | TheSkinsFactory | `?skin=the-unit` | [.wmz, 1.0 MB](skins-src/the-unit.wmz) |
+| [Windows Classic](docs/skin-specs/windows-classic.md) | 2001 | Microsoft | `?skin=windows-classic` | [.wmz, 253 KB](skins-src/windows-classic.wmz) |
+| [Age of Mythology](docs/skin-specs/age-of-mythology.md) | 2002 | TheSkinsFactory for Microsoft Game Studios | `?skin=age-of-mythology` | [.wmz, 1.5 MB](skins-src/age-of-mythology.wmz) |
+| [Back to the Future Trilogy](docs/skin-specs/back-to-the-future.md) | 2002 | TheSkinsFactory for Universal | `?skin=back-to-the-future` | [.wmz, 1.6 MB](skins-src/back-to-the-future.wmz) |
+| [Combat Flight Simulator 3](docs/skin-specs/cfs3.md) | 2002 | TheSkinsFactory for Microsoft Game Studios | `?skin=cfs3` | [.wmz, 1.8 MB](skins-src/cfs3.wmz) |
+| [Elvis](docs/skin-specs/elvis.md) | 2002 | Joe Walker & Jon Munro, Tattoo Media | `?skin=elvis` | [.wmz, 192 KB](skins-src/elvis.wmz) |
+| [Major League Baseball](docs/skin-specs/mlb.md) | 2002 | TheSkinsFactory | `?skin=mlb` | [.wmz, 1.4 MB](skins-src/mlb.wmz) |
+| [New York Yankees](docs/skin-specs/new-york-yankees.md) | 2002 | TheSkinsFactory | `?skin=new-york-yankees` | [.wmz, 1.3 MB](skins-src/new-york-yankees.wmz) |
+| [Splinter Cell](docs/skin-specs/splinter-cell.md) | 2002 | TheSkinsFactory for Ubisoft and Microsoft | `?skin=splinter-cell` | [.wmz, 972 KB](skins-src/splinter-cell.wmz) |
+| [Xbox](docs/skin-specs/xbox-official.md) | 2002 | TheSkinsFactory for Microsoft | `?skin=xbox-official` | [.wmz, 950 KB](skins-src/xbox-official.wmz) |
+| [DaftPlayer](docs/skin-specs/daft-player.md) | 2003 | Uncredited | `?skin=daft-player` | [.wmz, 184 KB](skins-src/daft-player.wmz) |
+| [Frostbite](docs/skin-specs/frostbite.md) | 2003 | TheSkinsFactory | `?skin=frostbite` | [.wmz, 506 KB](skins-src/frostbite.wmz) |
+| [Need for Speed Underground](docs/skin-specs/nfs-underground.md) | 2003 | TheSkinsFactory for Electronic Arts | `?skin=nfs-underground` | [.wmz, 5.0 MB](skins-src/nfs-underground.wmz) |
+| [T3: Skynet Media Player](docs/skin-specs/t3-skynet.md) | 2003 | TheSkinsFactory | `?skin=t3-skynet` | [.wmz, 2.3 MB](skins-src/t3-skynet.wmz) |
+| [The Last Samurai](docs/skin-specs/last-samurai.md) | 2003 | TheSkinsFactory for Warner Bros. | `?skin=last-samurai` | [.wmz, 3.0 MB](skins-src/last-samurai.wmz) |
+| [Tomb Raider: The Cradle of Life](docs/skin-specs/tomb-raider-2.md) | 2003 | Petrol Designs for Paramount Pictures | `?skin=tomb-raider-2` | [.wmz, 933 KB](skins-src/tomb-raider-2.wmz) |
+| [XBOX Music Mixer](docs/skin-specs/xbox-music-mixer.md) | 2003 | TheSkinsFactory for Microsoft | `?skin=xbox-music-mixer` | [.wmz, 1.3 MB](skins-src/xbox-music-mixer.wmz) |
+| [Xbox: Live Remix](docs/skin-specs/xbox-live.md) | 2003 | TheSkinsFactory for Microsoft | `?skin=xbox-live` | [.wmz, 2.6 MB](skins-src/xbox-live.wmz) |
+| [XSN Sports](docs/skin-specs/xsn-sports.md) | 2003 | TheSkinsFactory | `?skin=xsn-sports` | [.wmz, 2.7 MB](skins-src/xsn-sports.wmz) |
+| [Alienware Teleport](docs/skin-specs/alienware-teleport.md) | 2004 | TheSkinsFactory for Alienware | `?skin=alienware-teleport` | [.wmz, 9.3 MB](skins-src/alienware-teleport.wmz) |
+| [Catwoman](docs/skin-specs/catwoman.md) | 2004 | TheSkinsFactory for Warner Bros. | `?skin=catwoman` | [.wmz, 3.9 MB](skins-src/catwoman.wmz) |
+| [Half-Life 2](docs/skin-specs/half-life-2.md) | 2004 | TheSkinsFactory for Valve | `?skin=half-life-2` | [.wmz, 3.2 MB](skins-src/half-life-2.wmz) |
+| [Halo 2](docs/skin-specs/halo-2.md) | 2004 | TheSkinsFactory for Microsoft and Bungie | `?skin=halo-2` | [.wmz, 5.0 MB](skins-src/halo-2.wmz) |
+| [NVIDIA Reactor](docs/skin-specs/nvidia-reactor.md) | 2004 | TheSkinsFactory for NVIDIA | `?skin=nvidia-reactor` | [.wmz, 5.3 MB](skins-src/nvidia-reactor.wmz) |
+| [Stargate](docs/skin-specs/stargate.md) | 2004 | Fireball | `?skin=stargate` | [.wmz, 63 KB](skins-src/stargate.wmz) |
+| [The Lord of the Rings: The Battle for Middle-earth](docs/skin-specs/lotr-bfme.md) | 2004 | TheSkinsFactory for EA Games | `?skin=lotr-bfme` | [.wmz, 4.9 MB](skins-src/lotr-bfme.wmz) |
+| [Alienware Darkstar](docs/skin-specs/alienware-darkstar.md) | 2005 | TheSkinsFactory for Alienware | `?skin=alienware-darkstar` | [.wmz, 9.5 MB](skins-src/alienware-darkstar.wmz) |
+| [Alienware Invader](docs/skin-specs/alienware-invader.md) | 2005 | TheSkinsFactory for Alienware | `?skin=alienware-invader` | [.wmz, 57.7 MB](skins-src/alienware-invader.wmz) |
+| [Batman Begins](docs/skin-specs/batman-begins.md) | 2005 | TheSkinsFactory for Warner Bros. | `?skin=batman-begins` | [.wmz, 13.2 MB](skins-src/batman-begins.wmz) |
+| [Biomechanical](docs/skin-specs/biomechanical.md) | 2005 | KkoNne (DaRkFuSsIoOn) | `?skin=biomechanical` | [.wmz, 2.7 MB](skins-src/biomechanical.wmz) |
+| [NASCAR](docs/skin-specs/nascar.md) | 2005 | TheSkinsFactory for Cisnet | `?skin=nascar` | [.wmz, 5.5 MB](skins-src/nascar.wmz) |
+| [S.T.A.L.K.E.R.](docs/skin-specs/stalker.md) | 2005 | TheSkinsFactory for THQ and GSC Game World | `?skin=stalker` | [.wmz, 3.4 MB](skins-src/stalker.wmz) |
+| [Star Wars](docs/skin-specs/star-wars.md) | 2005 | TheSkinsFactory for Alienware | `?skin=star-wars` | [.wmz, 2.9 MB](skins-src/star-wars.wmz) |
+| [World of Warcraft](docs/skin-specs/world-of-warcraft.md) | 2005 | TheSkinsFactory for Blizzard Entertainment | `?skin=world-of-warcraft` | [.wmz, 3.2 MB](skins-src/world-of-warcraft.wmz) |
+| [Alienware Area-51 Superman Edition](docs/skin-specs/alienware-superman.md) | 2006 | TheSkinsFactory for Alienware | `?skin=alienware-superman` | [.wmz, 827 KB](skins-src/alienware-superman.wmz) |
+| [DaRkFuSsIoOn](docs/skin-specs/darkfussioon.md) | 2006 | DaRkFuSsIoOn | `?skin=darkfussioon` | [.wmz, 19.2 MB](skins-src/darkfussioon.wmz) |
+| [Pioneer AVIC-N3](docs/skin-specs/pioneer-avic-n3.md) | 2006 | ChoiceInteractive.com | `?skin=pioneer-avic-n3` | [.wmz, 1.4 MB](skins-src/pioneer-avic-n3.wmz) |
+| [Transformers](docs/skin-specs/transformers.md) | 2007 | Sean King (reooo.com) | `?skin=transformers` | [.wmz, 3.6 MB](skins-src/transformers.wmz) |
+| [WALL-E](docs/skin-specs/wall-e.md) | 2008 | TheSkinsFactory for Disney/Pixar | `?skin=wall-e` | [.wmz, 1000 KB](skins-src/wall-e.wmz) |
+| [Allumi-Jam](docs/skin-specs/allumi-jam.md) | 2011 | Walt Fuller | `?skin=allumi-jam` | [.wmz, 348 KB](skins-src/allumi-jam.wmz) |
+| [Plasma Steel](docs/skin-specs/plasma-steel.md) | 2011 | G.K. a Gamer | `?skin=plasma-steel` | [.wmz, 205 KB](skins-src/plasma-steel.wmz) |
+| [iPod Shuffle Red](docs/skin-specs/ipod-shuffle-red.md) | 2020 | Mediaworks | `?skin=ipod-shuffle-red` | [.wmz, 60 KB](skins-src/ipod-shuffle-red.wmz) |
 
 </details>
 
@@ -368,14 +370,16 @@ xychart-beta
 │   ├── skins/                    # skins:import, skins:new, the skin list
 │   ├── lib/chrome.mjs            # Headless Chrome for the capture scripts
 │   └── *.mjs                     # library, previews, lite, icons, screenshots
-├── skins-src/<id>/source/        # The original .wms layouts and scripts, for reference
+├── skins-src/
+│   ├── <id>.wmz                  # The original skin archives, as they were distributed
+│   └── <id>/source/              # Their .wms layouts and scripts, unpacked for reference
 └── docs/                         # Architecture, porting guide, research, skin specs, images
 ```
 
 ## Adding a skin
 
 ```bash
-# 1. Add the .wmz to scripts/skins/skins.config.mjs, then import it
+# 1. Put the .wmz in skins-src/, add it to scripts/skins/skins.config.mjs, then import it
 npm run skins:import my-skin
 
 # 2. Scaffold the port: meta, main window, album window, spec outline, registry entry

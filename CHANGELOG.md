@@ -11,6 +11,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - Deployment to GitHub Pages at [player.sidhyatikku.com](https://player.sidhyatikku.com): a workflow that lints, builds and publishes on every push to `main`, and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the one-time DNS and Pages setup.
 
 - An all-skins grid in the README, retaken with `npm run docs:screenshots -- all-skins`.
+- The original `.wmz` archives of all 60 skins (191 MB) are now in the repository (`skins-src/<id>.wmz`), linked from the README's skins table and the skin-specs index.
 - Microsoft Clarity alongside Google Tag Manager (production builds only), with the skin on screen as a tag and every analytics event as a Clarity event.
 - The round buttons (the home screen's arrows, ← ▦ → under a skin) click with Need for Speed Underground's button sound, unless the player is muted.
 - Neighbouring skins are fetched in the background: once a skin is on screen, the next and previous skins' code and images (desktop), and on the home screen the spotlit skin's, so switching feels instant.
@@ -24,10 +25,18 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - On phones and tablets, skins open on their own: the album window and metadata panels start closed instead of covering the skin. One tap opens them, and the choice is remembered.
 - The service worker that serves skin images as pixel-identical WebP and caches them now runs for every visitor, desktop included (it needs HTTPS). Desktop home-screen pictures are WebP too (9 MB → 1.5 MB).
 - The site's address is now `https://player.sidhyatikku.com`.
+- The license names the program and its copyright holder (GPL-3.0's “How to Apply” notice: 2026, Sidhya Tikku).
 - `npm run lint` skips the original skins' scripts (`skins-src/`) and generated files in `public/`.
 
 ### Fixed
 
+- Skin buttons can be pressed by screen readers, switch control and voice control: a click with no pointer behind it used to do nothing, or, in a skin whose buttons are areas of one image (Half-Life 2's), press whichever area was in the middle.
+- Side windows whose original offsets put them over the skin (Half-Life 2's equalizer, Star Wars' playlist, CFS3's playlist…) open beside it instead, unless the user drags them back.
+- Tablets held upright centre the skin instead of leaving the lower half of the screen empty.
+- The home screen's arrow pad sits on a soft backdrop, so the tile behind it no longer shows through on phones.
+- A failed album-details request or skin image is tried once more (the host sometimes fails requests under load), and prefetching makes two requests at a time instead of four.
+- A styled 404 page with a link back to the skins replaces Next.js's default.
+- The hidden list of skin links for screen readers is called "Skin links", so it no longer shares the "All skins" button's name.
 - The home page downloaded every skin's code (41 script chunks, 1.3 MB gzipped) before showing anything. Server-rendered pages now use a metadata-only skin catalog, so the home page loads 9 chunks (556 KB) and each skin's code loads when it opens.
 
 ## 2026-12-02 · Phones and tablets

@@ -13,7 +13,7 @@ export default function Home() {
           {SITE_NAME}: {SITE_TAGLINE}
         </h1>
         <p>{SITE_DESCRIPTION}</p>
-        <nav aria-label="All skins">
+        <nav aria-label="Skin links">
           <ul>
             {SKINS.map((s) => (
               <li key={s.id}>

@@ -91,6 +91,11 @@ export function ImageButton({
         if (pressed) fire()
         setPressed(false)
       }}
+      // A click with no pointer behind it (screen readers, switch and voice control): pointer
+      // clicks already fired on pointer-up.
+      onClick={(e) => {
+        if (e.detail === 0) fire()
+      }}
       onPointerEnter={() => {
         if (!active) return
         setHovered(true)

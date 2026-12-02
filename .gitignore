@@ -44,6 +44,3 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Original skin archives (large). Kept locally for scripts/skins/import-skin.mjs;
-# the extracted sources in skins-src/<id>/source/ are committed.
-skins-src/*.wmz
