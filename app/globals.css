@@ -15,3 +15,18 @@ body {
   color: var(--foreground);
   font-family: Tahoma, Verdana, Segoe UI, sans-serif;
 }
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Keyboard focus on skin controls: a dotted rectangle, as on Windows. */
+.wmp-focus:focus {
+  outline: none;
+}
+.wmp-focus:focus-visible {
+  outline: 1px dotted rgba(255, 255, 255, 0.85);
+  outline-offset: 1px;
+}

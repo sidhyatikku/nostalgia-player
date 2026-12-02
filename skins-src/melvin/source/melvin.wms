@@ -1,0 +1,690 @@
+<!-- 
+Designed by Ed Averett all rights reserved.  Averett&Associates ©2000
+-->
+
+
+<theme 	id="Melvin"
+	author = "Ed Averett"
+	copyright="Averett Associates ©2000">
+
+    <view  width="440" height="336"
+        backgroundColor="none"
+        titleBar="false" resizable="false"
+        scriptFile="melvin.js;res://wmploc.dll/RT_TEXT/#132;"
+        onload="Init();"
+        onClose="OnClose();"
+        
+    >
+ 
+      <player           
+            PlayState_onchange="OnPlayStateChange();"
+            OpenState_onchange="OnOpenStateChange();"
+          
+            >
+        </player>       
+       
+
+  <subview
+         id="base" left="135" top="0"
+        backgroundImage="trial1.gif"
+         transparencyColor="#ff00ff"
+	visible ="true"
+        onclick=""
+         zindex="-1">
+   <button
+        left ="110" top="110"   uptooltip="Playlist"
+        image="pl.gif" 
+        hoverimage="pld.gif"
+        downimage="plh.gif"
+        transparencyColor=""
+        onclick="Move();" 
+        onmouseover="plstmove();"
+        onmouseout ="reset();"  >
+  </button>
+
+ <button
+        left ="72" top="107"  uptooltip="next visualization"
+        image="sk.gif" 
+        hoverimage="skh.gif"
+        downimage="skd.gif"
+        transparencyColor=""
+        onClick="viss.previous();"
+        onmouseover="skmove();"
+        onmouseout ="reset();"  >
+  </button>
+
+<button
+        left ="45" top="110"   uptooltip="Equalizer"
+        image="eq.gif" 
+        hoverimage="eqh.gif"
+        downimage="eqd.gif"
+        transparencyColor=""
+        onclick="Move2();"
+        onmouseover="eqmove();"
+        onmouseout ="reset();"   >
+  </button>
+
+
+<button  id="minimelvin"   uptooltip="minimelvin"
+        left ="56" top="296"
+        image="ar.gif" 
+        hoverimage="arh.gif"
+        downimage="ard.gif"
+        transparencyColor=""
+        onmouseover="minimove();"
+         onmouseout ="reset();"
+         onClick="shrink();"  >
+  </button>
+
+<button
+        left ="108" top="295"   uptooltip="Return to Full mode"
+        image="up1.gif" 
+        hoverimage="up1h.gif"
+        downimage="up1d.gif"
+        transparencyColor="#ff00ff"
+        onmouseover="freak();"
+         onmouseout ="reset();"
+         onClick="view.returnToMediaCenter();"  >
+  </button>
+
+  
+       <text left="30" top="288" width="8"  
+           ToolTip="minimize"
+            fontSize="14" fontStyle="Bold"
+            value="_"
+            hoverforegroundColor="#FF1501"
+            foregroundColor=""            
+            onClick="view.minimize();"
+           onmouseover="freak();"
+           onmouseout ="reset();"
+            ></text>
+       
+       <text left="141" top="297" 
+            ToolTip="Close" 
+            onClick="view.close();"
+            fontSize="10" fontStyle="Bold"
+            value="x"           
+            hoverforegroundColor="#FF1501"
+            foregroundColor=""        
+            onmouseover="freak();"
+            onmouseout ="reset();"
+            ></text>
+      
+       <text left="72" top="80" 
+            upToolTip="Time"
+            fontSize="8" fontStyle="Bold"
+            value="wmpprop:player.controls.currentPositionString"
+            foregroundColor=""
+            justification="left"
+            ></text>
+         
+      <statusText left="72" top="282"  Width="40"
+            backgroundcolor=""
+            foregroundColor="" fontSize="7"
+            justification="left"
+            wordWrap="true"
+            >
+        </statusText>
+     <text uptooltip="" 
+           left="34" top="247" width="108" height="32"
+           fontsize="7" fontstyle=""
+           value="wmpprop:player.currentmedia.name"
+           justification="center"
+           wordWrap="true"
+                           >
+     </text>
+
+     <slider left="33" top="76" toolTip="Volume"
+                transparencyColor="#ff00ff"
+                clippingColor="#ff0000"
+                clippingimage="track.gif"
+                min="0" max="100" borderSize=""
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="track.gif"
+                thumbImage="bar.gif"
+                value="wmpprop:player.settings.volume"
+                value_onchange="player.settings.volume=value;"
+                >
+            </slider>
+
+
+    <slider left="121" top="73" toolTip="seek"
+                transparencyColor="#ff00ff"
+                clippingColor="#ff0000"
+                clippingimage="track2.gif"
+                min="0"  
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="track2.gif"
+                thumbImage="bar.gif"
+                max="wmpprop:player.currentmedia.duration"
+                value="wmpprop:player.controls.currentposition"
+                onDragEnd="player.controls.currentposition=value;"
+               
+                >
+            </slider>
+        
+   <subview id="look" left="12" top="132"  width="148" height="116" zindex="-2"
+         backgroundColor="white" >
+        <effects id="viss"  zindex="-2"
+                left="0" top="0"   width="148" height="116"
+                visible="true" 
+                onClick="viss.next();"               
+                >
+            </effects>
+       
+       <video id="vidd" visible="false"  enabled="false"
+                left="12" top="12" width="124" height="92"
+                backgroundColor="none"
+                onVideoStart="vidIsRunning=true;SetVisibility(vid);"
+                onVideoEnd="vidIsRunning=false;"
+                >
+       </video>
+
+  </subview>
+
+
+
+ </subview>  
+
+<subview
+         id="rightllo" left="272" top="66"  
+        backgroundImage="rightlo.gif"
+	transparencyColor="#ff00ff"
+	visible ="true"
+         zindex="1">
+
+        <stopbutton left="61" top="95"           
+                 image="stop.gif"
+                 hoverImage="stoph.gif"
+                 downImage="stopd.gif" 
+                 transparencyColor="" 
+                 enabled="true"
+                 onmouseover="stmove();"
+                 onmouseout ="reset();"          
+                 >
+               </stopbutton>
+        <nextbutton left="38" top="68"         
+                 image="next.gif"
+                 hoverImage="nexth.gif"
+                 downImage="nextd.gif"
+                 transparencyColor=""
+                 onmouseover="stmove();"
+                 onmouseout ="reset();"             
+                 >
+              </nextbutton>
+
+ </subview> 
+
+<subview
+         id="righthi" left="273" top="78"
+        backgroundImage="righthi.gif"
+	transparencyColor="#ff00ff"
+	visible ="false"
+         zindex="1">
+    
+       
+             <text left="144" top="20" 
+                ToolTip="Close"
+                fontSize="10" fontStyle="Bold"
+                value="x"
+                onClick="Move();"
+                hoverforegroundColor="#ffff00"
+                foregroundColor=""
+                onmouseover="rhimove();"
+                onmouseout ="reset();"   
+                ></text>   
+          
+
+             
+     <stopbutton left="98" top="15"           
+               image="stop.gif"
+               hoverImage="stoph.gif"
+               downImage="stopd.gif" 
+               transparencyColor="" 
+               enabled="true"
+               onmouseover="rhimove();"
+               onmouseout ="reset();"          
+               >
+            </stopbutton>
+     <nextbutton left="68" top="15"         
+              image="next.gif"
+              hoverImage="nexth.gif"
+              downImage="nextd.gif"
+              transparencyColor=""
+              onmouseover="nxhimove();"
+              onmouseout ="reset();"             
+              >
+           </nextbutton>
+  
+
+   <subview id="pltr" left="36" top="36" width="124" height="138"
+         backgroundcolor="black"  enabled="false"
+        visible="false"
+          >
+     
+       <playlist id="plst" visible="true" 
+                left="2" top="0" width="120" height="136"
+                transparencyColor="#FF00ff"
+                backgroundColor="#4848a4"
+                foregroundColor=""
+                columnsVisible="false"
+                columns="name=Name;"
+                dropDownVisible="true"
+                playlistItemsVisible="true"
+                onclick="plhimove();"
+               onmouseout ="reset();"                 
+                >
+             </playlist>
+
+    </subview>
+ 
+  
+ </subview>
+
+
+<subview
+         id="leftlo" left="65" top="66"  
+        backgroundImage="leftlo.gif"
+	transparencyColor="#ff00ff"
+	visible ="true"
+         zindex="1">
+     
+     <playbutton id="Playb" left="30" top="95"
+            tabStop="wmpenable:player.controls.play"
+            image="play.gif"
+            hoverImage="playh.gif"
+            downImage="playd.gif"
+            transparencyColor=""
+            onmouseover="plmove();"
+            onmouseout ="reset();"          
+	    >
+        </playbutton>
+      
+      <pausebutton left="30" top="95" zIndex="2"
+            visible="wmpenabled:player.controls.pause"
+            image="pause.gif"
+            hoverImage="pauseh.gif"
+            downImage="paused.gif"
+            transparencyColor=""
+            onmouseover="plmove();"
+            onmouseout ="reset();"               
+            >
+        </pausebutton>
+
+      <prevbutton left="48" top="69"	    
+            image="back.gif"
+            hoverImage="backh.gif"
+            downImage="backd.gif" 
+             transparencyColor="" 
+            onmouseover="plmove();"
+            onmouseout ="reset();"          
+            >
+        </prevbutton>
+
+ </subview> 
+
+<subview
+         id="lefthi" left="0" top="78"
+        backgroundImage="lefthi.gif"
+	transparencyColor="#ff00ff"
+	visible ="false"
+         zindex="1">
+        
+        <text left="18" top="21" 
+                ToolTip="Close"
+                fontSize="10" fontStyle="Bold"
+                value="x"
+                onClick="Move2();"
+                hoverforegroundColor="#ffff00"
+                foregroundColor=""
+                onmouseover="lhimove();"
+                onmouseout ="reset();"
+                ></text>   
+
+        <playbutton id="P2" left="90" top="15"
+            tabStop="wmpenable:player.controls.play"
+            image="play.gif"
+            hoverImage="playh.gif"
+            downImage="playd.gif"
+            transparencyColor=""
+            onmouseover="lhimoves();"
+            onmouseout ="reset();"                
+	   >
+        </playbutton>
+      
+      <pausebutton id="ps2" left="90" top="15" zIndex="2"
+            visible="wmpenabled:player.controls.pause"
+            image="pause.gif"
+            hoverImage="pauseh.gif"
+            downImage="paused.gif"
+            transparencyColor=""
+            onmouseover="lhimoves();"
+            onmouseout ="reset();"               
+            >
+        </pausebutton>
+
+     <prevbutton left="60" top="15"	    
+            image="back.gif"
+            hoverImage="backh.gif"
+            downImage="backd.gif" 
+            transparencyColor="" 
+            onmouseover="lhimove();"
+            onmouseout ="reset();"          
+            >
+        </prevbutton>
+        
+    
+
+      
+
+   <subview id="eqtr" left="10" top="36" width="124" height="138" zindex="-2"
+         backgroundcolor="#000000"  visible="false" enabled="false"
+       >
+           
+                         
+    </subview>
+   
+        <subview  id="eqtrs" left="12" top="38" width="120" height="134" zindex="4"
+                  backgroundcolor="#4848a8"  visible="false" enabled="false">
+
+             <equalizerSettings id="eq" enable="true">
+                </equalizerSettings>  
+         
+            <slider id="treble" toolTip="Treble"
+                    left="10"  top="72"
+                    min="-14" max="14" borderSize="2"
+                    backgroundImage="eqbac.gif"
+                    thumbImage="eqlb.gif"
+                    thumbHoverImage="eqlbh.gif"
+                    thumbDownImage="eqlbd.gif"
+                    transparencyColor="#FF00FF"
+                    value="wmpprop:eq.gainLevel1"
+                    value_onchange="AdjustAudio();"
+                    onmouseover="resmove();"
+                    onmouseout ="reset();"  
+                    >
+                </slider>
+
+             <text  left="0" top="60"   width="120" justification="center"
+                 fontSize="7" fontStyle="bold"
+                 value="Treble"
+                 hoverforegroundColor=""
+                 foregroundColor=""
+                 onmouseover="resmove();"
+                 onmouseout ="reset();"  
+                 ></text> 
+              
+            
+            <slider id="balance" toolTip="Balance"
+                    left="10"
+                    top="20"
+                    min="-100" max="100" borderSize="2"
+                     backgroundImage="eqbac.gif"
+                    thumbImage="eqlb.gif"
+                    thumbHoverImage="eqlbh.gif"
+                    thumbDownImage="eqlbd.gif"
+                    transparencyColor="#FF00FF"
+                    value="wmpprop:player.settings.balance"
+                    value_onchange="player.settings.balance=value;"
+                    onmouseover="resmove();"
+                    onmouseout ="reset();"  
+                    >
+                </slider>
+             <text  left="0" top="8"  width="120" justification="center"
+                 fontSize="7" fontStyle="bold"
+                 value="Balance"
+                 hoverforegroundColor=""
+                 foregroundColor=""
+                 onmouseover="resmove();"
+                 onmouseout ="reset();"  
+                 ></text> 
+
+             <slider id="bass" toolTip="Bass" 
+                    left="10" top="46"
+                    min="-14" max="14" borderSize="10"
+                    backgroundImage="eqbac.gif"
+                    thumbImage="eqlb.gif"
+                    thumbHoverImage="eqlbh.gif"
+                    thumbDownImage="eqlbd.gif"
+                    transparencyColor="#FF00FF"
+                    value="wmpprop:eq.gainLevel10"
+                    value_onchange="AdjustAudio();"
+                    onmouseover="resmove();"
+                    onmouseout ="reset();"  
+                     >
+                </slider>
+
+              <text  left="0" top="34"  width="120" justification="center"
+                 fontSize="7" fontStyle="bold"
+                 value="Bass"
+                 hoverforegroundColor=""
+                 foregroundColor=""
+                 onmouseover="resmove();"
+                 onmouseout ="reset();"  
+                 ></text> 
+                    
+            <text  left="0" top="114"   width="120" justification="center"
+                 ToolTip="reset"
+                 fontSize="7" fontStyle="UNDERLINE, bold"
+                 value="RESET"
+                 hoverforegroundColor="#ffff00"
+                 foregroundColor=""
+                 onClick="eq.reset();"
+                 onmouseover="resmove();"
+                 onmouseout ="reset();"  
+                 ></text> 
+
+             <slider id="Volume2" toolTip="Volume"
+                    left="10"  top="98"
+                    min="0" max="100" borderSize="2"
+                    backgroundImage="eqbac.gif"
+                    thumbImage="eqlb.gif"
+                    thumbHoverImage="eqlbh.gif"
+                    thumbDownImage="eqlbd.gif"
+                    transparencyColor="#FF00FF"
+                    value="wmpprop:player.settings.volume"
+                    value_onchange="player.settings.volume=value;"
+                    onmouseover="resmove();"
+                    onmouseout ="reset();"  
+                    >
+                </slider>
+             <text  left="0" top="86"  width="120" justification="center"
+                 fontSize="7" fontStyle="bold"
+                 value="Volume"
+                 hoverforegroundColor=""
+                 foregroundColor=""
+                 onmouseover="resmove();"
+                 onmouseout ="reset();"  
+                 ></text> 
+             
+
+          </subview>
+       
+
+ </subview>
+
+
+
+
+   <subview  id="righteye" left="234" top="12" zindex="1"
+                backgroundimage="righteye.gif"    
+                transparencyColor="#ff00ff" visible="true">
+       
+         <button id="reye" left="6" top="9" 
+             image="reye.gif"
+             transparencyColor="#ff00ff">
+        </button>
+           <subview id="x" left="0" top="0" zindex="2"
+              backgroundimage="clip.gif"
+              transparencyColor="#ff0000"
+              clippingcolor="#ff00ff" visible="true">
+    
+                <button id="eyelid" left="1" top="-28" 
+                    image="eyelid.gif"
+                    transparencyColor="#ff00ff"
+                    onendmove="eyelid.moveto(1,-28,1000)">
+                </button>
+                 
+               
+                 <button id="eyeclose1" left="1" top="-28" 
+                      image="eyelid.gif"
+                      transparencyColor="#ff00ff"
+                       >
+                     </button>
+       
+       </subview>
+
+  </subview>           
+
+
+   <subview id="lefteye"  left="189" top="12" zindex="1"   
+              backgroundimage="lefteye.gif"  visible="true"
+              transparencyColor="#ff00ff">
+
+           <button id="leye" left="6" top="9"
+             image="leye.gif"
+             transparencyColor="#ff00ff"
+             >
+           </button>
+                     
+                     <subview id="y" left="0" top="0" zindex="2"  visible="true"
+                            backgroundimage="clip.gif"
+                            transparencyColor="#ff0000"
+                            clippingcolor="#ff00ff">
+         
+                         <button id="eyelid2" left="1" top="-28" 
+                           image="eyelid.gif"
+                           transparencyColor="#ff00ff"
+                           onendmove="eyelid2.moveto(1,-28,1000)">
+                            </button>
+                        
+                         <button id="eyeclose2" left="1" top="-28" 
+                           image="eyelid.gif"
+                           transparencyColor="#ff00ff"
+                           >
+                            </button>
+       
+                       </subview>
+
+   
+</subview>
+<subview  id="little" visible="false"  left="163" top="0" 
+         backgroundImage="little3.gif" 
+          transparencyColor="#ff00ff">
+   
+    <subview id="lw"  left="46" top="6"  width ="7" height="9"
+             backgroundcolor="" visible="false">
+              
+            <button id="lleye" left="1" top="2"
+                     image="lleye.gif"
+                      transparencyColor="#ff00ff" >
+             </button>
+
+    </subview>
+      
+
+    <subview  id="rw" left="65" top="6"  width ="7" height="9"
+             backgroundcolor="none" visible="false">
+              
+            <button id="rleye" left="1" top="2" 
+                     image="lleye.gif"
+                      transparencyColor="#ff00ff" >
+             </button>
+
+    </subview>
+
+
+      <text left="10" top="48"  width="7"
+          value="_"  fontSize="13" fontStyle="bold "
+           ToolTip="Minimize"
+            onClick="view.minimize();"
+             hoverforegroundColor="#ffff00"
+             onmouseover="lmini();"
+             onmouseout ="resetl();">
+           </text> 
+ 
+     <text left="102" top="58"
+          value="x"  fontSize="8" fontStyle="Bold"
+          ToolTip="Close"   
+           onClick="view.close();"
+            hoverforegroundColor="#ffff00"
+            onmouseover="lclose();"
+            onmouseout ="resetl();">
+           </text> 
+
+
+                <stopbutton id="stl" left="62" top="47"           
+                 image="stoph.gif"
+                 hoverImage="stop.gif"
+                 downImage="stopd.gif" 
+                 transparencyColor="" 
+                 enabled="true"    
+                 onmouseover="downr();"
+                 onmouseout ="resetl();"   
+                 >
+               </stopbutton>
+        <nextbutton id="fl" left="62" top="72" 
+                       
+                 image="flh.gif"
+                 hoverImage="fl.gif"
+                 downImage="fld.gif"
+                 transparencyColor=""
+                 onmouseover="downr();"
+                 onmouseout ="resetl();"           
+                 >
+              </nextbutton>
+
+      
+       <prevbutton id="llprev" left="40" top="72"	    
+            image="blh.gif"
+            hoverImage="bl.gif"
+            downImage="bld.gif" 
+             transparencyColor="" 
+            onmouseover="downl();"
+            onmouseout ="resetl();"
+                    
+            >
+        </prevbutton>    
+     <playbutton id="Pll" left="40" top="47"
+         
+            tabStop="wmpenable:player.controls.play"
+            image="playlh.gif"
+            hoverImage="playl.gif"
+            downImage="playld.gif"
+            transparencyColor=""
+            onmouseover="downl();"
+            onmouseout ="resetl();"         
+	    >
+        </playbutton>
+      
+      <pausebutton  id="pasel" left="40" top="47" zIndex="2"
+            visible="wmpenabled:player.controls.pause"
+            image="pausehl.gif"
+            hoverImage="pausel.gif"
+            downImage="pausedl.gif"
+        
+            transparencyColor="#4848a8"
+            onmouseover="downl();"
+            onmouseout ="resetl();"               
+            >
+        </pausebutton>
+      
+       <button   uptooltip="melvin"
+        left ="52" top="90"
+        image="artl.gif" 
+        hoverimage="artlh.gif"
+        downimage="art.gif"
+        transparencyColor=""
+        onmouseover="crossem();"
+         onmouseout ="resetl();"
+         onClick="shrink();"  >
+     
+  </button>
+
+</subview>
+
+
+</view>
+</theme>

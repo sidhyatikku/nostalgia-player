@@ -1,0 +1,325 @@
+<THEME
+	Title="TombRaider"
+	author="Petrol Designs"
+	copyright="(c) 2003 Paramount Pictures - All Rights Reserved"
+
+	>
+	<VIEW  
+		backgroundimage="mainwindow.bmp"
+		clippingcolor="#ff0000"
+		titleBar="false" resizable="false"
+		
+		onload="JScript:skin_init();UpdateMetadata();" onClose="JScript:skin_exit();"
+		width="543" height="551"
+		>
+		<player        
+				OpenState_onchange="UpdateMetadata();"
+				PlayState_onchange="UpdateMetadata();">
+        	</player>
+        	
+        	<CURRENTPOSITIONTEXT id="timer"  zindex="0" tabstop="false" left="109" top="205"  fontFace="Arial Bold" fontSize="12"  fontSmoothing="true" foregroundColor="#FFFF00"/>
+        	
+
+        	
+        	
+        	<subview left="73" top="74" visible="wmpenabled:player.controls.pause" backgroundimage="Orb.gif" transparencyColor="#ff0000">
+        	
+        	</subview>
+        	
+         	<subview width="271" height="176">
+        	<text id="metadata" visible="true" zindex="100"
+				    left="84" top="157" width="170"
+				    foregroundColor="#000000"
+				    fontSize="12" fontFace="Arial Bold"
+				    justification="center"
+				    scrollingDelay="8"
+				    scrollingAmount="1"
+				    tooltip=""
+				    >
+        	</text>
+        	</subview>       	
+        	
+        	<button left="116" top="109" transparencycolor="#ff0000" hoverimage="logohov.bmp" onClick = "JScript: player.launchURL ('http://www.tombraidermovie.com/');"></button>
+        	
+        	<buttongroup
+			MAPPINGIMAGE="map.bmp"
+			DOWNIMAGE="down.bmp"
+			zindex="1">
+
+			<BUTTONELEMENT
+			upToolTip="Play"
+			onClick="JScript: player.controls.play()"  
+			mappingColor= "#ff7e00"/>
+
+			<BUTTONELEMENT
+			upToolTip="Pause"
+			onClick="JScript: player.controls.pause()"  
+			mappingColor= "#e4ff00"/>
+
+			<BUTTONELEMENT
+			upToolTip="Next"
+			onClick="JScript: player.controls.next();"
+			mappingColor= "#48ff00"/>
+
+			<BUTTONELEMENT
+			upToolTip="Prev"
+			onClick="JScript: player.controls.previous();"
+			mappingColor= "#ff0000"/>
+
+			<BUTTONELEMENT
+			upToolTip="Stop"
+			onClick="JScript: player.controls.stop();"
+			mappingColor= "#ff3c00"/>
+
+			<BUTTONELEMENT
+			upToolTip="Minimize"
+			onClick="view.minimize();"
+			mappingColor= "#0006ff"/>
+
+			<BUTTONELEMENT
+			upToolTip="Close"
+			onClick="JScript: view.close();"
+			mappingColor= "#0072ff"/>
+
+			<BUTTONELEMENT
+			upToolTip="Return to Full Mode"
+			onClick="view.returnToMediaCenter();"
+			mappingColor= "#0048ff"/>
+
+			<BUTTONELEMENT
+			upToolTip="Equalizer"
+			onClick="JScript: theme.openView('viewEQ');"
+			mappingColor= "#00ffd8"/>
+
+			<BUTTONELEMENT
+			upToolTip="Weblinks"
+			onClick="JScript: theme.openView('links');"
+			mappingColor= "#7e00ff"/>
+
+			<BUTTONELEMENT
+			upToolTip="Visualizer"
+			onClick="JScript: theme.openView('viewEffects');"
+			mappingColor= "#ff00c6"/>			
+
+			<BUTTONELEMENT
+			upToolTip="Playlist"
+			onClick="JScript: theme.openView('viewPL');"
+			mappingColor= "#00d8ff"/>
+
+
+			<BUTTONELEMENT
+			upToolTip="Repeat Song"
+			onClick="JScript: ShowGallery();"
+			mappingColor= "#de00ff"/>
+
+			<BUTTONELEMENT
+			upToolTip="Open File"
+			onClick="JScript:openFile();"  
+			mappingColor= "#00ff5a"/>
+				
+		</buttongroup>	
+			
+		<CUSTOMSLIDER
+			id="dialvol" left="18" top="196" min="0" max="100"
+			image="volumeComp.bmp" positionImage="volumemap.bmp" 	
+			value= "wmpprop:player.settings.volume"
+			value_onchange="player.settings.volume=value" 
+			transparencycolor="#ff0000"
+			tootip="Volume"/>		
+	
+		<CUSTOMSLIDER
+			id="seek" left="213" top="248" min="0" max="100"
+			image="seekcomp.bmp" positionImage="seekmap.bmp" 	
+			max="wmpprop:player.currentmedia.duration"
+			value="wmpprop:player.Controls.currentPosition"
+			onDragEnd="player.controls.currentposition=value;"
+			transparencycolor="#ff0000"
+			tootip="Seek"/>
+		
+        	
+        	<video visible="false" enabled="true" onvideostart="JScript:theme.openView('viewVid');"/>	
+	</VIEW>
+	
+	
+	<view id="viewPL" width="325" height="296" minWidth="309" minHeight="174" resizAble="true" titleBar="false" backgroundColor="none" 
+		onLoad="loadPlPrefs();" onClose="savePlPrefs();">
+
+		<subview zIndex="5" left="0" top="0" backgroundImage="f_top_left.png" transparencyColor="#ff0000" />
+		<subview zIndex="4" left="0" top="138" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+		<subview zIndex="5" left="0" top="jscript:view.height-140" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff0000" />
+		<subview zIndex="4" left="112" top="jscript:view.height-49" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+		<subview zIndex="5" left="jscript:view.width-155" top="jscript:view.height-140" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff0000" />
+		<subview zIndex="4" left="jscript:view.width-41" top="131" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+		<subview zIndex="5" left="jscript:view.width-152" top="0" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff0000" />
+		<subview zIndex="4" left="154" top="0" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+
+		<subview zIndex="20" left="jscript:view.width-42" top="2" horizontalAlignment="right" backgroundImage="closebuttonreg.gif" transparencyColor="#ff0000"  >
+			<button left="0" top="0" image="closebuttonreg.gif" downimage="closebutton.gif" hoverimage="closebuttonhov.gif" downImage="closebutton.gif" onClick="theme.savePreference( 'plViewer', 'false');view.close();" upToolTip="Close" transparencyColor="#ff0000"  />
+		</subview>
+
+		<subview zIndex="20" left="jscript:view.width-30" top="jscript:view.height-29" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resizer.png" transparencyColor="#ff0000" >
+			<button left="0" top="0" image="f_resizer.png" onMouseDown="view.size( 'bottomright' );" cursor="resize.cur" transparencyColor="#ff0000" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);"/>
+		</subview>
+
+			<subview id="plcenterBox" zIndex="20" left="34" top="39" backgroundColor="#000000" width="jscript:view.width-67" height="jscript:view.height-84" verticalAlignment="stretch" horizontalAlignment="stretch">
+					<playlist zIndex="-10" id="plFrame" width="jscript:plcenterBox.width-3" height="jscript:plcenterBox.height"
+					backgroundColor="#000000" foregroundcolor="#ffe988" itemPlayingColor="#ffffff" itemPlayingBackgroundColor="#461919" 
+					disabledItemColor="#000000" columns="name=Name;artist=Artist;album=Album;duration=Time;" playlistItemsVisible="true" dropDownVisible="true" 
+					horizontalAlignment="stretch" verticalAlignment="stretch" allowItemEditing="true" columnsVisible="true" allowColumnSorting="true" 
+					editbuttonsvisible="false" movebuttonsvisible="false" checkboxesVisible="false"/>
+			</subview>
+	</view>
+	
+		
+		<view id="viewVid" width="325" height="296" minWidth="309" minHeight="274" resizAble="true" titleBar="false" backgroundColor="none" 
+			onLoad="loadVidPrefs();" onClose="saveVidPrefs();">
+			<player OpenState_onchange="checkVideoPlayerState();" PlayState_onchange="checkVideoPlayerState();" />
+	
+			<subview zIndex="5" left="0" top="0" backgroundImage="f_top_left.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="0" top="138" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="0" top="jscript:view.height-140" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="112" top="jscript:view.height-49" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="jscript:view.width-155" top="jscript:view.height-140" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="jscript:view.width-41" top="131" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="jscript:view.width-152" top="0" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="154" top="0" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			
+			
+			<subview zIndex="20" left="jscript:view.width-42" top="2" horizontalAlignment="right" backgroundImage="closebuttonreg.gif" transparencyColor="#ff0000"  >
+				<button left="0" top="0" hoverimage="closebuttonhov.gif" image="closebuttonreg.gif" downimage="closebutton.gif" onClick="theme.savePreference('videoViewer', 'false');view.close();closevid()" upToolTip="Close" transparencyColor="#ff0000"  />
+			</subview>
+	
+			<subview zIndex="20" left="jscript:view.width-30" top="jscript:view.height-29" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resizer.png" transparencyColor="#ff0000" >
+				<button left="0" top="0" image="f_resizer.png" onMouseDown="view.size( 'bottomright' );" cursor="resize.cur" transparencyColor="#ff0000" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);"/>
+			</subview>
+	
+			<subview id="vcenterBox" zIndex="20" left="31" top="38" backgroundColor="#000000" width="jscript:view.width-64" height="jscript:view.height-85" verticalAlignment="stretch" horizontalAlignment="stretch">
+				<video zIndex="10" top="0" id="vidFrame" width="jscript:vcenterBox.width-3" height="jscript:vcenterBox.height" horizontalAlignment="stretch" verticalAlignment="stretch" 
+				onvideostart="checkVideoPlayerState(1);" backgroundColor="#000000" onvideoend="checkVideoPlayerState(0);" fullScreen="true" maintainAspectRatio="true" stretchToFit="true" shrinkToFit="true" 
+				tabStop="true"/>
+				
+			</subview>
+			
+			
+	</view>
+	
+		<view id="viewEffects" width="325" height="296" minWidth="309" minHeight="174" resizAble="true" titleBar="false" backgroundColor="none" 
+			onLoad="loadVisPrefs();" onClose="saveVisPrefs();">
+			
+			<subview zIndex="5" left="0" top="0" backgroundImage="f_top_left.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="0" top="138" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="0" top="jscript:view.height-140" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="112" top="jscript:view.height-49" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="jscript:view.width-155" top="jscript:view.height-140" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="jscript:view.width-41" top="131" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			<subview zIndex="5" left="jscript:view.width-152" top="0" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff0000" />
+			<subview zIndex="4" left="154" top="0" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" transparencyColor="#ff0000"/>
+			
+			
+			<subview zIndex="20" left="jscript:view.width-42" top="2" horizontalAlignment="right" backgroundImage="closebuttonreg.gif" transparencyColor="#ff0000"  >
+				<button left="0" top="0" hoverimage="closebuttonhov.gif" image="closebuttonreg.gif" downimage="closebutton.gif" onClick="theme.savePreference('visViewer', 'false');saveVisPrefs();view.close();" upToolTip="Close" transparencyColor="#ff0000"  />
+			</subview>
+	
+			<subview zIndex="20" left="jscript:view.width-30" top="jscript:view.height-29" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resizer.png" transparencyColor="#ff0000" >
+				<button left="0" top="0" image="f_resizer.png" onMouseDown="view.size( 'bottomright' );" cursor="resize.cur" transparencyColor="#ff0000" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);"/>
+			</subview>
+	
+			<subview id="viscenterBox" zIndex="20" left="31" top="38" backgroundColor="#000000" width="jscript:view.width-64" height="jscript:view.height-85" verticalAlignment="stretch" horizontalAlignment="stretch">
+				<effects zIndex="10" top="0" id="visFrame" width="jscript:viscenterBox.width-3" height="jscript:viscenterBox.height" horizontalAlignment="stretch" verticalAlignment="stretch" 
+				 backgroundColor="#000000" stretchToFit="true" shrinkToFit="true" 
+				tabStop="true"/>
+				
+			</subview>
+			
+			
+	</view>
+	
+	<VIEW id="viewEQ" backgroundimage="eq.bmp" titlebar="false" clippingcolor="#ff0000"
+			onLoad="theme.savePreference('EQViewer', 'true');">
+			<subview zIndex="20" left="354" top="12" backgroundImage="closebutton.gif" transparencyColor="#ff0000"  >
+			<button left="0" top="0" hoverimage="closebuttonhov.gif" image="closebuttonreg.gif" downimage="closebutton.gif" onClick="theme.savePreference('EQViewer', 'false');view.close()" upToolTip="Close" transparencyColor="#ff0000"  />
+			</subview>
+			
+			<subview width="250" height="200" left="6" top="15">
+			<EQUALIZERSETTINGS id="eq"/>
+			<slider tabStop="false" id="eq1" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="62" top="45"  borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel1" onPositionChange="JScript: setEqBand(1,eq1.value)" />
+			<slider tabStop="false" id="eq2" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="80" top="45"  borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel2" onPositionChange="JScript: setEqBand(2,eq2.value)" />
+			<slider tabStop="false" id="eq3" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="96" top="45"  borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel3" onPositionChange="JScript: setEqBand(3,eq3.value)" />
+			<slider tabStop="false" id="eq4" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="112" top="45"  borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel4" onPositionChange="JScript: setEqBand(4,eq4.value)" />
+			<slider tabStop="false" id="eq5" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="128" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel5" onPositionChange="JScript: setEqBand(5,eq5.value)" />
+			<slider tabStop="false" id="eq6" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="144" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel6" onPositionChange="JScript: setEqBand(6,eq6.value)" />
+			<slider tabStop="false" id="eq7" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="162" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel7" onPositionChange="JScript: setEqBand(7,eq7.value)" />
+			<slider tabStop="false" id="eq8"  transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="178" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel8" onPositionChange="JScript: setEqBand(8,eq8.value)" />
+			<slider tabStop="false" id="eq9"  transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="195" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel9" onPositionChange="JScript: setEqBand(9,eq9.value)" />
+			<slider tabStop="false" id="eq10" transparencyColor="#ff0000" direction="vertical" min="-20" max="20" left="211" top="45" borderSize="10" foregroundImage="eqbarfull.bmp" thumbImage="thumb.bmp" slide="false" value="wmpprop:eq.gainLevel10" onPositionChange="JScript: setEqBand(10,eq10.value)" />	
+			</subview>
+			
+			<balanceSlider id="balance" 
+				left="264"
+				top="107"
+				width="103" 
+				height="20"
+				borderSize="4"
+				thumbImage="thumb2.bmp"
+				transparencyColor="#FF0000"
+				useForegroundProgress="false">
+			</balanceSlider>
+			
+			<buttongroup 
+				mappingimage="eqmap.bmp"
+				hoverimage="eqhov.bmp"
+				downimage="eqdown.bmp"
+				>
+				<BUTTONELEMENT
+				upToolTip="Previous Equalizer Preset"
+				onClick="JScript: setEqPreset(0)"  
+				mappingColor= "#ff0000"/>
+
+				<BUTTONELEMENT
+				upToolTip="Next Equalizer Preset"
+				onClick="JScript: setEqPreset(1)"  
+				mappingColor= "#F6FF00"/>
+				
+				<buttonelement mappingColor="#ffcc00" 
+				onClick="eq.enhancedAudio = !eq.enhancedAudio" 
+				sticky="true" down="wmpprop:eq.enhancedAudio" 
+				upToolTip="Turn On SRS WOW Effects" 
+				downToolTIp="Turn Off SRS WOW Effects" />
+				
+				<BUTTONELEMENT
+				upToolTip="Reset Equalizer"
+				onClick="eq.reset();player.settings.balance=0"  
+				mappingColor= "#002AFF"/>
+			</buttongroup>
+			<text id="pretitle" tabStop="false" left="116" top="172" width="73" height="12" fontFace="Arial bold" fontSize="8" fontSmoothing="true" justification="center" foregroundColor="#7C7C7C" value="wmpprop:eq.currentPresetTitle" />
+			<slider id="truBass" left="263" top="69" width="106" height="14" thumbImage="thumb.bmp" foregroundImage="eqbarfull2.bmp" slide="false" borderSize="4" direction="horizontal" toolTip="TruBass" min="0" max="100" onPositionChange="jscript:eq.truBassLevel=value" value="wmpprop:eq.truBassLevel" enabled="wmpprop:eq.enhancedAudio" />
+			<slider id="wowEffect" left="263" top="37" width="106" height="14" thumbImage="thumb.bmp" foregroundImage="eqbarfull2.bmp" slide="false" borderSize="4" direction="horizontal" toolTip="WOW Effect" min="0" max="100" onPositionChange="jscript:eq.wowLevel=value" value="wmpprop:eq.wowLevel" enabled="wmpprop:eq.enhancedAudio" />
+
+			
+	</VIEW>
+	
+	<VIEW id="links" backgroundimage="links.bmp" titlebar="false" clippingcolor="#ff0000"
+			onLoad="theme.savePreference('webViewer', 'true');">
+			<subview zIndex="20" left="330" top="2" backgroundImage="closebutton.gif" transparencyColor="#ff0000"  >
+						<button left="0" top="0" hoverimage="closebuttonhov.gif" image="closebuttonreg.gif" downimage="closebutton.gif" onClick="theme.savePreference('WebViewer', 'false');view.close()" upToolTip="Close" transparencyColor="#ff0000"  />
+			</subview>
+			
+			<TEXT zindex="0" tabstop="false" left="199" top="117" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#000000" value="Official Website" onClick = "JScript: player.launchURL ('http://www.tombraidermovie.com/');"/>
+			<TEXT zindex="0" tabstop="false" left="199" top="131" height="14" fontFace="Arial Bold" fontSize="10" fontSmoothing="true" foregroundColor="#000000" value="Showtimes"/>
+			<TEXT zindex="0" tabstop="false" left="199" top="146" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#000000" value="MSN Music" onClick = "JScript: player.launchURL ('http://entertainment.msn.com/netcal/?netcal=101');"/>
+			<TEXT zindex="0" tabstop="false" left="199" top="160" height="14" fontFace="Arial Bold" fontSize="10" fontSmoothing="true" foregroundColor="#000000" value="Windows Media Player" onClick = "JScript: player.launchURL ('http://go.microsoft.com/fwlink/?LinkId=17562');"/>
+			<TEXT zindex="0" tabstop="false" left="294" top="174" height="14" fontFace="Arial Bold" fontSize="10" fontSmoothing="true" foregroundColor="#000000" value="9 Series" onClick = "JScript: player.launchURL ('http://go.microsoft.com/fwlink/?LinkId=17562');"/>
+
+			
+			<TEXT zindex="0" tabstop="false" left="198" top="116" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="Official Website" onClick = "JScript: player.launchURL ('http://www.tombraidermovie.com/');"/>
+			<TEXT zindex="0" tabstop="false" left="198" top="130" height="14" fontFace="Arial Bold" fontSize="10" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="Showtimes" onClick = "JScript: text1.visible='true'; text2.visible='true';showShowtime()"/>
+			<TEXT id="text1" zindex="0" tabstop="false" left="280" top="132" height="14" fontFace="Arial Bold" visible="false" fontSize="8" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="MOVIEFONE" onClick = "JScript: text1.visible='false';text2.visible='false';player.launchURL ('http://www.moviefone.com/showtimes/movie.adp?movieid=14228');"/>
+			<TEXT id="text2" zindex="0" tabstop="false" left="280" top="144" height="14" fontFace="Arial Bold" visible="false" fontSize="8" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="FANDANGO" onClick = "JScript: text1.visible='false';text2.visible='false';player.launchURL ('http://www.fandango.com/movie_page.asp?mv=64426');"/>
+			<TEXT zindex="0" tabstop="false" left="198" top="144" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="MSN Music" onClick = "JScript: player.launchURL ('http://entertainment.msn.com/netcal/?netcal=101');"/>
+			<TEXT zindex="0" tabstop="false" left="198" top="158" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="Windows Media Player" onClick = "JScript: player.launchURL ('http://go.microsoft.com/fwlink/?LinkId=17562');"/>
+			<TEXT zindex="0" tabstop="false" left="293" top="172" height="14" fontFace="Arial Bold" fontSize="10" onmouseover ="JScript: text1.visible='false';text2.visible='false';" fontSmoothing="true" foregroundColor="#FCF49D"  hoverForegroundColor="#F9F6E8" value="9 Series" onClick = "JScript: player.launchURL ('http://go.microsoft.com/fwlink/?LinkId=17562');"/>
+
+	
+	</VIEW>
+	
+</THEME>

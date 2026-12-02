@@ -1,0 +1,728 @@
+<theme id="Gorillaz"
+	author="EMI Parlophone"
+	copyright="EMI 2001© All rights reserved."
+	authorVersion="1.0"
+	currentViewID="noodle">
+
+	<view id="noodle"
+		width="781" height="467"
+		titleBar="false" resizable="false"
+		clippingColor="#33CC66"
+		timerInterval="0"
+		backgroundImage="background.gif"
+		backgroundTiled="true"
+		onTimer="JScript: timerHandler();"
+		scriptFile="gorillaz.js;res://wmploc.dll/RT_TEXT/#132;"
+		onLoad="JScript:init();"
+		onClose="JScript:savePreferences();">
+
+		<player
+			PlayState_onchange="playStateChange();"
+			OpenState_onchange="openStateChange();">
+		</player>
+		
+		
+		<subview id="head" 
+			top="0" left="0"
+			height="410" width="781"
+			backgroundImage="head_bg.gif"
+			transparencyColor="#33CC66"
+			visible="true"
+			zIndex="200">
+			
+			<subview id="glasses" 
+				top="128" left="238"
+				height="88" width="317"
+				backgroundImage="glasses_anim.gif"
+				visible="true"
+				zIndex="210">
+			</subview>
+			
+			<subview id="mouth" 
+				top="222" left="258"
+				height="88" width="317"
+				backgroundImage="smirk_anim.gif"
+				visible="ture"
+				zIndex="210">
+			</subview>
+			
+			<button zIndex="210"
+				id="site_link"
+				top="6" left="368" 
+				height="45" width="58"
+				image="88.gif"
+				hoverImage="88_over.gif"
+				upTooltip="www.gorillaz.com"
+				cursor="hand"
+				OnClick="JScript:player.launchURL('http://www.gorillaz.com')">
+			</button>
+			
+			
+		<!-- **** Left Ear frames **** -->
+			<subview id="left_ear1" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear1.gif"
+				transparencyColor="#33CC66"
+				visible="true"
+				zIndex="100">
+				
+				<button zIndex="110"
+					id="openleft"
+					top="133" left="175" 
+					height="29" width="32"
+					image="close_right.gif"
+					hoverImage="close_right_over.gif"
+					downImage="close_right_down.gif"
+					upTooltip="Open"
+					onClick="JScript: startTimer('left');">
+				</button>
+			</subview>
+			
+			<subview id="left_ear2" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear2.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear3" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear3.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear4" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear4.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear5" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear5.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear6" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear6.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear7" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear7.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear8" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear8.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear9" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear9.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear10" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear10.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="left_ear11" 
+				top="93" left="21"
+				height="270" width="229"
+				backgroundImage="left_ear11.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+				
+				<subview id="screen" 
+					top="18" left="19"
+					height="141" width="174"
+					visible="false"
+					zIndex="110">
+			
+					<effects zIndex="120"
+						id="effects"
+						left="0" top="0" 
+						height="141" width="174"
+						windowed="false" 
+						visible="true"
+						backgroundcolor="#000000"
+						onClick="JScript:effects.next();"
+						onDblClick="JScript:visEffects.settings();">
+					</effects>
+					
+					<video zIndex="120"
+						id="video" 
+						left="0" top="0" 
+						height="141" width="174"
+						backgroundColor="#000000" 
+						visible="false"
+						maintainAspectRatio="false"
+						stretchToFit="true"	
+						onVideoStart="JScript:showVideo();" 
+						onVideoEnd="JScript:showVisuals();">
+					</video>
+				</subview>
+				
+				<playlist zIndex="110"
+					id="playlist" 
+					top="18" left="19"
+					height="141" width="174"
+					visible="false"
+					columns="name=Name;Duration=Time"
+					columnsVisible="false"
+					dropDownVisible="true"
+					playlistItemsVisible="true"
+					editbuttonsvisible="false"
+					movebuttonsvisible="false"
+					backgroundColor="#000000"
+					foregroundColor="#C0C0C0"
+					disabledItemColor="#C0C0C0"
+					itemPlayingColor="#5479B8"
+					itemPlayingBackgroundColor="#000000">
+				</playlist> 
+				
+				<button zIndex="110"
+					id="closeleft"
+					top="176" left="17" 
+					height="27" width="25"
+					image="close_left.gif"
+					hoverImage="close_left_over.gif"
+					downImage="close_left_down.gif"
+					upTooltip="Close"
+					onClick="JScript: startTimer('left');">
+				</button>
+	
+				<button zIndex="110"
+					id="vis"
+					top="176" left="68" 
+					height="27" width="27"
+					image="vis.gif"
+					hoverImage="vis_over.gif"
+					downImage="vis_down.gif"
+					upTooltip="Visualisation &amp; Video"
+					onClick="JScript: showVideo();">
+				</button>
+				
+				<button zIndex="110"
+					id="pl"
+					top="176" left="68" 
+					height="27" width="27" 
+					image="playlist.gif"
+					hoverImage="playlist_over.gif"
+					downImage="playlist_down.gif"
+					upTooltip="Playlist"
+					onClick="JScript: showPlaylist();">
+				</button>
+	
+				<button zIndex="110"
+					id="repeat"
+					top="176" left="42" 
+					height="27" width="26" 
+					sticky="true"
+					image="repeat.gif"
+					downImage="repeat_down.gif"
+					hoverImage="repeat_over.gif"
+					upTooltip="Repeat OFF"
+					downTooltip="Repeat ON"
+					down="jscript:player.settings.getMode('loop');"
+					onClick="player.settings.setMode('loop',down);">
+				</button>
+				
+				<slider
+					zIndex="110"
+					id="playback_slider"
+					top="163" left="18"
+					width="175" height="8"
+					borderSize="14" tiled="false"
+					slide="false"	
+					toolTip="Seek"
+					backgroundimage="seekbar.gif"
+					thumbImage="seek_butt.gif"
+					thumbHoverImage="seek_butt_over.gif"
+					transparencyColor="#33CC66"
+					min="0" max="wmpprop:player.currentmedia.duration"
+					value="wmpprop:player.controls.currentPosition"
+					onDragEnd="player.controls.currentposition=value;">
+				</slider>
+				
+				<text zIndex="110" 
+					id="media_name"  
+					enabled = "false"
+					left="101" top="174" 
+					height="10" width="81" 
+					fontSize="6" fontFace="Verdana" fontSmoothing="true" 
+					foregroundColor="#CFE7F7"
+					value="wmpprop:player.currentmedia.name"
+					textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+					scrollingAmount="3" scrollingDelay="6" 
+					justification="center"> 
+				</text>
+			
+				<text zIndex="110"
+					id="time"
+					enabled = "false"
+					left="101" top="191" 
+					height="10" width="81" 
+					fontSize="6" fontFace="Verdana" fontSmoothing="true"
+					foregroundColor="#CFE7F7"
+					value="wmpprop:player.controls.currentPositionString"
+					justification="center">
+				</text>
+			</subview>
+			
+			
+		<!-- **** Right Ear frames **** -->
+			<subview id="right_ear1" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear1.gif"
+				transparencyColor="#33CC66"
+				visible="true"
+				zIndex="100">
+				
+				<button zIndex="110"
+					id="openright1"
+					top="116" left="22" 
+					height="27" width="25"
+					image="close_left.gif"
+					hoverImage="close_left_over.gif"
+					downImage="close_left_down.gif"
+					visible="true"
+					upTooltip="Open EQ"
+					onClick="JScript: startTimer('right');">
+				</button>
+				
+				<slider zIndex="110"
+					id="vol1"
+					top="11" left="6"
+					width="23" height="99"
+					borderSize="0" tiled="false"
+					transparencyColor="#33CC66"
+					direction="vertical"
+					slide="false"	
+					tabStop="false"
+					toolTip="Volume"
+					backgroundimage="vol_empty.gif"
+					foregroundimage="vol_full.gif"
+					foregroundhoverimage="vol_over.gif"
+					thumbImage="vol_thumb.gif"
+					min="0" max="100"
+					value="wmpprop:player.settings.volume"
+					value_onchange="player.settings.volume=value">
+				</slider>
+			</subview>
+			
+			<subview id="right_ear2" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear2.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="right_ear3" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear3.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="right_ear4" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear4.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="right_ear5" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear5.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+			</subview>
+			
+			<subview id="right_ear6" 
+				top="110" left="550"
+				height="231" width="231"
+				backgroundImage="right_ear6.gif"
+				transparencyColor="#33CC66"
+				visible="false"
+				zIndex="100">
+				
+				<subview id="leds" 
+					top="27" left="176"
+					height="13" width="45"
+					backgroundImage="flasher_lights.gif"
+					visible="false"
+					zIndex="110">
+				</subview>
+				
+				<slider zIndex="110"
+					id="vol6"
+					top="11" left="6"
+					width="23" height="99"
+					borderSize="0" tiled="false"
+					transparencyColor="#33CC66"
+					direction="vertical"
+					slide="false"	
+					tabStop="false"
+					toolTip="Volume"
+					backgroundimage="vol_empty.gif"
+					foregroundimage="vol_full.gif"
+					foregroundhoverimage="vol_over.gif"
+					thumbImage="vol_thumb.gif"
+					min="0" max="100"
+					value="wmpprop:player.settings.volume"
+					value_onchange="player.settings.volume=value">
+				</slider>
+				
+				<button zIndex="110"
+					id="openright6"
+					top="116" left="22" 
+					height="27" width="25"
+					image="close_left.gif"
+					hoverImage="close_left_over.gif"
+					downImage="close_left_down.gif"
+					visible="true"
+					upTooltip="Close EQ"
+					onClick="JScript: startTimer('right');">
+				</button>
+				
+				<button zIndex="110"
+					id="closeright"
+					top="98" left="185" 
+					height="29" width="32"
+					image="close_right.gif"
+					hoverImage="close_right_over.gif"
+					downImage="close_right_down.gif"
+					visible="true"
+					upTooltip="Close EQ"
+					onClick="JScript: startTimer('right');">
+				</button>
+				
+				<buttongroup id="eq_controls"
+					left="175" top="74"
+					height="15" width="43"
+					image="eq_controls.gif"
+					hoverImage="eq_controls_over.gif"
+					downImage="eq_controls_down.gif"
+					mappingImage="eq_controls_map.gif"
+					transparencyColor="#33CC66"
+					cursor="system"
+					zIndex="110">
+		
+					<buttonelement id="eq_prev"
+						mappingColor="#FF0000"
+						upToolTip="Previous Preset"
+						onClick="equal.previousPreset();"/>
+					
+					<buttonelement id="eq_reset"
+						mappingColor="#00CC33"
+						upToolTip="Reset"
+						onClick="equal.reset();"/>
+					
+					<buttonelement id="eq_next"
+						mappingColor="#0000FF"
+						upTooltip="Next Preset"
+						onClick="equal.nextPreset();"/>
+				</buttongroup>
+		
+				
+				<text zIndex="110" 
+					id="eq_setting"  
+					enabled = "false"
+					left="177" top="58" 
+					height="10" width="39" 
+					fontSize="6" fontFace="Verdana" fontSmoothing="true" 
+					foregroundColor="#CFE7F7"
+					value="wmpprop:equal.currentPresetTitle"
+					textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+					scrollingAmount="3" scrollingDelay="6" 
+					justification="center"> 
+				</text>
+				
+				<equalizerSettings id="equal" enable="true">
+				</equalizerSettings>		
+	
+				<slider id="eq1"
+					top="35" left="65"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel1"
+					value_onchange="equal.gainLevel1=value;">
+				</slider>
+	
+				<slider id="eq2" 
+					top="35" left="76"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel2"
+					value_onchange="equal.gainLevel2=value;">
+				</slider>
+	
+				<slider id="eq3" 
+					top="35" left="87"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel3"
+					value_onchange="equal.gainLevel3=value;">
+				</slider>
+	
+				<slider id="eq4" 
+					top="35" left="98"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel4"
+					value_onchange="equal.gainLevel4=value;">
+				</slider>
+	
+				<slider id="eq5" 
+					top="35" left="109"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel5"
+					value_onchange="equal.gainLevel5=value;">
+				</slider>
+	
+				<slider id="eq6" 
+					top="35" left="120"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel6"
+					value_onchange="equal.gainLevel6=value;">
+				</slider>
+	
+				<slider id="eq7" 
+					top="35" left="131"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel7"
+					value_onchange="equal.gainLevel7=value;">
+				</slider>
+	
+				<slider id="eq8" 
+					top="35" left="142"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel8"
+					value_onchange="equal.gainLevel8=value;">
+				</slider>
+	
+				<slider id="eq9" 
+					top="35" left="153"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel9"
+					value_onchange="equal.gainLevel9=value;">
+				</slider>
+	
+				<slider id="eq10" 
+					top="35" left="164"
+					width="7" height="86"
+					tiled="false"
+					slide="false"
+					direction="vertical"
+					backgroundimage="eq_empty.gif"
+					foregroundimage="eq_full.gif"
+					thumbImage="eq_thumb.gif"
+					transparencyColor="#33CC66"
+					min="-20" max="20"
+					value="wmpprop:equal.gainLevel10"
+					value_onchange="equal.gainLevel10=value;">
+				</slider>
+			</subview>
+		</subview>
+		
+	<!-- **** Player Controls **** -->
+		<subview id="controls" 
+			top="351" left="0"
+			height="116" width="781"
+			backgroundImage="shoulders.gif"
+			transparencyColor="#33CC66"
+			visible="true"
+			zIndex="300">
+			
+			<button zIndex="310"
+				id="exit"
+				top="22" left="334" 
+				height="22" width="21"
+				image="close.gif"
+				hoverImage="close_over.gif"
+				downImage="close_down.gif"
+				upTooltip="Exit"
+				onClick="view.close();">
+			</button>
+			
+			<button zIndex="310"
+				id="min"
+				top="22" left="355" 
+				height="22" width="20"
+				image="min.gif"
+				hoverImage="min_over.gif"
+				downImage="min_down.gif"
+				upToolTip="Minimize" 
+				onClick="view.minimize();">
+			</button>
+			
+			<button zIndex="310"
+				id="max"
+				top="22" left="432" 
+				height="22" width="21"
+				image="max.gif"
+				hoverImage="max_over.gif"
+				downImage="max_down.gif"
+				upToolTip="Maximize" 
+				onClick="view.returnToMediaCenter();">
+			</button>
+
+			<buttongroup
+				left="297" top="82"
+				height="32" width="189"
+				image="controls.gif"
+				hoverImage="controls_over.gif"
+				downImage="controls_down.gif"
+				mappingImage="controls_map.gif"
+				transparencyColor="#33CC66"
+				cursor="system"
+				visible="true"
+				zIndex="310">
+	
+				<prevelement id="prev"
+					mappingColor="#FF3333"
+					upToolTip="Previous"/>
+				
+				<stopelement id="stop"
+					mappingColor="#FFFFFF"
+					upToolTip="Stop"/>
+				
+				<buttonelement id="eject"
+					mappingColor="#FFFF66"
+					upTooltip="Open File"
+					onClick="JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALL');"/>
+					
+				<playelement id="play"
+					mappingColor="#3366CC"
+					upToolTip="Play"/>
+				
+				<nextelement id="next"
+					mappingColor="#F47D20"
+					upToolTip="Next"/>
+			</buttongroup>
+	
+			<pausebutton zIndex="310"
+				id="pause"
+				top="82" left="414" 
+				height="32" width="34"
+				image="pause.gif"
+				hoverImage="pause_over.gif"
+				downImage="pause_down.gif"
+				upTooltip="Pause"
+				visible="wmpenabled:player.controls.pause"/>
+		</subview>	
+	</view>
+</theme>

@@ -1,0 +1,480 @@
+<theme id="Allumi-Jam"
+            title="Allumi-Jam"
+            author="Walt Fuller"
+            copyright="(c) 2011 Walt Fuller. All rights reserved">
+    
+
+
+
+
+<view
+            clippingColor = "#FF00FF"
+            backgroundImage = "background.bmp"
+            titleBar = "False"
+            scriptFile = "Allumiscript.js"
+            onLoad="OnLoad();">
+
+                  
+                       <player      
+                                         PlayState_onchange="checkPlayerState()" OpenState_onchange="checkPlayerState()"                                                      status_onChange="updateMetadata('status');" currentPlaylist_onChange="updateMetadata('playlist')" >
+	                           <controls currentPosition_onchange="seek.value=player.controls.currentPosition;" />
+	         </player>
+<!--MAIN BODY-->   
+                       <subview
+
+                                         id="mainview"
+                                         left = "0"
+                                         height = "600"
+                                         clippingColor = "#FF00FF"
+                                         backgroundImage = "background.bmp"
+                                         zIndex = "4">
+                                       
+                       <button
+		             id="btnLights"
+		             left="528"
+		             top="140"
+		             image="mylights.gif" />                 
+                           
+                       <button
+		             id="btnLights"
+		             left="124"
+		             top="133"
+		             image="allumitext.gif" />    
+                      
+                       <button 
+                                         left="101" top="105" 
+                                         image="m_info_no.png" 
+                                         hoverImage="m_info_hov.png" 
+                                         downImage="m_info_do.png" 
+                                         onClick="jscript:player.launchURL('http://www.melvinhenry.org/')" 
+                                         upToolTip="Visit The Melvin Henry Center" 
+                                         cursor="hand" />
+
+
+                       <buttongroup
+                                        mappingImage = "map.bmp"
+                                        downImage="btns_down.bmp"
+                                        hoverImage = "hover.bmp" 
+                                        zIndex = "5">
+                       <buttonelement mappingColor="#0000FF" onClick="player.controls.play()" 
+                                        upToolTip="Play" 
+                                        cursor="hand"
+                                        sticky="false"/>
+                       <buttonelement mappingColor="#8000FF" onClick="player.controls.stop()" 
+                                        upToolTip="Stop play" 
+                                        cursor="hand"/>
+                       <buttonelement mappingColor="#FFFF00" 
+                                         id="mute" 
+                                         upToolTip="Mute"                   
+                                         downToolTip="Restore sound"                                               
+                                         cursor="Hand"
+                                         onClick="player.settings.mute = !player.settings.mute"      
+                                         sticky="true"/>
+                       <buttonelement
+	                           mappingColor = "#00FFFF"
+	                           id = "loopButton"
+	                           sticky = "true"
+	                           upToolTip = "Turn repeat on"
+	                           downToolTip = "Turn repeat off"
+	                           cursor="Hand"
+                                         onClick = "player.settings.setMode('loop',down);"
+	                           down = "player.settings.getMode('loop');"/>
+                       <buttonelement mappingColor="#BD7CFF"
+                                         upToolTip="Power off"
+                                         cursor="Hand"
+                                         onClick="view.close();"/>
+                       <buttonelement mappingColor="#8DFF9A"
+                                         upToolTip="Switch to full mode"
+                                         cursor="Hand"
+                                         onClick="view.returnToMediaCenter();"/>
+                       <buttonelement mappingColor="#3C573F"
+                                         upToolTip="Minimize"
+                                         cursor="Hand"
+                                         onClick="view.minimize();"/>
+                       <buttonelement mappingColor="#4D2B2B"
+                                         id = "open"
+	                           UpTooltip="Show playlist" downtoolTip="Hide playlist"
+                                         cursor="Hand"
+                                         sticky = "true"
+	                           onClick="pl.visible=sPl.visible=!pl.visible"/>
+                       <buttonelement mappingColor="#5A3030" 
+                                         UpTooltip="Show video" downtoolTip="Hide video"
+                                         cursor="Hand"
+                                         sticky = "true"
+	                           onClick="shiddenvideo.visible=shiddenvideo.visible=!shiddenvideo.visible"/>
+                       <buttonelement mappingColor="#8E5B8D"
+                                         onclick="jscript:player.controls.next()"
+	                           upToolTip="Next"
+	                           cursor="Hand"
+	                           enabled="wmpenabled:player.controls.next"/>
+                       <buttonelement mappingColor="#6D3E6C"
+                                         onclick="jscript:player.controls.previous()"
+	                           upToolTip="Previous"
+	                           cursor="Hand"
+	                           enabled="wmpenabled:player.controls.previous"/>
+                       <buttonelement id="VIS" 
+                                         mappingColor="#AC69AB"
+                                         upToolTip="Show visualization" 
+                                         downtoolTip="Hide visualization"
+                                         cursor="Hand"
+                                         sticky = "true"
+                                         onClick="XV.visible=XV.visible=!XV.visible"/>
+                       <buttonelement id="bOpenFile" 
+                                         mappingColor="#03D6D9"
+	                           upToolTip="Go get media file"
+	                           cursor="Hand"
+                                         onClick="OpenMedia();"
+	                           enabled="true"/>
+                       
+                       </buttongroup>     
+<!--PAUSE BUTTON-->
+                       <buttongroup
+                                         visible="wmpenabled:player.controls.pause"
+                                         downImage="pause_down.bmp"
+                                         image="pause_up.bmp"
+                                         hoverImage="pause_hover.bmp"
+                                         mappingImage="pause_map.bmp"
+                                         left="513"
+                                         top="70"
+                                         cursor="hand"
+                                         zIndex = "5">
+
+                       <pauseelement mappingColor="#FF0000"/>
+                        
+                       </buttongroup>
+<!--VOLUME AND SEEK-->
+                       <volumeSlider 
+                                         left="469" 
+                                         top="69" 
+                                         zIndex="5"
+                                         tooltip="Volume"
+                                         backgroundImage="volbar1.bmp"
+                                         thumbImage="volknob1.bmp"
+                                         transparencyColor="#FF00FF"
+                                         borderSize="8"
+                                         direction="vertical"/>
+                   
+                       <slider        
+                                         toolTip="Seek"
+                                         left="503" top="128" width="124" tiled="true"
+	                           backgroundImage="seek.bmp"
+	                           foregroundImage="seek_fill.bmp"
+	                           thumbImage="seek.bmp"
+	                           borderSize="0" min="0"
+	                           max="wmpprop:player.currentmedia.duration"
+	                           value="wmpprop:player.Controls.currentPosition"
+	                           onDragEnd="player.controls.currentposition=value;">
+                       </slider>
+<!--SCROLLING TEXT-->
+                       <text 
+                                         id="metadata"  
+                                         left="205" top="131" width="245" 
+                                         foregroundColor="#7DAAD0" 
+                                         fontsmoothing="false" 
+                                         fontFace="Tahoma" 
+                                         scrollingDirection="left" 
+                                         fontSize="8" 
+                                         scrolling="true" 
+                                         scrollingDelay="30" 
+                                         scrollingAmount="1">
+                                         
+                       </text>  
+<!--POSITION TEXT-->                        
+                       <text 
+                                         left="402" top="100" width="47"
+                                         upToolTip="Time"
+                                         fontSize="11" 
+                                         value="wmpprop:player.controls.currentPositionString"
+                                         foregroundColor="#000000"
+                                         justification="left" >                   
+                       </text>
+<!--STATIC TEXT-->                        
+                       <text         
+                                         width="320" height="20" fontSize="10" 
+                                         fontSmoothing="true"  
+                                         foregroundColor="#000000" 
+                                         justification="left" 
+                                         scrolling="false" 
+                                         left="128" 
+                                         top="80" value="wmpprop:player.status"> 
+                       </text>
+<!--DURATION TEXT-->                       
+                       <durationText left="143" top="100" width="47"
+                                         foregroundColor="#000000"  
+                                         fontSize="11" 
+                                         justification="Left">
+
+                       </durationText>  
+                       
+                       </subview>
+<!--PLAY LIST-->                       
+                       <subview
+                    
+                                         id="sPl" zIndex="2"
+                                         visible="false"
+                                         left="83" top="158"
+                                         backgroundImage="playlist_back.bmp"
+                                         clippingColor="#000013">
+                    
+                       <itemsPlaylist
+                                         
+                                         id="pl"
+                                         visible="false"
+                                         left="40" top="15"
+                                         width="262" height="109"
+                                         backgroundcolor="#000000"
+                                         checkboxesVisible="false"
+                                         columns="name=Name;Duration=Time"
+                                         disabledItemColor="#89E116"
+                                         dropDownVisible="true"
+                                         foregroundcolor="#89A4FF"
+                                         itemPlayingColor="#89E116"
+                                         itemPlayingBackgroundColor="#000000"
+                                         playlistItemsVisible="true">
+                    
+                       </itemsPlaylist>
+              
+                       </subview>
+<!--VIDEO-->                       
+                       <subview
+
+                                         id="shiddenvideo"
+	                           visible="false"
+                                         left = "425"
+		             top = "158"
+		             width = "342"
+                                         height = "278"
+	                           clippingColor = "#FF00FF"
+	                           backgroundImage = "video_back.bmp"
+	                           zIndex = "1">
+     
+                       <video
+	                           
+                                         id = "hiddenvideo"
+		             backgroundColor = "#000000"
+		             top = "14"
+		             left = "35"
+		             width = "273"
+		             height = "251"
+		             zIndex = "2">                 
+                         
+                       </video>
+          
+                       </subview>
+<!--EQUALIZER-->                       
+                       <subview
+
+                                          id="drawer"
+	                            left = "467"
+		              top = "19"
+		              width = "360"
+                                          height = "139"
+	                            clippingColor = "#FF00FF"
+	                            backgroundImage = "equal_back.bmp"
+	                            zIndex = "-1">
+     
+                       <buttongroup
+                                          mappingImage = "equal_map.bmp"
+                                          downImage="equal_down.bmp"
+                                          hoverImage = "equal_hover.bmp"> 
+
+                       <buttonelement mappingColor="#8E8E65"
+	                            upToolTip="Open equalizer"
+                                          downToolTip="Close equalizer"
+                                          cursor="Hand"
+                                          onClick="JScript:moveDrawer();"
+	                            sticky="true"/> 
+                      
+                       </buttongroup>
+
+          <equalizer
+
+                id = "hiddenvideo"
+	  backgroundColor = "#000000"
+                top = "30"
+                left = "0"
+                width = "140"
+	  height = "100"
+	  zIndex = "1">                 
+
+          </equalizer>
+
+          <equalizerSettings id="eq" enableSplineTension="false"/>
+           
+          <slider id="eq1" borderSize="8"
+                left="32" top="42"
+                toolTip="31"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14" 
+                value="wmpprop:eq.gainLevel1"
+                value_onchange="eq.gainLevel1=value;"
+                >
+          </slider>
+          <slider id="eq2" borderSize="8"
+                left="jscript:eq1.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="62"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel2"
+                value_onchange="eq.gainLevel2=value;"
+                >
+          </slider>
+          <slider id="eq3" borderSize="8"
+                left="jscript:eq2.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="125"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel3"
+                value_onchange="eq.gainLevel3=value;"
+                >
+          </slider>
+          <slider id="eq4" borderSize="8"
+                left="jscript:eq3.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="250"
+                direction="vertical"
+                backgroundImage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                downImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel4"
+                value_onchange="eq.gainLevel4=value;"
+                >
+          </slider>
+          <slider id="eq5" borderSize="8"
+                left="jscript:eq4.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="500"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel5"
+                value_onchange="eq.gainLevel5=value;"
+                >
+          </slider>
+          <slider id="eq6" borderSize="8"
+                left="jscript:eq5.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="1K"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel6"
+                value_onchange="eq.gainLevel6=value;"
+                >
+          </slider>
+          <slider id="eq7" borderSize="8"
+                left="jscript:eq6.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="2K"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel7"
+                value_onchange="eq.gainLevel7=value;"
+                >
+          </slider>
+          <slider id="eq8" borderSize="8"
+                left="jscript:eq7.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="4K"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel8"
+                value_onchange="eq.gainLevel8=value;"
+                >
+          </slider>
+          <slider id="eq9" borderSize="8"
+                left="jscript:eq8.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="8K"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel9"
+                value_onchange="eq.gainLevel9=value;"
+                >
+          </slider>
+          <slider id="eq10" borderSize="8"
+                left="jscript:eq9.left+23;"
+                top="jscript:eq1.top;"
+                toolTip="16K"
+                direction="vertical"
+                backgroundimage="EQbar.bmp"
+                thumbImage="EQbutUP.bmp"
+                thumbHoverImage="EQbutHover.bmp"
+                thumbDownImage="EQbutDown.bmp"
+                transparencyColor="#FD00E5"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel10"
+                value_onchange="eq.gainLevel10=value;"
+                >
+          </slider>
+          
+          </subview>
+<!-- VISUALIZATIONS -->           
+          <subview    
+  
+                id="XV"
+                zIndex="1"
+                visible="false"
+                left="83" top="158"
+                backgroundImage="vis_back.bmp"  
+                clippingColor="#FF00FF">
+     
+          <effects
+                
+                id="visEffects" top="14" left="35" width="273" height="251"  
+                currentEffectType="wmpprop:mediacenter.effectType"
+                currentEffectType_onchange="mediacenter.effectType=currentEffectType;"
+                currentPreset="wmpprop:mediacenter.effectPreset"
+                currentPreset_onchange="mediacenter.effectPreset=currentPreset;" onClick="next();">
+        
+          </effects>
+
+          </subview>
+
+     </view>
+
+</theme>

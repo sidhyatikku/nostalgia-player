@@ -1,0 +1,1812 @@
+<THEME
+	author		= "Ilmari Heikkinen of The Skins Factory"
+	authorVersion	= "1.01"
+	copyright	= "©2001 TDK Electronics Corporation. All rights reserved."
+	title		= "TDK Digital MixMaster"
+>
+
+<!-- ************ MAIN PLAYER VIEW ************ -->
+<VIEW
+	id 			= "module_main"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	width 			= "610"
+	height 			= "420"
+	scriptFile 		= "TDK.js;res://wmploc.dll/RT_TEXT/#132;"
+	onload			= "init();"
+	onclose			= "shutdown();"
+>
+
+
+	<PLAYER
+		playState_onchange	= "JScript:onPlayStateChange();"
+	>
+		<CONTROLS
+			currentPosition_onchange	= "position_slider.value = player.controls.currentPosition;"
+		/>
+	</PLAYER>
+	<VIDEO
+		visible		= "false"
+		enabled		= "true"
+		onVideoStart	= "JScript:startVideo();"
+		onVideoEnd	= "JScript:endVideo();"
+	/>
+
+
+
+<!-- MAIN SUBVIEW -->
+	<SUBVIEW
+		id			= "main"
+		zIndex			= "1"
+		backgroundImage		= "main_bgmask.gif"
+		transparencyColor	= "#FFFFFF"
+		width			= "420"
+		height			= "420"
+	>
+		<BUTTON
+			id		= "main_button"
+			zIndex		= "1"
+			image		= "main_bg.jpg"
+			clippingImage	= "main_bgmask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "420"
+			height		= "420"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "tdk_button"
+			zIndex		= "2"
+			top		= "269"
+			left		= "190"
+			width		= "77"
+			height		= "18"
+			onClick		= "jscript:player.launchURL('http://www.tdk.com');"
+			cursor		= "hand"
+		/>
+	</SUBVIEW>
+
+<!-- RINGANIM SUBVIEW -->
+	<SUBVIEW
+		id = "ringanim"
+		top = "73"
+		left = "93"
+		zIndex = "1"
+		width = "278"
+		height = "284"
+		visible = "wmpenabled:player.controls.pause"
+	>
+		<BUTTON
+			id		= "ringanim_button"
+			zIndex		= "1"
+			image		= "ringanim.gif"
+			clippingImage	= "ringanim_mask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "278"
+			height		= "284"
+			enabled		= "false"
+		/>
+	</SUBVIEW>
+
+<!-- METADATA SUBVIEW -->
+	<SUBVIEW
+		id			= "meta"
+		zIndex			= "1"
+		width			= "420"
+		height			= "420"
+	>
+		<TEXT
+			id		= "metadata"
+			top		= "150"
+			left		= "172"
+			width		= "110" 
+			fontFace	= "Tahoma"
+			fontSize	= "8"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			zIndex		= "1"
+			scrolling	= "true"
+			scrollingDelay	= "100"
+			scrollingAmount	= "4"
+		/>
+		<TEXT
+			id		= "time"
+			width		= "60"
+			top		= "133"
+			left		= "198"
+			fontFace	= "Impact"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#000000"
+			justification	= "Center"
+			zIndex		= "1"
+			scrolling	= "false"
+			value		= "wmpprop:Player.controls.currentPositionString"
+		/>
+<!--
+		<TEXT
+			id		= "bitrate"
+			top		= "142"
+			left		= "238"
+			width		= "40" 
+			fontFace	= "Tahoma"
+			fontSize	= "6"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			zIndex		= "1"
+			scrolling	= "false"
+		/>
+-->
+	</SUBVIEW>
+
+<!-- POSITION SUBVIEW -->
+	<SUBVIEW
+		id			= "position"
+		zIndex			= "1"
+		width			= "187"
+		height			= "14"
+		top			= "160"
+		left			= "135"
+	>
+		<CUSTOMSLIDER
+			id			= "position_slider"
+			top			= "0"
+			left			= "0"
+			width			= "187"
+			height			= "14"
+			image			= "main_pos.gif"
+			transparencyColor	= "#FFFFFF"
+			positionImage		= "main_pos_map.gif"
+			cursor			= "hand"
+			borderSize		= "0"
+			min			= "0"
+			max			= "wmpprop:player.currentMedia.duration"
+			enabled			= "true"
+			onMouseUp		= "player.controls.currentPosition = position_slider.value; "
+			tooltip			= "Position"
+			cursor			= "hand"
+		/>
+	</SUBVIEW>
+
+<!-- PLEQ SUBVIEW -->
+	<SUBVIEW
+		id			= "pleq"
+		zIndex			= "2"
+		width			= "25"
+		height			= "78"
+		top			= "177"
+		left			= "308"
+	>
+		<BUTTONGROUP
+			id			= "main_pleqbuttons"
+			zIndex			= "1"
+			left			= "0"
+			top			= "0"
+			width			= "25"
+			height			= "78"
+			hoverImage		= "main_pleqbuttons_hover.gif"
+			downImage		= "main_pleqbuttons_down.gif"
+			mappingImage		= "main_pleqbuttons_mask.gif"
+			transparencyColor	= "#000000"
+		>
+			<BUTTONELEMENT
+				id		= "playlist_button"
+				mappingColor	= "#FF0000"
+				onClick		= "jscript:launchPlaylist();"
+				upTooltip	= "Playlist"
+			/>
+			<BUTTONELEMENT
+				id		= "eq_button"
+				mappingColor	= "#00FF00"
+				onClick		= "jscript:showEq();"
+				upTooltip	= "Equalizer"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+<!-- INTROANIM SUBVIEW -->
+	<SUBVIEW
+		id			= "introanim"
+		zIndex			= "3"
+		width			= "221"
+		height			= "187"
+		top			= "121"
+		left			= "123"
+		visible			= "true"
+		passThrough		= "true"
+	>
+		<BUTTON
+			id		= "main_introanim"
+			zIndex		= "1"
+			image		= "main_introanim.gif"
+			width		= "221"
+			height		= "187"
+			onClick		= ""
+			enabled		= "false"
+			passThrough	= "true"
+		/>
+	</SUBVIEW>
+
+<!-- VIS SUBVIEW -->
+	<SUBVIEW
+		id			= "vis"
+		zIndex			= "1"
+		width			= "203"
+		height			= "93"
+		top			= "169"
+		left			= "131"
+		visible			= "wmpprop:viseffects.visible"
+		backgroundImage		= "main_vis_mask.gif"
+		transparencyColor	= "#FFFFFF"
+	>
+		<EFFECTS
+			id			= "viseffects"
+			zIndex			= "1"
+			top			= "0"
+			left			= "0"
+			width			= "203"
+			height			= "94"
+			visible			= "false"
+			onClick			= "jscript:viseffects.next();"
+		/>
+
+	</SUBVIEW>
+
+<!-- SHUFFLE SUBVIEW -->
+	<SUBVIEW
+		id			= "shuffle"
+		zIndex			= "5"
+		top			= "157"
+		left			= "38"
+		width			= "52"
+		height			= "21"
+		visible			= "true"
+	>
+		<BUTTON
+			id		= "shuffle_button"
+			zIndex		= "1"
+			disabledImage	= "main_shuffle_disabled.gif"
+			hoverImage	= "main_shuffle_hover.gif"
+			downImage	= "main_shuffle_down.gif"
+			clippingImage	= "main_shuffle_mask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "52"
+			height		= "21"
+			onClick		= "jscript:shuffleClick();"
+			upTooltip	= "Click to turn Shuffle Mode ON"
+			downTooltip	= "Click to turn Shuffle Mode OFF"
+			sticky		= "true"
+			down		= "JScript:player.Settings.getMode('shuffle');"
+		/>
+	</SUBVIEW>
+
+<!-- REPEAT SUBVIEW -->
+	<SUBVIEW
+		id			= "repeat"
+		zIndex			= "5"
+		top			= "253"
+		left			= "38"
+		width			= "52"
+		height			= "21"
+		visible			= "true"
+	>
+		<BUTTON
+			id		= "repeat_button"
+			zIndex		= "5"
+			disabledImage	= "main_repeat_disabled.gif"
+			hoverImage	= "main_repeat_hover.gif"
+			downImage	= "main_repeat_down.gif"
+			clippingImage	= "main_repeat_mask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "52"
+			height		= "21"
+			onClick		= "jscript:shuffleClick();"
+			upTooltip	= "Click to turn Repeat Mode ON"
+			downTooltip	= "Click to turn Repeat Mode OFF"
+			sticky		= "true"
+			down		= "JScript:player.Settings.getMode('loop');"
+		/>
+	</SUBVIEW>
+
+<!-- CBUTTONS SUBVIEW -->
+	<SUBVIEW
+		id			= "cbuttons"
+		zIndex			= "5"
+		width			= "102"
+		height			= "75"
+		top			= "178"
+		left			= "15"
+		visible			= "true"
+	>
+		<BUTTONGROUP
+			id			= "main_cbuttons"
+			zIndex			= "1"
+			left			= "0"
+			top			= "0"
+			width			= "102"
+			height			= "75"
+			disabledImage		= "main_cbuttons_disabled.gif"
+			hoverImage		= "main_cbuttons_hover.gif"
+			downImage		= "main_cbuttons_down.gif"
+			mappingImage		= "main_cbuttons_mask.gif"
+			transparencyColor	= "#FFFFFF"
+		>
+			<PLAYELEMENT
+				mappingColor	= "#00FF00"
+			/>
+			<NEXTELEMENT
+				mappingColor	= "#FF0000"
+			/>
+			<PREVELEMENT
+				mappingColor	= "#FFFF00"
+			/>
+			<PAUSEELEMENT
+				mappingColor	= "#0000FF"
+			/>
+			<STOPELEMENT
+				mappingColor	= "#00FFFF"
+			/>
+			<BUTTONELEMENT
+				mappingColor	= "#FF00FF"
+				upToolTip	= "Open File"
+				onClick		= "jscript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+<!-- RINGBUTTONS SUBVIEW -->
+	<SUBVIEW
+		id			= "ringbuttons"
+		zIndex			= "5"
+		width			= "75"
+		height			= "212"
+		top			= "128"
+		left			= "327"
+		visible			= "true"
+	>
+		<BUTTONGROUP
+			id			= "main_ringbuttons"
+			zIndex			= "1"
+			left			= "0"
+			top			= "0"
+			width			= "75"
+			height			= "212"
+			disabledImage		= "main_ring_disabled.gif"
+			hoverImage		= "main_ring_hover.gif"
+			downImage		= "main_ring_down.gif"
+			mappingImage		= "main_ring_mask.gif"
+			transparencyColor	= "#FFFFFF"
+		>
+			<BUTTONELEMENT
+				mappingColor	= "#FF0000"
+				upToolTip	= "Close"
+				onClick		= "jscript:view.close();"
+			/>
+			<BUTTONELEMENT
+				mappingColor	= "#FFFF00"
+				upToolTip	= "Return to Full Mode"
+				onClick		= "view.returnToMediaCenter();"
+			/>
+			<BUTTONELEMENT
+				mappingColor	= "#00FF00"
+				upToolTip	= "Minimize"
+				onClick		= "jscript:view.minimize();"
+			/>
+			<BUTTONELEMENT
+				mappingColor	= "#00FFFF"
+				upToolTip	= "Show Visualization"
+				onClick		= "jscript:visOn = !viseffects.visible; detVis(true);"
+			/>
+			<BUTTONELEMENT
+				mappingColor	= "#0000FF"
+				upToolTip	= "TDK Information"
+				onClick		= "jscript:launchInfo();"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+<!-- VOLBUTTONS SUBVIEW -->
+	<SUBVIEW
+		id			= "volbuttons"
+		zIndex			= "5"
+		width			= "82"
+		height			= "30"
+		top			= "359"
+		left			= "228"
+		visible			= "true"
+	>
+		<BUTTONGROUP
+			id			= "main_volbuttons"
+			zIndex			= "1"
+			left			= "0"
+			top			= "0"
+			width			= "82"
+			height			= "30"
+			disabledImage		= "main_volbuttons_disabled.gif"
+			hoverImage		= "main_volbuttons_hover.gif"
+			downImage		= "main_volbuttons_down.gif"
+			mappingImage		= "main_volbuttons_mask.gif"
+			transparencyColor	= "#FFFFFF"
+		>
+			<BUTTONELEMENT
+				id		= "vol_minus"
+				mappingColor	= "#FF0000"
+				upToolTip	= "Decrease Volume"
+				onClick		= "jscript:decVol();"
+				enabled		= "jscript:chkDecVol();"
+			/>
+			<BUTTONELEMENT
+				id		= "vol_plus"
+				mappingColor	= "#00FF00"
+				upToolTip	= "Increase Volume"
+				onClick		= "jscript:incVol();"
+				enabled		= "jscript:chkIncVol();"
+			/>
+			<BUTTONELEMENT
+				id		= "vol_mute"
+				mappingColor	= "#FFFF00"
+				upToolTip	= "Mute"
+				onClick		= "jscript:mute();"
+				sticky		= "true"
+				down		= "JScript:player.Settings.mute;"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+<!-- VOLBAR SUBVIEW -->
+	<SUBVIEW
+		id			= "volbar"
+		zIndex			= "3"
+		width			= "107"
+		height			= "48"
+		top			= "327"
+		left			= "229"
+		visible			= "true"
+	>
+		<CUSTOMSLIDER
+			id			= "volume_slider"
+			top			= "0"
+			left			= "0"
+			width			= "107"
+			height			= "48"
+			image			= "main_vol.gif"
+			transparencyColor	= "#FF00FF"
+			positionImage		= "main_vol_map.gif"
+			cursor			= "hand"
+			borderSize		= "0"
+			min			= "100"
+			max			= "0"
+			enabled			= "true"
+        		value			= "wmpprop:player.settings.volume"
+		        value_onChange		= "player.settings.volume = value; vol_minus.enabled=chkDecVol(); vol_plus.enabled=chkIncVol();player.settings.mute = false;vol_mute.down=false;"
+			tooltip			= "Volume"
+			tabstop			= "false"
+		/>
+	</SUBVIEW>
+
+<!-- EQ SUBVIEW -->
+	<SUBVIEW
+		id			= "eq"
+		zIndex			= "0"
+		backgroundImage		= "eq_bg.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "80"
+		left			= "30"
+		width			= "294"
+		height			= "134"
+		onEndMove		= "chkEq();"
+	>
+	<SUBVIEW
+		id			= "eq_sub"
+		zIndex			= "0"
+		backgroundImage		= "eq_bg.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "0"
+		left			= "0"
+		width			= "294"
+		height			= "134"
+		visible			= "false"
+	>
+
+		<equalizerSettings id="eqsettings" enable="true">
+		</equalizerSettings>
+
+		<slider
+			id		= "eq1"
+			borderSize	= "6"
+			left		= "JScript:114+0"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			backgroundImage = "main_eq_slider.gif"
+			transparencyColor= "#FFFFFF"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel1"
+			value_onchange	= "eqsettings.gainLevel1=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq2"
+			borderSize	= "6"
+			left		= "JScript:114+14"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			backgroundImage = "main_eq_slider.gif"
+			transparencyColor= "#FFFFFF"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel2"
+			value_onchange	= "eqsettings.gainLevel2=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq3"
+			borderSize	= "6"
+			left		= "JScript:114+28"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			backgroundImage = "main_eq_slider.gif"
+			transparencyColor= "#FFFFFF"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel3"
+			value_onchange	= "eqsettings.gainLevel3=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq4"
+			borderSize	= "6"
+			left		= "JScript:114+42"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			transparencyColor= "#FFFFFF"
+			backgroundImage = "main_eq_slider.gif"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel4"
+			value_onchange	= "eqsettings.gainLevel4=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq5"
+			borderSize	= "6"
+			left		= "JScript:114+56"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			transparencyColor= "#FFFFFF"
+			backgroundImage = "main_eq_slider.gif"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel5"
+			value_onchange	= "eqsettings.gainLevel5=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq6"
+			borderSize	= "6"
+			left		= "JScript:114+70"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			backgroundImage = "main_eq_slider.gif"
+			transparencyColor= "#FFFFFF"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel6"
+			value_onchange	= "eqsettings.gainLevel6=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq7"
+			borderSize	= "6"
+			left		= "JScript:114+84"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			backgroundImage = "main_eq_slider.gif"
+			transparencyColor= "#FFFFFF"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel7"
+			value_onchange	= "eqsettings.gainLevel7=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq8"
+			borderSize	= "6"
+			left		= "JScript:114+98"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			transparencyColor= "#FFFFFF"
+			backgroundImage = "main_eq_slider.gif"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel8"
+			value_onchange	= "eqsettings.gainLevel8=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq9"
+			borderSize	= "6"
+			left		= "JScript:114+112"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			transparencyColor= "#FFFFFF"
+			backgroundImage = "main_eq_slider.gif"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel9"
+			value_onchange	= "eqsettings.gainLevel9=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<slider
+			id		= "eq10"
+			borderSize	= "6"
+			left		= "JScript:114+126"
+			top		= "11"
+			height		= "50"
+			width		= "4"
+			toolTip		= "Graphic equalizer control"
+			transparencyColor= "#FFFFFF"
+			backgroundImage = "main_eq_slider.gif"
+			cursor		= "hand"
+			min		= "-10"
+			max		= "10"
+			value		= "wmpprop:eqsettings.gainLevel10"
+			value_onchange	= "eqsettings.gainLevel10=value;"
+			thumbImage	= "main_eq_knob.gif"
+			direction	= "vertical"
+		/>
+		<TEXT
+			id		= "presetName"
+			zIndex		= "2"
+			top		= "95"
+			left		= "54"
+			width		= "139"
+			height		= "30"
+			fontFace	= "Trebuchet MS"
+			fontSize	= "18"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#54534E"
+			justification	= "Center"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= "wmpprop:eqsettings.currentPresetTitle"
+			tooltip		= ""
+		/>
+		<BUTTON
+			id	= "nextPreset"
+			zIndex	= "3"
+			top	= "66"
+			left	= "227"
+			width	= "32"
+			height	= "13"
+			hoverimage	= "eq_next_hover.gif"
+			downimage	= "eq_next_down.gif"
+			onClick 	= "eqsettings.nextPreset();"
+			uptooltip 	= "Next Equalizer Preset"
+		/>
+		<BUTTON
+			id	= "prevPreset"
+			zIndex	= "3"
+			top	= "66"
+			left	= "194"
+			width	= "32"
+			height	= "13"
+			hoverimage	= "eq_prev_hover.gif"
+			downimage	= "eq_prev_down.gif"
+			onClick 	= "eqsettings.previousPreset();"
+			uptooltip 	= "Previous Equalizer Preset"
+		/>
+		<BUTTON
+			id	= "eqEnable"
+			zIndex	= "3"
+			top	= "66"
+			left	= "62"
+			width	= "48"
+			height	= "13"
+			hoverimage	= "eq_enable_hover.gif"
+			downimage	= "eq_enable_down.gif"
+			hoverdownimage	= "eq_enable_hoverdown.gif"
+			onClick 	= "eqsettings.enable = !eqsettings.enable;"
+			uptooltip 	= "Enable Equalizer"
+			downtooltip 	= "Disable Equalizer"
+			sticky		= "true"
+			down		= "wmpprop:eqsettings.enable"
+		/>
+		<BUTTON
+			id	= "eqClose"
+			zIndex	= "3"
+			top	= "11"
+			left	= "256"
+			width	= "11"
+			height	= "10"
+			hoverimage	= "eq_close_hover.gif"
+			downimage	= "eq_close_down.gif"
+			onClick 	= "showEq();"
+			uptooltip 	= "Close Equalizer"
+		/>
+	</SUBVIEW>
+	</SUBVIEW>
+</VIEW>
+
+
+
+
+<!-- ************ PLAYLIST VIEW ************ -->
+<VIEW
+	id 			= "module_pl"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	width 			= "157"
+	height 			= "297"
+	scriptFile 		= "TDK.js;res://wmploc.dll/RT_TEXT/#132;"
+>
+
+<!-- INFO SUBVIEW -->
+	<SUBVIEW
+		id			= "info"
+		zIndex			= "1"
+		backgroundImage		= "info_bgmask.gif"
+		transparencyColor	= "#FFFFFF"
+		width			= "157"
+		height			= "297"
+	>
+		<BUTTON
+			id		= "info_button"
+			zIndex		= "1"
+			image		= "info_bg.jpg"
+			clippingImage	= "info_bgmask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "157"
+			height		= "297"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "info_close"
+			zIndex		= "2"
+			hoverImage	= "info_close_hover.gif"
+			downImage	= "info_close_down.gif"
+			width		= "20"
+			height		= "25"
+			top		= "0"
+			left		= "117"
+			onClick		= "jscript:view.close();"
+			upTooltip	= "Close Playlist"
+		/>
+	</SUBVIEW>
+
+	<SUBVIEW
+		id			= "infobuttons"
+		zIndex			= "5"
+		top			= "254"
+		left			= "19"
+		width			= "119"
+		height			= "43"
+	>
+		<BUTTONGROUP
+			id		= "infobuttongroup"
+			zIndex		= "0"
+			top		= "0"
+			left		= "0"
+			width		= "119"
+			height		= "43"
+			mappingImage	= "info_buttons_mask.gif"
+			transparencyColor = "#FFFFFF"
+			hoverImage	= "info_buttons_hover.gif"
+			downImage	= "info_buttons_down.gif"
+			disabledImage	= "info_buttons_disabled.gif"
+		>
+			<BUTTONELEMENT
+				id		= "info_playlistbutton"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Playlist"
+				onClick		= "jscript:content_bg.visible=false;playlistwindow.visible=true;"
+				enabled		= "wmpprop:content_bg.visible"
+			/>
+			<BUTTONELEMENT
+				id		= "info_infobutton"
+				mappingColor	= "#FFFF00"
+				upTooltip	= "Info"
+				onClick		= "jscript:playlistwindow.visible=false;showPage(1);content_bg.visible=true;"
+				enabled		= "wmpprop:playlistwindow.visible"
+			/>
+		</BUTTONGROuP>
+	</SUBVIEW>
+
+
+<!-- PLAYLIST SUBVIEW -->
+	<SUBVIEW
+		id		= "playlisttitle"
+		zIndex		= "3"
+		top		= "25"
+		left		= "20"
+		backgroundImage = "info_playlist.gif"
+		visible 	= "wmpprop:playlistwindow.visible"
+	/>
+	<SUBVIEW
+		id	= "playlistwindow"
+		zIndex	= "2"
+		top	= "55"
+		left	= "8"
+		width	= "141"
+		height	= "181"
+	>
+		<playlist
+			id				= "playlist_frame"
+			top				= "0"
+			left				= "0"
+			width				= "141"
+			height				= "175"
+			backgroundImage			= "main_playlist_frame.jpg"
+			foregroundcolor			= "#000000"
+			itemPlayingColor		= "#EBE8DC"
+			itemPlayingBackgroundColor	= "#4B483C"
+			disabledItemColor		= "#6B685C"
+			columnsVisible			= "false"
+			columns				= "name=Name;Duration=Time"
+			editbuttonsvisible		= "true"
+			movebuttonsvisible		= "false"
+			dropDownVisible			= "true"
+			playlistItemsVisible		= "true"
+			visible				= "true"
+		/>
+	</SUBVIEW>
+
+
+<!-- CONTENT AREA -->
+	<SUBVIEW
+		id		= "infotitle"
+		zIndex		= "3"
+		top		= "25"
+		left		= "20"
+		width		= "118"
+		height		= "29"
+		backgroundImage	= "info_info.gif"
+		visible 	= "wmpprop:content_bg.visible"
+	>
+		<BUTTON
+			top		= "0"
+			left		= "0"
+			width		= "118"
+			height		= "29"
+			onClick		= "jscript:showPage(1);"
+			upTooltip	= "Info Menu"
+			cursor		= "hand"
+			enabled		= "wmpprop:content_bg.visible"
+		/>
+	</SUBVIEW>
+	<SUBVIEW
+		id	= "content_bg"
+		zIndex	= "2"
+		top	= "51"
+		left	= "8"
+		width	= "141"
+		height	= "197"
+		visible	= "false"
+	>
+		<BUTTON
+			id		= "prevpage"
+			zIndex		= "3"
+			top		= "182"
+			left		= "7"
+			width		= "62"
+			height		= "15"
+			image		= "info_prevpage.gif"
+			hoverimage	= "info_prevpage_hover.gif"
+			onClick		= "JScript:prevPage();"
+			onDblClick	= "JScript:prevPage();"
+			upTooltip	= "Previous Page"
+			cursor		= "hand"
+		/>
+		<BUTTON
+			id		= "nextpage"
+			zIndex		= "3"
+			top		= "182"
+			left		= "74"
+			width		= "62"
+			height		= "15"
+			image		= "info_nextpage.gif"
+			hoverimage	= "info_nextpage_hover.gif"
+			onClick		= "JScript:nextPage();"
+			onDblClick	= "JScript:nextPage();"
+			upTooltip	= "Next Page"
+			cursor		= "hand"
+		/>
+
+
+		<!-- CONTENT TITLE -->
+		<TEXT
+			id		= "content_title_white"
+			zIndex		= "2"
+			top		= "0"
+			left		= "6"
+			width		= "129"
+			height		= "20"
+			fontFace	= "Trebuchet MS"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#54534E"
+			justification	= "Center"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+
+
+		<!-- CONTENT IMAGES -->
+		<SUBVIEW
+			id		= "content_image"
+			zIndex		= "3"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "152"
+			visible		= "false"
+			passThrough	= "true"
+		/>
+
+
+		<!-- CONTENT TEXT -->
+		<TEXT
+			id		= "content_text"
+			zIndex		= "2"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_big"
+			zIndex		= "1"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#54534E"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_links"
+			zIndex		= "3"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Underline"
+			foregroundColor	= "#000066"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<BUTTONGROUP
+			id		= "linksbuttongroup"
+			zIndex		= "5"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			mappingImage	= "info_linkmask.gif"
+		>
+			<BUTTONELEMENT
+				id		= "link_0"
+				enabled		= "false"
+				mappingColor	= "#000000"
+				onClick		= "JScript:launchLink(0);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_1"
+				enabled		= "false"
+				mappingColor	= "#010000"
+				onClick		= "JScript:launchLink(1);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_2"
+				enabled		= "false"
+				mappingColor	= "#020000"
+				onClick		= "JScript:launchLink(2);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_3"
+				enabled		= "false"
+				mappingColor	= "#030000"
+				onClick		= "JScript:launchLink(3);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_4"
+				enabled		= "false"
+				mappingColor	= "#040000"
+				onClick		= "JScript:launchLink(4);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_5"
+				enabled		= "false"
+				mappingColor	= "#050000"
+				onClick		= "JScript:launchLink(5);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_6"
+				enabled		= "false"
+				mappingColor	= "#060000"
+				onClick		= "JScript:launchLink(6);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_7"
+				enabled		= "false"
+				mappingColor	= "#070000"
+				onClick		= "JScript:launchLink(7);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_8"
+				enabled		= "false"
+				mappingColor	= "#080000"
+				onClick		= "JScript:launchLink(8);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_9"
+				enabled		= "false"
+				mappingColor	= "#090000"
+				onClick		= "JScript:launchLink(9);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_A"
+				enabled		= "false"
+				mappingColor	= "#0A0000"
+				onClick		= "JScript:launchLink(10);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_B"
+				enabled		= "false"
+				mappingColor	= "#0B0000"
+				onClick		= "JScript:launchLink(11);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_C"
+				enabled		= "false"
+				mappingColor	= "#0C0000"
+				onClick		= "JScript:launchLink(12);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_D"
+				enabled		= "false"
+				mappingColor	= "#0D0000"
+				onClick		= "JScript:launchLink(13);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_E"
+				enabled		= "false"
+				mappingColor	= "#0E0000"
+				onClick		= "JScript:launchLink(14);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_F"
+				enabled		= "false"
+				mappingColor	= "#0F0000"
+				onClick		= "JScript:launchLink(15);"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>		
+
+</VIEW>
+
+
+
+<!-- ************ INFO VIEW ************ -->
+<VIEW
+	id 			= "module_info"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	width 			= "157"
+	height 			= "297"
+	scriptFile 		= "TDK.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad			= "JScript:infoModuleInit();"
+>
+
+<!-- INFO SUBVIEW -->
+	<SUBVIEW
+		id			= "info"
+		zIndex			= "1"
+		backgroundImage		= "info_bgmask.gif"
+		transparencyColor	= "#FFFFFF"
+		width			= "157"
+		height			= "297"
+	>
+		<BUTTON
+			id		= "info_button"
+			zIndex		= "1"
+			image		= "info_bg.jpg"
+			clippingImage	= "info_bgmask.gif"
+			clippingColor	= "#FFFFFF"
+			width		= "157"
+			height		= "297"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "info_close"
+			zIndex		= "2"
+			hoverImage	= "info_close_hover.gif"
+			downImage	= "info_close_down.gif"
+			width		= "20"
+			height		= "25"
+			top		= "0"
+			left		= "117"
+			onClick		= "jscript:view.close();"
+			upTooltip	= "Close Info"
+		/>
+	</SUBVIEW>
+
+	<SUBVIEW
+		id			= "infobuttons"
+		zIndex			= "5"
+		top			= "254"
+		left			= "19"
+		width			= "119"
+		height			= "43"
+	>
+		<BUTTONGROUP
+			id		= "infobuttongroup"
+			zIndex		= "0"
+			top		= "0"
+			left		= "0"
+			width		= "119"
+			height		= "43"
+			mappingImage	= "info_buttons_mask.gif"
+			transparencyColor = "#FFFFFF"
+			hoverImage	= "info_buttons_hover.gif"
+			downImage	= "info_buttons_down.gif"
+			disabledImage	= "info_buttons_disabled.gif"
+		>
+			<BUTTONELEMENT
+				id		= "info_playlistbutton"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Playlist"
+				onClick		= "jscript:content_bg.visible=false;playlistwindow.visible=true;"
+				enabled		= "wmpprop:content_bg.visible"
+			/>
+			<BUTTONELEMENT
+				id		= "info_infobutton"
+				mappingColor	= "#FFFF00"
+				upTooltip	= "Info"
+				onClick		= "jscript:playlistwindow.visible=false;showPage(1);content_bg.visible=true;"
+				enabled		= "wmpprop:playlistwindow.visible"
+			/>
+		</BUTTONGROuP>
+	</SUBVIEW>
+
+
+<!-- PLAYLIST SUBVIEW -->
+	<SUBVIEW
+		id		= "playlisttitle"
+		zIndex		= "3"
+		top		= "25"
+		left		= "20"
+		backgroundImage = "info_playlist.gif"
+		visible 	= "wmpprop:playlistwindow.visible"
+	/>
+	<SUBVIEW
+		id	= "playlistwindow"
+		zIndex	= "2"
+		top	= "55"
+		left	= "8"
+		width	= "141"
+		height	= "181"
+		visible = "false"
+	>
+		<playlist
+			id				= "playlist_frame"
+			top				= "0"
+			left				= "0"
+			width				= "141"
+			height				= "175"
+			backgroundImage			= "main_playlist_frame.jpg"
+			foregroundcolor			= "#000000"
+			itemPlayingColor		= "#EBE8DC"
+			itemPlayingBackgroundColor	= "#4B483C"
+			disabledItemColor		= "#6B685C"
+			columnsVisible			= "false"
+			columns				= "name=Name;Duration=Time"
+			editbuttonsvisible		= "true"
+			movebuttonsvisible		= "false"
+			dropDownVisible			= "true"
+			playlistItemsVisible		= "true"
+			visible				= "true"
+		/>
+	</SUBVIEW>
+
+
+<!-- CONTENT AREA -->
+	<SUBVIEW
+		id		= "infotitle"
+		zIndex		= "3"
+		top		= "25"
+		left		= "20"
+		width		= "118"
+		height		= "29"
+		backgroundImage	= "info_info.gif"
+		visible 	= "wmpprop:content_bg.visible"
+	>
+		<BUTTON
+			top		= "0"
+			left		= "0"
+			width		= "118"
+			height		= "29"
+			onClick		= "jscript:showPage(1);"
+			upTooltip	= "Info Menu"
+			cursor		= "hand"
+		/>
+	</SUBVIEW>
+	<SUBVIEW
+		id	= "content_bg"
+		zIndex	= "2"
+		top	= "51"
+		left	= "8"
+		width	= "141"
+		height	= "197"
+		visible	= "true"
+	>
+		<BUTTON
+			id		= "prevpage"
+			zIndex		= "3"
+			top		= "182"
+			left		= "7"
+			width		= "62"
+			height		= "15"
+			image		= "info_prevpage.gif"
+			hoverimage	= "info_prevpage_hover.gif"
+			onClick		= "JScript:prevPage();"
+			onDblClick	= "JScript:prevPage();"
+			upTooltip	= "Previous Page"
+			cursor		= "hand"
+		/>
+		<BUTTON
+			id		= "nextpage"
+			zIndex		= "3"
+			top		= "182"
+			left		= "74"
+			width		= "62"
+			height		= "15"
+			image		= "info_nextpage.gif"
+			hoverimage	= "info_nextpage_hover.gif"
+			onClick		= "JScript:nextPage();"
+			onDblClick	= "JScript:nextPage();"
+			upTooltip	= "Next Page"
+			cursor		= "hand"
+		/>
+
+
+		<!-- CONTENT TITLE -->
+		<TEXT
+			id		= "content_title_white"
+			zIndex		= "2"
+			top		= "0"
+			left		= "6"
+			width		= "129"
+			height		= "20"
+			fontFace	= "Trebuchet MS"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#54534E"
+			justification	= "Center"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+
+
+		<!-- CONTENT IMAGES -->
+		<SUBVIEW
+			id		= "content_image"
+			zIndex		= "3"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "0"
+			visible		= "false"
+			passThrough	= "true"
+		/>
+
+
+		<!-- CONTENT TEXT -->
+		<TEXT
+			id		= "content_text"
+			zIndex		= "2"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_big"
+			zIndex		= "1"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#54534E"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_links"
+			zIndex		= "3"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			fontFace	= "Arial"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Underline"
+			foregroundColor	= "#000066"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<BUTTONGROUP
+			id		= "linksbuttongroup"
+			zIndex		= "5"
+			top		= "23"
+			left		= "8"
+			width		= "125"
+			height		= "155"
+			mappingImage	= "info_linkmask.gif"
+		>
+			<BUTTONELEMENT
+				id		= "link_0"
+				enabled		= "false"
+				mappingColor	= "#000000"
+				onClick		= "JScript:launchLink(0);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_1"
+				enabled		= "false"
+				mappingColor	= "#010000"
+				onClick		= "JScript:launchLink(1);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_2"
+				enabled		= "false"
+				mappingColor	= "#020000"
+				onClick		= "JScript:launchLink(2);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_3"
+				enabled		= "false"
+				mappingColor	= "#030000"
+				onClick		= "JScript:launchLink(3);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_4"
+				enabled		= "false"
+				mappingColor	= "#040000"
+				onClick		= "JScript:launchLink(4);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_5"
+				enabled		= "false"
+				mappingColor	= "#050000"
+				onClick		= "JScript:launchLink(5);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_6"
+				enabled		= "false"
+				mappingColor	= "#060000"
+				onClick		= "JScript:launchLink(6);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_7"
+				enabled		= "false"
+				mappingColor	= "#070000"
+				onClick		= "JScript:launchLink(7);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_8"
+				enabled		= "false"
+				mappingColor	= "#080000"
+				onClick		= "JScript:launchLink(8);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_9"
+				enabled		= "false"
+				mappingColor	= "#090000"
+				onClick		= "JScript:launchLink(9);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_A"
+				enabled		= "false"
+				mappingColor	= "#0A0000"
+				onClick		= "JScript:launchLink(10);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_B"
+				enabled		= "false"
+				mappingColor	= "#0B0000"
+				onClick		= "JScript:launchLink(11);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_C"
+				enabled		= "false"
+				mappingColor	= "#0C0000"
+				onClick		= "JScript:launchLink(12);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_D"
+				enabled		= "false"
+				mappingColor	= "#0D0000"
+				onClick		= "JScript:launchLink(13);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_E"
+				enabled		= "false"
+				mappingColor	= "#0E0000"
+				onClick		= "JScript:launchLink(14);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_F"
+				enabled		= "false"
+				mappingColor	= "#0F0000"
+				onClick		= "JScript:launchLink(15);"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>		
+
+</VIEW>
+
+
+<!-- ************ VIDEO VIEW ************ -->
+<VIEW
+	id 			= "module_video"
+	resizable		= "true"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	minWidth 		= "336"
+	minHeight 		= "353"
+	width 			= "336"
+	height 			= "353"
+	scriptFile 		= "TDK.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad			= "onLoadVideo();"
+	onClose			= "onCloseVideo();"
+>
+	<player OpenState_onchange="SnapToVideo();">
+	</player>
+
+<!-- VIDEO SUBVIEW -->
+	<SUBVIEW
+		id			= "topleft"
+		zIndex			= "1"
+		backgroundImage		= "video_topleft.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "0"
+		left			= "0"
+		verticalAlignment	= "top"
+		horizontalAlignment	= "left"
+	/>
+	<SUBVIEW
+		id			= "topstretch"
+		zIndex			= "1"
+		backgroundImage		= "video_topstretch.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "0"
+		left			= "17"
+		verticalAlignment	= "top"
+		horizontalAlignment	= "stretch"
+		backgroundTiled		= "true"
+	/>
+	<SUBVIEW
+		id			= "topright"
+		zIndex			= "1"
+		backgroundImage		= "video_topright.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "0"
+		left			= "jscript:view.width-319;"
+		verticalAlignment	= "top"
+		horizontalAlignment	= "right"
+	>
+		<BUTTON
+			id		= "video_close"
+			zIndex		= "2"
+			width		= "20"
+			height		= "26"
+			top		= "0"
+			left		= "279"
+			hoverImage	= "video_close_hover.gif"
+			downImage	= "video_close_down.gif"
+			onClick		= "jscript:if(checkVid()) {player.controls.pause();};view.close();"
+			upTooltip	= "Close Video"
+		/>
+	</SUBVIEW>
+	<SUBVIEW
+		id			= "leftstretch"
+		zIndex			= "1"
+		backgroundImage		= "video_leftstretch.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "265"
+		left			= "0"
+		verticalAlignment	= "stretch"
+		horizontalAlignment	= "stretch"
+		backgroundTiled		= "true"
+	/>
+	<SUBVIEW
+		id			= "rightstretch"
+		zIndex			= "1"
+		backgroundImage		= "video_rightstretch.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "265"
+		left			= "jscript:view.width-320;"
+		verticalAlignment	= "stretch"
+		horizontalAlignment	= "right"
+		backgroundTiled		= "true"
+	/>
+	<SUBVIEW
+		id			= "bottomleft"
+		zIndex			= "1"
+		backgroundImage		= "video_bottomleft.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "jscript:view.height-87;"
+		left			= "0"
+		verticalAlignment	= "bottom"
+		horizontalAlignment	= "left"
+	/>
+	<SUBVIEW
+		id			= "bottomstretch"
+		zIndex			= "1"
+		backgroundImage		= "video_bottomstretch.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "jscript:view.height-87;"
+		left			= "17"
+		verticalAlignment	= "bottom"
+		horizontalAlignment	= "stretch"
+		backgroundTiled		= "true"
+	/>
+	<SUBVIEW
+		id			= "bottomright"
+		zIndex			= "1"
+		backgroundImage		= "video_bottomright.png"
+		transparencyColor	= "#FFFFFF"
+		top			= "jscript:view.height-87;"
+		left			= "jscript:view.width-319;"
+		verticalAlignment	= "bottom"
+		horizontalAlignment	= "right"
+	>
+        	<BUTTON
+			id="bottomleft_resize"
+			uptooltip="Resize Screen"
+			zindex="8"
+			top="0"
+			left="301"
+			width="17"
+			transparencyColor="#FFFFFF"
+			onmousedown="AllowResizeVideo();view.size( 'bottomright' );g_fUserHasSized=true;"
+			cursor="resize.cur"
+		/> 
+	</SUBVIEW>
+	<SUBVIEW
+		id			= "vidcontrols"
+		zIndex			= "0"
+		backgroundImage		= "video_controlslider_bg.png"
+		transparencyColor	= "#FFFFFF"
+		width			= "296"
+		height			= "91"
+		top			= "jscript:view.height-96;"
+		left			= "jscript:view.width-316;"
+		verticalAlignment	= "bottom"
+		horizontalAlignment	= "right"
+		onEndmove		= "jscript:vidcontrols_sub.visible = !vidcontrols_sub.visible;"
+	>
+		<BUTTON
+			id		= "drawerbutton"
+			zIndex		= "14"
+			width		= "14"	
+			height		= "57"
+			top		= "37"
+			left		= "140"
+			hoverImage	= "video_drawer_hover.gif"
+			downImage	= "video_drawer_down.gif"
+			hoverDownImage	= "video_drawer_hoverdown.gif"
+			cursor		= "hand"
+			sticky		= "true"
+			onClick		= "jscript:toggleControls();"
+			upTooltip	= "Open Video Controls Drawer"
+			downTooltip	= "Close Video Controls Drawer"
+		/>
+
+		<videosettings id="vidset" enable="true" />
+
+		<SUBVIEW
+			id			= "vidcontrols_sub"
+			zIndex			= "2"
+			width			= "296"
+			height			= "91"
+			top			= "0"
+			left			= "0"
+			visible 		= "false"
+		>
+			<button left="13" top="2" width="51" height="7" onClick="JScript:vidset.brightness=0;" upTooltip="Reset Brightness" cursor="hand"/>
+			<button left="13" top="10" width="51" height="7" onClick="JScript:vidset.contrast=0;" upTooltip="Reset Contrast" cursor="hand"/>
+			<button left="13" top="18" width="51" height="7" onClick="JScript:vidset.hue=0;" upTooltip="Reset Hue" cursor="hand"/>
+			<button left="13" top="26" width="51" height="7" onClick="JScript:vidset.saturation=0;" upTooltip="Reset Saturation" cursor="hand"/>
+
+			<slider 
+				id="brightness" 
+				toolTip="Adjust Brightness" 
+				left="66" 
+				top="4" 
+				width="218" 
+				height="4" 
+				borderSize="8" 
+				direction="horizontal" 
+				slide="false" 
+				thumbImage="video_controls_knob.gif" 
+				min="-127" 
+				max="127" 
+				value="wmpprop:vidset.brightness" 	
+				value_onchange="vidset.brightness=value;"
+			/>
+			<slider 
+				id="contrast" 
+					toolTip="Adjust Contrast" 
+				left="66" 
+				top="12" 
+				width="218" 
+				height="4" 
+				borderSize="8" 
+				direction="horizontal" 
+				slide="false" 
+				thumbImage="video_controls_knob.gif" 
+				min="-127" 
+				max="127"
+				value="wmpprop:vidset.contrast" 	
+				value_onchange="vidset.contrast=value;"
+			/>
+			<slider 
+				id="hue" 
+				toolTip="Adjust Hue" 
+				left="66" 
+				top="20" 
+				width="218" 
+				height="4" 
+				borderSize="8" 
+				direction="horizontal" 
+				slide="false" 
+				thumbImage="video_controls_knob.gif" 
+				min="-127" 
+				max="127" 
+				value="wmpprop:vidset.hue" 	
+				value_onchange="vidset.hue=value;"
+			/>
+			<slider 
+				id="saturation" 
+				toolTip="Adjust Saturation" 
+				left="66" 
+				top="28" 
+				width="218" 
+				height="4" 
+				borderSize="8" 
+				direction="horizontal" 
+				slide="false" 
+				thumbImage="video_controls_knob.gif" 
+				min="-127" 
+				max="127" 
+				value="wmpprop:vidset.saturation" 	
+				value_onchange="vidset.saturation=value;"
+			/>
+		</SUBVIEW>
+	</SUBVIEW>
+<!-- VIDEOSCREEN SUBVIEW -->
+	<SUBVIEW
+		id			= "videoRgn"
+		zIndex			= "4"
+		top			= "25"
+		left			= "8"
+		width			= "jscript:view.width-16;"
+		height			= "jscript:view.height-108;"
+		horizontalAlignment	= "stretch"
+		verticalAlignment	= "stretch"
+	>
+		<WMPVIDEO
+			id				= "vid"
+			zIndex				= "1"
+			top				= "0"
+			left				= "0"
+			width				= "jscript:videoRgn.width;"
+			height				= "jscript:videoRgn.height;"
+			horizontalAlignment		= "stretch"
+			verticalAlignment		= "stretch"
+			backgroundColor			= "#282828"
+			windowless			= "false"
+			maintainAspectRatio		= "true"
+			visible				= "true"
+			fullscreen			= "false"
+			onClick				= "jscript:ZoomVideo();"
+			cursor				= "hand"
+		/>
+	</SUBVIEW>
+</VIEW>
+
+
+</THEME>

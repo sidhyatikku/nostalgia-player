@@ -1,0 +1,614 @@
+<theme id="DBS MediaPlayer"
+    author="Henrik Löwenadler of www.TheSkinsFactory.com"
+    copyright="Copyright © 1999-2001 E-monee.com Inc All Rights Reserved."
+    currentViewID="MainPlayer"
+    authorVersion="1.0">
+
+    <view id="MainPlayer"
+    backgroundColor="none"
+    width="420" height="420"
+    titleBar="false" resizable="false"
+	onLoad="Init();"
+    scriptFile="e-monee.js;res://wmploc.dll/RT_TEXT/#132;">
+		<PLAYER	playState_onchange	= "JScript:onPlayStateChange();">
+			<CONTROLS currentPosition_onchange	= "position_slider.value = player.controls.currentPosition;"/>
+		</PLAYER>
+
+       <subview zIndex="8" left="0" top="0"
+       		backgroundImage="bodymask.gif"
+			width="420" height="420"
+			transparencyColor="#FF00FF">
+			
+			<button left="0" top="0" zIndex="9"
+				 width="420" height="420"
+				ClippingColor="#FF00FF"
+				ClippingImage="bodymask.gif"
+				image="body.jpg"
+				enabled = "false"
+			>
+			</button>
+			<subview zIndex="9" left="0" top="0"
+				width="420" height="420"
+				transparencyColor="#FF00FF">
+				
+					<button image="trans.gif" width="32" height="20" left="47" top="196" zIndex="105" hoverimage="creditbutton.gif" onClick="Jscript:showcredits()" uptooltip="Credits"/>
+					<button image="trans.gif" width="32" height="20" left="339" top="196" zIndex="105" hoverimage="creditbutton2.gif" onClick="Jscript:showcredits()" uptooltip="Credits"/>
+			</subview>
+			 <subview zIndex="8" left="0" top="0"
+       			backgroundImage="glowmask.gif"
+				width="420" height="420"
+				transparencyColor="#FF00FF">
+
+					<button left="0" top="0" zIndex="9" 
+						 width="420" height="420"
+						ClippingColor="#FF00FF"
+						ClippingImage="glowmask.gif"
+						image="antiglow.gif"
+						enabled = "false"
+						transparencyColor="#FF00FF"
+					>
+					</button>
+			</subview>
+			<buttongroup left="180" top="20" zIndex="110" id="fullminclose"
+				 width="57" height="15"
+				Image="fullminclose.gif"
+				HoverImage="fullmincloseho.gif"
+				MappingImage="fullminclosemap.gif"
+				DownImage="fullminclosedn.gif"
+			>
+				<buttonelement MappingColor="#00FFFF" uptooltip="Minimize" onClick="view.minimize();"/>
+				<buttonelement MappingColor="#00FF00" uptooltip="Return to Full Mode" onClick="view.returnToMediaCenter();"/>
+				<buttonelement MappingColor="#FF0000" uptooltip="Close" onClick="view.close();" />
+
+			</buttongroup>
+			
+			 <subview id="drawer" backgroundcolor="black"
+			 	width="20" height="20" left="72" top="72"
+				onendmove="Jscript:sudda()"
+				onClick="Jscript:Init();"
+				>
+			 </subview>
+			 <subview id="drawerb" backgroundcolor="black"
+			 	width="20" height="20" left="72" top="72"
+				onendmove="Jscript:sudda2()"
+				>
+			 </subview>
+			
+						 
+			 <subview zIndex="100" left="84" top="81" id="shutter" 
+				width="250" height="250"
+				transparencyColor="#FF00FF"
+				backgroundImage="shuttermask.gif">
+					
+					<button zIndex="18" left="0" top="0"
+						width="250" height="250"
+						ClippingColor="#FF00FF"
+						ClippingImage="shuttermask.gif"
+						Image="shutteranim.gif"
+						transparencyColor="#FF00FF"
+						enabled="false"
+						onClick="Jscript:sudda();"
+						>
+					</button>
+			 </subview>
+			 <subview zIndex="100" left="84" top="81" id="shutter2" visible="false"
+				width="250" height="250"
+				>
+					
+					<button zIndex="18" left="0" top="0" id="shutterbut"
+						width="250" height="250"
+						Image="shutteranim2.gif"
+						downimage="shutteranim2.gif"
+						transparencyColor="#FF00FF"
+						enabled="true"
+						
+						>
+					</button>
+			 </subview>
+			 <!--
+			 <subview zIndex="10" left="0" top="0" left="49" top="46"
+       			backgroundImage="dialanimmask.gif"
+				width="320" height="320"
+				transparencyColor="#FF00FF">
+					
+					<button zIndex="18" left="0" top="0"
+						width="320" height="320"
+						Image="dialanim.gif"
+						ClippingColor="#FF00FF"
+						ClippingImage="dialanimmask.gif"
+						enabled="false"
+						>
+					</button>
+			</subview>
+			-->
+			
+			<!-- Controls -->
+			<subview id="controlsen" width="420" height="420" 
+				left="0" top="0" zIndex="28" visible="true">
+				
+				<playbutton left="188" top="92" zIndex="19" id="playbutton"
+					width="43" height="39"
+					image="play.gif"
+					downimage="playdn.gif"
+					hoverimage="playho.gif"
+					
+					tabStop="wmpenabled:player.controls.play" id="playbutton"
+					>
+				</playbutton>
+				<pausebutton left="188" top="92" zIndex="20"
+					width="43" height="39"
+					image="pause.gif"
+					downimage="pausedn.gif"
+					hoverimage="pauseho.gif"
+					
+					visible="wmpenabled:player.controls.pause" id="pausebutton"
+					>
+				</pausebutton>
+				<NEXTBUTTON left="284" top="186" zIndex="19" id="NEXTBUTTON"
+					width="39" height="43"
+					image="next.gif"
+					downimage="nextdn.gif"
+					hoverimage="nextho.gif"
+					>
+				</NEXTBUTTON>
+				<STOPBUTTON left="188" top="283" zIndex="19" id="STOPBUTTON"
+					width="43" height="39"
+					image="stop.gif"
+					downimage="stopdn.gif"
+					hoverimage="stopho.gif"
+									
+					>
+				</STOPBUTTON>
+				<PREVBUTTON left="94" top="186" zIndex="19" id="PREVBUTTON"
+					width="39" height="43"
+					image="prev.gif"
+					downimage="prevdn.gif"
+					hoverimage="prevho.gif"
+					>
+				</PREVBUTTON>
+			</subview>
+			<!-- End controls -->
+			
+			<!-- Controls 2 -->
+			<subview id="contr1" width="420" height="420" 
+				left="0" top="0" zIndex="28">
+				<buttongroup visible="true" width="90" height="90" zIndex="45" id="cont1" left="92" top="94" image="cont1.gif" HoverImage="cont1ho.gif" DownImage="cont1dn.gif" MappingImage="cont1map.gif" transparencyColor="#ff00ff" >
+					<buttonelement MappingColor="#00FF00" transparencyColor="#ff00ff" onClick = "showvis();"  id="visbutton"/>
+					<buttonelement MappingColor="#0000FF" sticky="true" down="JScript:player.settings.getMode('shuffle');" onclick="JScript:player.settings.setMode('shuffle',down);" upToolTip="Shuffle" downToolTip="Turn off Shuffle" />
+					<buttonelement MappingColor="#FF0000" sticky="true" down="JScript:player.settings.getMode('loop');" onclick="JScript:player.settings.setMode('loop',down);" upToolTip="Loop" downToolTip="Turn off loop"  />
+				</buttongroup> 
+			</subview>
+			
+			<subview id="contr2" width="420" height="420" 
+				left="0" top="0" zIndex="28">
+				<buttongroup visible="true" width="90" height="90" zIndex="45" id="cont2" left="235" top="231" image="cont2.gif" HoverImage="cont2ho.gif" DownImage="cont2dn.gif" MappingImage="cont2map.gif" transparencyColor="#ff00ff" >
+					<buttonelement MappingColor="#FF0000"  onClick = "showeq();"  uptooltip="Equalizer" />
+					<buttonelement MappingColor="#0000FF"  upTooltip="Open" onClick = "JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALL');" />
+					<buttonelement MappingColor="#00FF00" upToolTip="Playlist"  onClick = "playlist();" />
+				</buttongroup> 
+			</subview>
+			<!-- End controls 2 -->
+			
+			<!-- E-Anim -->
+			<subview id="eanim" left="157" top="154"
+				width="420" height="420"
+				backgroundImage="Displaybg2.gif"
+				zIndex="50"
+				>
+			
+				<button left="26" top="34" zIndex="50" id="eanimbut"
+					width="54" height="34"
+					image="e-anim.gif"
+										
+					>
+				</button>
+			</subview>
+			<!-- End E-anim -->
+			<!-- Display -->
+			<subview id="display" left="157" top="154"
+				width="420" height="420"
+				backgroundImage="Displaybg.gif"
+				zIndex="19"
+				>
+				
+				<button left="28" top="48" id="ready"
+					width="50" height="8"
+					image="ready.gif"
+					enabled = "false"
+									
+					>
+				</button>
+				<button left="28" top="48" zIndex="3" id="stopped"
+					width="50" height="8"
+					image="stopped.gif"
+					
+					visible="wmpenabled:player.controls.play"				
+					>
+				</button>
+
+				<button left="24" top="68" zIndex="9" uptooltip="Visit Homepage" cursor="hand"
+					width="57" height="13" onclick="player.launchURL('http://www.e-monee.com');" 
+					image="E-monee.gif" hoverimage="E-moneeho.gif" id="emoneelink"
+					>
+				</button>
+				<text id="Time" visible="true" zIndex="346"
+				 	left="35" top="24" width="35" height="13"
+                  			  justification="center" fontSmoothing="true"
+					ForegroundColor = "#235A72" fontSmoothing="true"
+					fontSize="8" FontType="Verdana" FontStyle="bold"
+                   		 value="wmpprop:player.controls.currentPositionString"
+                   		 >
+				</text>
+				<text id="metadata" zIndex="4"
+				 	 visible = "wmpenabled:player.controls.stop" 
+            	     			left="4" top="47" width="97" height="11"
+                			 justification="Center"
+               				 fontSize="7"  scrolling="true" scrollingAmount="2" scrollingDirection="left"
+					 fontStyle="bold" fontSmoothing="true"
+               				 ForegroundColor = "#235A72"
+					backgroundcolor="#A1CBFF"
+               				 value="wmpprop:player.currentmedia.name"
+					 textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+            	    		 >
+         	   		 </text>
+				
+				<CustomSlider id="seek"
+					Left="8" Top="89"
+					width="89" height="5"
+					direction="Horizontal" tiled="true"
+					zIndex="20"
+					min="0"
+					max="100"
+					borderSize="0"
+ 					image="bar.gif"
+					hoverimage="barhover.gif"
+					cursor="hand"
+					transparencyColor="#FF00FF"
+					PositionImage="barpos.gif"
+					enabled="true"
+           				max="wmpprop:player.currentmedia.duration"
+               				value="wmpprop:player.Controls.currentPosition"
+               				onDragEnd="player.controls.currentposition=value;"
+               				useForegroundProgress="true"
+               				foregroundProgress="wmpprop:player.network.downloadProgress"
+					tooltip="Seek"
+				/>
+				<CustomSlider id="volume"
+					Left="8" Top="11" zIndex="55"
+					width="89" height="5"
+					direction="Horizontal" tiled="true"
+					min="0"
+					max="100"
+					borderSize="0"
+					image="bar.gif"
+					hoverimage="barhover.gif"
+					cursor="hand"
+					transparencyColor="#FF00FF"
+					PositionImage="barpos.gif"
+					enabled="true"
+           				value="wmpprop:player.settings.volume"
+          				value_onchange="player.settings.volume = value" 
+					tooltip="Volume"
+					/>
+			</subview>
+			<!-- End Display -->
+			<!-- Volume for Extended Version
+			<subview id="volume" top="13" left="16" zIndex="40"
+				width="390" height="390"
+				backgroundImage="bodyvol.gif"
+				transparencyColor="#FF00FF"
+				>
+			
+				<CustomSlider
+					Left="0" Top="0" zIndex="55"
+					width="390" height="390"
+					direction="Horizontal" tiled="true"
+					min="0"
+					max="100"
+					borderSize="0"
+					ClippingColor="#FF00FF"
+					ClippingImage="bodyvol.gif"
+ 					image="volumeanim.jpg"
+					cursor="hand"
+					transparencyColor="#FF00FF"
+					PositionImage="volumepos.bmp"
+					enabled="true"
+           				value="wmpprop:player.settings.volume"
+          				value_onchange="player.settings.volume = value" 
+					/>
+			</subview>
+			-->
+			
+			<!-- Playlist -->
+			<subview id="playlistsub" left="157" top="154" visible="false"
+				width="105" height="105"
+				backgroundImage="Playlistbg.gif"
+				zIndex="20"
+				>
+				<playlist id="PlaylistFrame" zIndex="0"
+             	    left="4" top="12"
+					width="97"
+					height="90"
+					backgroundColor="#A1CBFF"
+            	    foregroundColor="#789BAB"
+					columnsVisible="false"
+                    columns="name=Name;Duration=Time"
+                    editbuttonsvisible="false"
+                    movebuttonsvisible="false"
+                    dropDownVisible="true"
+					visible="true"
+					disabledItemColor="#91B2C2"
+					itemPlayingBackgroundColor="#95B9E5"
+					itemPlayingColor="#456878">                		
+				</playlist> 
+			</subview>
+			<!-- End Playlist-->
+			
+			<!-- Eq -->
+			<subview id="eqsub" left="157" top="154" visible="false"
+				width="105" height="105"
+				backgroundImage="eqbg.gif"
+				zIndex="20"
+				>
+				<equalizerSettings id="eq" enable="true" left="0" top="0" width="105" height="105"/>
+					<slider id="eq1" borderSize="4" left="3" top ="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical" />
+					<slider id="eq2" borderSize="4" left="13" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" />
+					<slider id="eq3" borderSize="4" left="23" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" />
+					<slider id="eq4" borderSize="4" left="33" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" />
+					<slider id="eq5" borderSize="4" left="43" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" />
+					<slider id="eq6" borderSize="4" left="53" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" />
+					<slider id="eq7" borderSize="4" left="63" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" />
+					<slider id="eq8" borderSize="4" left="73" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" />
+					<slider id="eq9" borderSize="4" left="83" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" />
+					<slider id="eq10" borderSize="4" left="93" top="12" width="9" height="67" toolTip="Equaliser Adjustment" thumbImage="eqknob.gif" thumbDownImage="eqknobdn.gif" min="-14" max="14" value="wmpprop:eq.gainLeve110" value_onchange="eq.gainLeve110=value;" direction="vertical" />
+				
+				<button id="prevpreset"  left="3" top="81"
+					width="20" height="13"
+              	     image="prevpres.gif"
+             	     hoverImage="prevpresho.gif"
+               		 downImage="prevpresdn.gif"
+              		 transparencyColor="#FF00FF"
+               		 onMouseDown="eq.previousPreset();"
+					 uptooltip="Previous Preset"
+					 cursor="hand"
+                >
+           	    </button>
+				<text id="textpreset" left="23" top="81" width="60" fontstyle="bold"
+               	      justification="Center" fontSize="7" ForegroundColor = "#4C6F7F"
+                	  value="wmpprop:eq.currentPresetTitle"
+                    >
+                </text>
+				<button left="82" top="81"
+						width="20" height="13"
+            	       image="nextpres.gif"
+             		   hoverImage="nextpresho.gif"
+             		   downImage="nextpresdn.gif"
+             		   transparencyColor="#FF00FF"
+             		   onMouseDown="eq.nextPreset();"
+					   uptooltip="Next Preset"
+					   cursor="hand"
+               		 >
+            	</button>
+				<button left="46" top="95"
+                     image="reset.gif"
+					 HoverImage="resetho.gif"
+					 downImage="resetdn.gif"
+                     enabled="true"
+                     transparencyColor="#FF00FF"
+ 					 zIndex="1" value="reset"
+                     toolTip="Reset graphic equalizer controls"
+                     onClick="eq.reset();"
+					 cursor="hand"
+                     >
+               </button>
+				
+			</subview>
+			<!-- End eq -->
+			
+			<!-- Visual -->
+			<subview id="visual" left="0" top="0" width="420" height="420"  zIndex="22" 
+				transparencyColor="#FF00FF" visible = "wmpenabled:player.controls.pause"
+				
+				>
+					
+					<effects id="visEffects"
+						clippingImage		= "vismask.gif"
+						clippingColor		= "#FF00FF"
+          		        left="0" top="0" width="420" height="420"
+          		        windowed="false" zIndex="31" 
+           		        currentEffectType="ambience"
+						visible = "false"
+						onClick="JScript:visEffects.next();;"
+						onDblClick="JScript:visEffects.settings();"
+                
+           		  	   >
+         			 </effects>
+					 <subview  id="keysub" Zindex="32"
+					 	width="185" height="185" left="116" top="114"
+						transparencyColor="#FF00FF" visible = "wmpenabled:player.controls.pause"
+						>
+						
+						<button id="keyfreeze" zIndex="34"
+					 		clippingImage		= "keymask.gif"
+							clippingColor		= "#FF00FF"
+          		       		left="0" top="0" width="185" height="185"
+							visible = "wmpenabled:player.controls.play"
+							image="keyanimfreeze.gif"
+							enabled="false"
+							/>
+							
+					 	<button id="key" zIndex="33"
+					 		clippingImage		= "keymask.gif"
+							clippingColor		= "#FF00FF"
+          		       		left="0" top="0" width="185" height="185"
+							visible = "true"
+							image="keyanim.gif"
+							enabled="false"
+							/>
+					 </subview>
+					
+			</subview>
+				
+			<!-- End Visual -->
+				
+			<subview id="video" left="84" top="81" width="250" height="250"  zIndex="222" 
+				transparencyColor="#FF00FF" visible = "false"
+				backgroundImage="vidbg.gif"
+				
+				>
+					<CustomSlider tooltip="Seek"
+						Left="80" Top="55"
+						width="89" height="5"
+						direction="Horizontal" tiled="true"
+						zIndex="20"
+						min="0"
+						max="100"
+						borderSize="0"
+ 						image="bar.gif"
+						hoverimage="barhover.gif"
+						cursor="hand"
+						transparencyColor="#FF00FF"
+						PositionImage="barpos.gif"
+						enabled="true"
+           				max="wmpprop:player.currentmedia.duration"
+               			value="wmpprop:player.Controls.currentPosition"
+               			onDragEnd="player.controls.currentposition=value;"
+               			useForegroundProgress="true"
+               			foregroundProgress="wmpprop:player.network.downloadProgress"
+					/>
+					<CustomSlider
+						Left="80" Top="190" zIndex="55" tooltip="Volume"
+						width="89" height="5"
+						direction="Horizontal" tiled="true"
+						min="0"
+						max="100"
+						borderSize="0"
+						image="bar.gif"
+						hoverimage="barhover.gif"
+						cursor="hand"
+						transparencyColor="#FF00FF"
+						PositionImage="barpos.gif"
+						enabled="true"
+           				value="wmpprop:player.settings.volume"
+          				value_onchange="player.settings.volume = value" 
+						/>
+					<video id="vid" 
+							left="35" top="64" width="178" height="121"
+          		       		zIndex="223" 
+							windowless = "false"
+							maintainAspectRatio = "true"
+							shrinkToFit = "true"
+							onVideoStart = "JScript:StartVideo();"
+							onVideoEnd = "JScript:EndVideo();"
+							
+							fullscreen = "false"
+							onClick = "JScript:vid.fullscreen=true;"
+							toolTip = "Click to go Fullscreen"
+
+							>
+					</video>
+					<buttongroup mappingimage="vidcontmap.gif" image="vidcont.gif" hoverimage="vidcontho.gif" downimage="vidcontdn.gif" left="65" top="200" width="117" height="17">
+						<prevelement mappingcolor="#000000" uptooltip="Previous"/>
+						<playelement mappingcolor="#FF0000" uptooltip="Play" tabStop="wmpprop:player.controls.play"/>
+						<stopelement mappingcolor="#FFFFFF" uptooltip="Stop"/>
+						<buttonelement mappingcolor="#00FF00" uptooltip="Open" onClick = "JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALL');"/>
+						<nextelement mappingcolor="#0000FF" uptooltip="Next"/>
+						
+					</buttongroup>
+					<pausebutton left="113" top="202" image="vidpause.gif" hoverimage="vidpauseho.gif" downimage="vidpausedn.gif" visible="wmpenabled:player.controls.pause"	/>
+					<button image="vidback.gif" transparencycolor="#FF00FF" left="81" top="14" hoverimage="vidbackho.gif" onClick="Jscript:endVideo()" />
+				</subview>
+				<!-- Backbutton -->
+				<subview id="backb" left="173" top="262" visible="false" width="73" height="7"	zIndex="35"
+				>
+					<button Image="backtomain.gif" width="73" height="7" onClick="Jscript:wipem();" cursor="hand" />
+				</subview>
+				<!-- End Backbutton -->
+				
+				<!-- Info -->
+				<subview id="info" left="84" top="81" width="250" height="250"  zIndex="422" 
+					transparencyColor="#FF00FF" visible = "false"	
+					backgroundimage="infobg.gif">
+					<button image="info-about.gif" left="50" top="51" hoverimage="info-aboutho.gif" onClick="Jscript:showinfo1()" />
+					<button image="info-contact.gif" left="139" top="51" hoverimage="info-contactho.gif" onClick="Jscript:showcontact()" />
+					<button image="info-links.gif" left="102" top="51" hoverimage="info-linksho.gif" onClick="Jscript:showlinks()" />
+					
+							
+					<button  image="infoback.gif" left="81" top="204" hoverimage="infobackho.gif" onClick="Jscript:wipem()" />
+					
+					<subview id="info1"	width="250" height="250" visible="false" zIndex="423">
+						<button left="50" top="51" image="info-aboutho.gif"/>
+						<button left="45" top="69" image="info1.gif" width="143" height="125" />
+						<button image="infodown.gif" left="188" top="183" hoverimage="infodownho.gif" onClick="Jscript:showinfo2()" />
+					</subview>
+					<subview id="info2"	width="250" height="250" visible="false" zIndex="423">
+						<button left="50" top="51" image="info-aboutho.gif"/>
+						<button image="infoup.gif" left="188" top="62" hoverimage="infoupho.gif" onClick="Jscript:showinfo1()" />
+						<button left="45" top="69" image="info2.gif" width="143" height="125" />
+						<button image="infodown.gif" left="188" top="183" hoverimage="infodownho.gif" onClick="Jscript:showinfo3()" />
+					</subview>
+					<subview id="info3"	width="250" height="250" visible="false" zIndex="423">
+						<button left="50" top="51" image="info-aboutho.gif"/>
+						<button image="infoup.gif" left="188" top="62" hoverimage="infoupho.gif" onClick="Jscript:showinfo2()" />
+						<button left="45" top="69" image="info3.gif" width="143" height="125" />
+						<button image="infodown.gif" left="188" top="183" hoverimage="infodownho.gif" onClick="Jscript:showinfo4()" />
+					</subview>
+					<subview id="info4"	width="250" height="250" visible="false" zIndex="423">
+						<button left="50" top="51" image="info-aboutho.gif"/>
+						<button image="infoup.gif" left="188" top="62" hoverimage="infoupho.gif" onClick="Jscript:showinfo3()" />
+						<button left="45" top="69" image="info4.gif" width="143" height="125" />
+						
+					</subview>
+					<subview id="links"	width="250" height="250" visible="false" zIndex="423">
+						<button left="102" top="51" image="info-linksho.gif"  />
+						<buttongroup left="45" top="69" image="infolinks.gif" hoverimage="infolinksho.gif" mappingimage="infolinksmap.gif" width="143" height="125" >
+							<buttonelement mappingcolor="#000000" uptooltip="Visit Homepage"  cursor="hand" onclick="player.launchURL('http://www.e-monee.com/');"/>
+							<buttonelement mappingcolor="#ffffff" uptooltip="Help and FAQ's"  cursor="hand" onclick="player.launchURL('http://www.e-monee.com/pagehelp.htm');"/>
+							<buttonelement mappingcolor="#FF0000" uptooltip="New Account"  cursor="hand" onclick="player.launchURL('https://secure.e-monee.com/e-monee/forms/signup.htm');"/>
+							<buttonelement mappingcolor="#00FF00" uptooltip="Access Account"  cursor="hand" onclick="player.launchURL('http://secure2.e-monee.com/e-monee/members.php3');"/>
+							<buttonelement mappingcolor="#0000FF" uptooltip="News"  cursor="hand" onclick="player.launchURL('http://www.e-monee.com/pagenews.htm');"/>
+							<buttonelement mappingcolor="#FFFF00" uptooltip="College By College"  cursor="hand" onclick="player.launchURL('http://www.collegebycollege.com/indexIE.html');"/>
+						</buttongroup>
+						
+					</subview>
+					<subview id="contact"	width="250" height="250" visible="false" zIndex="423">
+						<button left="139" top="51" image="info-contactho.gif" />
+						<buttongroup left="45" top="69"  image="infocontact.gif" hoverimage="infocontactho.gif" mappingimage="infocontactmap.gif" width="143" height="125" >
+							
+							<buttonelement mappingcolor="#ff00ff"  />
+							<buttonelement mappingcolor="#0000FF" uptooltip=""  cursor="hand" onclick="player.launchURL('mailto:info@e-monee.net');"/>
+							<buttonelement mappingcolor="#ffffff" uptooltip=""  cursor="hand" onclick="player.launchURL('mailto:support@e-monee.net');"/>
+							
+						</buttongroup>
+						<button image="infodown.gif" left="188" top="183" hoverimage="infodownho.gif" onClick="Jscript:showcontact2()" />						
+					</subview>
+					<subview id="contact2"	width="250" height="250" visible="false" zIndex="423">
+						<button left="139" top="51" image="info-contactho.gif" />
+						<button image="infoup.gif" left="188" top="62" hoverimage="infoupho.gif" onClick="Jscript:showcontact()" />
+						<buttongroup left="45" top="69"  image="infocontact2.gif" hoverimage="infocontact2ho.gif" mappingimage="infocontact2map.gif" width="143" height="125" >
+							
+							<buttonelement mappingcolor="#ff00ff"  />
+							<buttonelement mappingcolor="#000000" uptooltip="" cursor="hand" onclick="player.launchURL('mailto:customerservice@e-monee.net');"/>
+							
+						</buttongroup>
+						</subview>
+				</subview>
+				
+				<!-- End Info -->
+			
+			<!-- Credits -->
+				<subview id="credits" left="84" top="81" width="250" height="250"  zIndex="422" 
+					transparencyColor="#FF00FF" visible = "false"	
+					backgroundimage="creditsbg.gif">
+					<button  image="trans.gif" left="49" top="58" width="150" height="16" hoverimage="theskinsho.gif" cursor="hand" onClick="player.launchURL('http://www.theskinsfactory.com');" />
+					<button  image="infoback.gif" left="81" top="204" hoverimage="infobackho.gif" onClick="Jscript:wipem()" />
+					<button  image="trans.gif" left="58" top="162" width="132" height="13" hoverimage="infomailho.gif" cursor="hand" onClick="player.launchURL('mailto:info@theskinsfactory.com');" />
+				</subview>
+				<button image="e-button.gif" width="65" height="36" left="176" top="363" zIndex="450" hoverimage="e-buttonho.gif" downimage="e-buttondn.gif" onClick="Jscript:showinfo()" uptooltip="E-monee Information"/>
+
+		</subview>
+	
+	
+</view>
+	
+</theme>

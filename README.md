@@ -6,7 +6,17 @@ The successor to [music-player-skin](https://github.com/sidhyatikku/music-player
 
 ## Status
 
-Early work in progress. The music library and YouTube-backed playback carry over from music-player-skin; the skins are being ported one at a time.
+Early work in progress. **Half-Life 2** is ported: the three-stage shutter intro and its sounds, the playlist (which doubles as the music library), equalizer, visualizations, and the hidden info gallery behind the lambda logo. The other skins are being ported one at a time; see [docs/porting-a-skin.md](docs/porting-a-skin.md).
+
+Music comes from YouTube through a hidden player, so visualizations are simulated and the equalizer remembers its settings without changing the sound.
+
+## How it works
+
+- `scripts/skins/import-skin.mjs` turns an original `.wmz` into web-ready assets (real transparency, sprite-sheet animations, button hit regions, slider value maps, sounds) and a typed manifest.
+- `components/wmp/` reimplements WMP's skin elements in React: buttons, button groups, sliders, text, windows, sounds, preferences, timers, playlist, visualizer.
+- `components/skins/<id>/` holds one hand-ported skin each, translated from the original layout and JScript.
+- `contexts/player-context.tsx` gives skins a WMP-shaped player API over the YouTube player.
+- `docs/skin-specs/` has research notes for every skin, including its easter eggs.
 
 ## Getting started
 

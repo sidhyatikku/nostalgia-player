@@ -1,0 +1,52 @@
+<THEME id="Summary" title="iPod Shuffle Red" author="Mediaworks" Copyright="©2020 Mediaworks. All Rights Reserved">
+    <VIEW
+        clippingColor = "#FF00FF"
+        backgroundImage = "background.bmp"
+        titleBar = "false">
+         
+        <BUTTONGROUP
+            mappingImage = "map.bmp"> 
+                
+        <BUTTONELEMENT
+            mappingColor = "#00FF00"
+            upToolTip = "Play"
+            onClick="jscript:player.controls.play();" />
+                
+        <BUTTONELEMENT
+            mappingColor = "#0000FF"
+            upToolTip = "Pause"
+            onClick="jscript:player.controls.pause();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#007F7F"
+            upToolTip = "Stop"
+            onClick="jscript:player.controls.stop();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#00FFFF"
+            upToolTip = "Next"
+            onClick="jscript:player.controls.next();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#FF7F00"
+            upToolTip = "Previous"
+            onClick="jscript:player.controls.previous();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#FF0000"
+            upToolTip = "Minimize"
+            onClick="jscript:view.minimize();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#FFFF00"
+            upToolTip = "Return to Full Mode"
+            onClick="jscript:view.returnToMediaCenter();" />
+                          
+        <BUTTONELEMENT
+            mappingColor = "#7F7F7F"
+            upToolTip = "Close"
+            onClick = "JScript: view.close(); " />
+                
+        </BUTTONGROUP>
+    </VIEW>
+</THEME>

@@ -1,0 +1,83 @@
+<theme id="Elvis" author="Designer: Joe Walker, Developer: Jon Munro" copyright="(c)2002 Tattoo Media, Inc. All rights reserved.">
+	<!--Elvis SKIN-->
+	<view width="543" height="396" id="ElvisSkin" titleBar="false" scriptFile="Elvis.js;res://wmploc.dll/RT_TEXT/#132;" resizable="false" onClose="OnClose();" onLoad="Init();" onTimer="OnTimerTick();" timerInterval="333" backgroundColor="none" tabStop="false">
+		<player PlayState_onchange="OnPlayStateChange();" OpenState_onchange="OnOpenStateChange();">
+			<CONTROLS currentPosition_onchange="updateProgress();"/>
+		</player>
+		<!-- Elvis Main Image -->
+		<subview id="ElvisBody" zIndex="2" left="208" top="0" width="335" height="396" backgroundImage="elvis_body_mask.gif" transparencyColor="white">
+			<buttonGroup image="elvis_body.jpg" mappingImage="elvis_body_map.gif" hoverImage="elvis_body_down.jpg" downImage="elvis_body_down.jpg" clippingImage="elvis_body_mask.gif" clippingColor="white" left="0" top="0" width="335" height="396" showBackground="true">			
+				<buttonelement mappingColor="#CCFFCC" onClick="show('eq');" upToolTip="Display Graphic  Equalizer"/>
+				<buttonelement mappingColor="#99FF99" onClick="show('playlist');" upToolTip="Show Playlist"/>
+				<buttonelement mappingColor="#66FF66" onClick="javascript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALL');" upToolTip="Open File"/>
+				<buttonelement mappingColor="#336633" onClick="show('vid');" upToolTip="Show Video"/>
+				<buttonelement mappingColor="#33FF33" onClick="view.minimize()" upToolTip="Minimize To Task Bar"/>
+				<buttonelement mappingColor="#00FF00" onClick="savePrefs();view.returnToMediaCenter()" upToolTip="Return To Media Center"/>
+				<buttonelement mappingColor="#99CC99" onClick="savePrefs();view.close()" upToolTip="Exit Windows Media Player"/>	
+				<playelement mappingColor="#00CC00"/>
+				<nextelement mappingColor="#33CC33"/>
+				<pauseelement mappingColor="#669966"/>
+				<stopelement mappingColor="#339933"/>
+				<prevelement mappingColor="#009900"/>				
+			</buttonGroup>
+
+			<!-- Progress bar Slider -->
+			<slider id="ElvisProgress" borderSize="7" left="52" top="92" transparencyColor="#CCCCCC" width="130" height="12" tiled="true" toolTip="Media Position" thumbImage="progress_slider.gif" min="0" max="wmpprop:player.currentMedia.duration" onmouseup="player.controls.currentPosition = ElvisProgress.value;" direction="horizontal" tabStop="true"/>
+			<!-- Song title and current timing text areas, also source flags and stream rates-->
+			<text id="tNet" left="57" top="105" width="30" toolTip="Media is streaming from the Internet" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="NET" visible="true" tabStop="false"/>
+			<text id="tLocal" left="jscript:tNet.left+33" top="jscript:tNet.top" width="50" toolTip="Media is playing off local drive" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="LOCAL" visible="true" tabStop="false"/>
+			<text id="tCD" left="jscript:tNet.left+83" top="jscript:tNet.top" width="25" toolTip="An Audio CD is playing." foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="CD" visible="true" tabStop="false"/>
+			<text id="metadataBufferingProg" left="66" top="75" width="25" toolTip="Buffering Progress" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="right" value="wmpprop:player.network.bufferingProgress" visible="true" tabStop="false"/>
+			<text id="tBufferPercent" left="jscript:metadataBufferingProg.left+25"	 top="jscript:metadataBufferingProg.top" width="25" toolTip="Buffering Progress" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="%" visible="true" tabStop="false"/>
+			<text id="tAtSign" left="jscript:tBufferPercent.left+11" top="jscript:metadataBufferingProg.top" width="10" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="@" visible="true" tabStop="false"/>
+			<text id="metadataBandWidth2" left="jscript:tAtSign.left+10" top="jscript:metadataBufferingProg.top" width="30" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="right" visible="true" tabStop="false"/>
+			<text id="tBandWidthUnits" left="jscript:metadataBandWidth2.left+30" top="jscript:metadataBufferingProg.top" width="25" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" fontStyle="normal" justification="left" value="kbps" visible="true" tabStop="false"/>
+			<text id="ElvisTime" left="jscript:tBandWidthUnits.left+28" top="jscript:metadataBufferingProg.top" width="30" foregroundColor="#FFFFFF" fontSize="8" fontStyle="normal" justification="center" scrollingDelay="8" scrollingAmount="1" tabStop="false"/>
+		</subview>
+
+		<!-- Elvis Visualization-->
+		<subview id="Elvis_fx" zIndex="2" visible="false" left="256" top="267" width="228" height="127" backgroundImage="viz_mask.gif" backgroundColor="none" transparencyColor="#FFFFFF">
+			<effects id="Elvis_effects" visible="true" width="228" height="127" windowed="false" left="0" top="0" onClick="Elvis_effects.next();" tabStop="false"/>
+			<subview id="fx_btn" zIndex="2" visible="true" left="100" top="53" width="21" height="15">
+				<button id="btnViz" image="viz_btn.gif" hoverImage="viz_btn_MO.gif"  transparencyColor="#FFFFFF" left="0" top="0" width="21" height="15" onClick="fx();" upToolTip="Show Visualization" cursor="Hand" tabStop="true"/>
+			</subview>
+		</subview>
+		
+		<!-- Elvis Volume Drawer-->
+		<subview id="ElvisVolumeTray" zIndex="1" left="238" top="310" width="147" height="34" backgroundImage="elvis_volume_mask.gif" transparencyColor="white">
+			<buttonGroup image="elvis_volumetab.jpg" hoverImage="elvis_volumetab_MO.jpg" downImage="elvis_volumetab_MO.jpg" mappingImage="elvis_volume_MAP.gif" left="0" top="0" width="147" height="34" showBackground="true" tabStop="true">
+				<buttonelement mappingColor="#FF0404" onClick="slideVolumeTray();" upToolTip="Open/Close Volume Drawer" cursor="hand" tabStop="true"/>
+			</buttonGroup>
+			<!--Volume control slider-->
+			<slider id="ElvisVolControl" borderSize="5" top="12" left="28" transparencyColor="#CCCCCC" width="100" height="15" tiled="true" toolTip="Volume Control" thumbImage="elvis_volume_slider.gif" cursor="hand" min="0" max="100" value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;player.settings.mute='false';" direction="horizontal" tabStop="false"/>
+		</subview>
+		
+		<!-- Elvis Drawer-->
+		<subview id="ElvisTray" zIndex="1" left="238" top="60" width="274" height="252" backgroundImage="elvis_tray_mask.gif" transparencyColor="white" onEndMove="onEndPLMove();" tabStop="false">
+		<buttonGroup image="elvis_tray.jpg" mappingImage="elvis_tray_map.gif" hoverImage="elvis_tray_down.jpg" downImage="elvis_tray_down.jpg" clippingImage="elvis_tray_mask.gif" clippingColor="white" left="0" top="0" width="274" height="252" showBackground="true" tabStop="false">			
+				<!--<buttonelement mappingColor="#FF0000" onClick="slideElvisTray()" upToolTip="Open/Close Drawer" tabStop="false"/>-->
+			</buttonGroup>		
+			<subview id="Elvis_eq" zIndex="2" left="60" top="50" width="150" height="200" visible="false">
+				<equalizerSettings id="ElvisEQS" enable="true"/>
+				<button image="elvis_eqslots.gif" transparencyColor="#00FF00" top="0" left="4" width="143" height="75" tabStop="false"/>
+				<slider id="eq1" borderSize="5" left="0" top="0" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel1" value_onchange="ElvisEQS.gainLevel1=value;" direction="vertical" transparencyColor="#C0C0C0" tabStop="true"/>
+				<slider id="eq2" borderSize="5" left="jscript:eq1.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel2" value_onchange="ElvisEQS.gainLevel2=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq3" borderSize="5" left="jscript:eq2.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel3" value_onchange="ElvisEQS.gainLevel3=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq4" borderSize="5" left="jscript:eq3.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel4" value_onchange="ElvisEQS.gainLevel4=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq5" borderSize="5" left="jscript:eq4.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel5" value_onchange="ElvisEQS.gainLevel5=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq6" borderSize="5" left="jscript:eq5.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel6" value_onchange="ElvisEQS.gainLevel6=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq7" borderSize="5" left="jscript:eq6.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel7" value_onchange="ElvisEQS.gainLevel7=value;" direction="vertical" transparencyColor="#C0C0C0"/>
+				<slider id="eq8" borderSize="5" left="jscript:eq7.left+20;" top="jscript:eq1.top;" width="10" height="75" toolTip="Graphic Equalizer Control" thumbImage="elvis_eqknob.gif" min="-14" max="14" value="wmpprop:ElvisEQS.gainLevel8" value_onchange="ElvisEQS.gainLevel8=value;" direction="vertical" transparencyColor="#C0C0C0"/>				
+				<button id="btnEQReset" image="reset_bttn.gif" hoverImage="reset_bttn_MO.gif" transparencyColor="#FF33CC" left="40" top="90" width="76" height="23" onclick="ElvisEQS.Reset(); balance.Reset();" cursor="Hand" upToolTip="Reset EQ" tabStop="false" />
+			</subview>
+			<subview id="Elvis_vid" zIndex="2" left="40" top="33" width="172" height="132" backgroundImage="video_screen.jpg" tabStop="false">
+				<video id="Elvis_video" visible="false" width="160" height="120" left="5" top="5"	 tabStop="false"/>
+			</subview>
+			<!-- Elvis Playlist-->
+			<subview id="Elvis_pl" zIndex="2" left="40" top="38" width="170" height="120" visible="false" tabStop="false">
+				<playlist id="Elvis_playlist" left="0" top="0" width="170" height="120" columnsVisible="false" columns="name=Name" dropDownVisible="true" backgroundColor="#C2971B" foregroundColor="black" itemPlayingBackgroundColor="#663366" playlistItemsVisible="true" visible="false" tabStop="false"/>
+			</subview>
+			<button id="btnTrayClose" image="transparent.bmp" hoverImage="tray_closebttn.gif" transparencyColor="#FF33CC" left="15" top="84" width="14" height="13" onclick="hideTrayItems(); closeElvisTray();" cursor="Hand" upToolTip="Close" tabStop="false"/>
+		</subview>
+	</view>
+</theme>

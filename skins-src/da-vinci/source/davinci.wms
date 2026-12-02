@@ -1,0 +1,604 @@
+<!--
+	(C)2001 Microsoft Corporation. All rights reserved.
+-->
+
+<theme
+	id								= "Plus! da Vinci"
+	author							= "Microsoft Corporation"
+	copyright						= "(C)2001 Microsoft Corporation. All rights reserved."
+	>
+	
+	<view
+		backgroundColor				= "none"
+		zIndex						= "0"
+		width						= "626"
+		height						= "548"
+		titleBar					= "false"
+		resizable					= "false"
+		scriptFile					= "davinci.js;res://wmploc.dll/RT_TEXT/#132;"
+		onLoad						= "Init();"
+		onClose						= "OnClose();"
+		>
+
+		<subview
+			id						= "svDisplay"
+			left					= "jscript:iVideoSmallLeft"
+			top						= "jscript:iVideoSmallTop"
+			width					= "jscript:iVideoSmallWidth"
+			height					= "jscript:iVideoSmallHeight"
+			zIndex					= "6"
+			>
+			
+			<effects
+				id						= "Visualizer"
+				visible					= "true"
+				left					= "0"
+				top						= "0"
+				width					= "jscript:iVideoSmallWidth"
+				height					= "jscript:iVideoSmallHeight"
+                windowed                = "true"
+			    onClick					= "Visualizer.previous();"
+				currentEffectType		= "wmpprop:mediacenter.effectType"
+				currentPreset			= "wmpprop:mediacenter.effectPreset"
+			/>
+			
+			<video
+				id						= "Video"
+				visible					= "false"
+				left					= "0"
+				top						= "0"
+				width					= "jscript:iVideoSmallWidth"
+				height					= "jscript:iVideoSmallHeight"
+				shrinkToFit				= "true"
+				stretchToFit			= "true"
+				onvideostart			= "VideoStart();"
+				onvideoend				= "VideoEnd();"
+			/>
+			
+			<button
+				id					= "btnAlbumArt"
+				left				= "0"
+				top					= "0"
+				width				= "jscript:iVideoSmallWidth"
+				height				= "jscript:iVideoSmallHeight"
+				visible				= "false"
+				image				= "WMPImage_AlbumArtSmall"
+			/>
+		</subview>
+		
+		<!--					-->
+		<!-- Screen Controls	-->
+		<!--					-->
+
+		<subview
+			id					= "svScreenCtrls"
+			left				= "jscript:iScreenCtrlsSmallLeft"
+			top					= "jscript:iScreenCtrlsSmallTop"
+			zIndex				= "3"
+			width				= "105"
+			height				= "21"
+			>
+			
+			<buttongroup
+				left				= "0"
+				top					= "0"
+				mappingImage		= "btn_screen_controls_colormap.bmp"
+				image				= "btn_screen_controls_default.bmp"
+				hoverImage			= "btn_screen_controls_rv.bmp"
+				downImage			= "btn_screen_controls_down.bmp"
+				>
+				
+				<buttonelement
+					mappingColor	= "#00FF00"
+					upToolTip		= "Return to Full Mode"
+					onClick			= "view.returnToMediaCenter();"
+				/>
+				
+				<buttonelement
+					mappingColor	= "#00CC00"
+					upToolTip		= "Small Screen"
+					onClick			= "ShowVideoSmall();"
+				/>
+				
+				<buttonelement
+					mappingColor	= "#009900"
+					upToolTip		= "Size 320x240"
+					onClick			= "ShowVideo320();"
+				/>
+
+				<buttonelement
+					mappingColor	= "#006600"
+					upToolTip		= "Full Screen"
+					onClick			= "Video.fullScreen=true;"
+				/>
+			</buttongroup>
+		</subview>
+		
+		<!--									-->
+		<!-- Volume Control / Minimize / Close	-->
+		<!--									-->
+
+		<subview
+			id						= "svVolume"
+			left					= "jscript:iVolumeSmallLeft"
+			top						= "jscript:iVolumeSmallTop"
+			zIndex					= "2"
+			backgroundImage			= "img_volume_area.bmp"
+			backgroundTiled			= "false"
+			transparencyColor		= "#FF00FF"
+			>
+			
+			<button
+				left				= "17"
+				top					= "5"
+				image				= "btn_minimize_default.bmp"
+				hoverImage			= "btn_minimize_rv.bmp"
+				downImage			= "btn_minimize_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Minimize"
+				onClick				= "view.minimize();"
+			/>
+			
+			<button
+				left				= "34"
+				top					= "5"
+				image				= "btn_close_default.bmp"
+				hoverImage			= "btn_close_rv.bmp"
+				downImage			= "btn_close_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Close"
+				onClick				= "view.close();"
+			/>
+			
+			<slider
+				id					= "volume"
+				zIndex				= "3"
+				left				= "17"
+				top					= "37"
+				width				= "13"
+				height				= "79"
+				borderSize			= "9"
+				direction			= "vertical"
+				toolTip				= "Volume"
+				thumbImage			= "btn_volume_slider_default.bmp"
+				thumbHoverImage		= "btn_volume_slider_rv.bmp"
+				thumbDownImage		= "btn_volume_slider_down.bmp"
+				transparencyColor	= "#FF00FF"
+				min					= "0"
+				max					= "100"
+				value				= "wmpprop:player.settings.volume"
+				value_onchange		= "player.settings.volume=value;player.settings.mute='false';"
+			/>
+		</subview>
+		
+		<subview
+			id						= "svMain"
+			zIndex					= "1"
+			left					= "0"
+			top						= "jscript:iBaseOffsetTop"
+			backgroundImage			= "img_davinci_base_screen.bmp"
+			transparencyColor		= "#FF00FF"
+			>
+			
+			<text
+				id					= "txtMedia"
+				left				= "302"
+				top					= "173"
+				width				= "108"
+				height				= "16"
+				zIndex				= "2"
+				justification		= "center"
+				foregroundColor		= "white"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.name"
+			/>
+			
+			<text
+				id					= "txtDuration"
+				left				= "416"
+				top					= "173"
+				width				= "33"
+				height				= "16"
+				zIndex				= "2"
+				justification		= "center"
+				foregroundColor		= "white"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.durationString"
+			/>
+			
+			<!--					-->
+			<!-- Option Buttons		-->
+			<!--					-->
+
+			<buttongroup
+				left				= "186"
+				top					= "220"
+				zIndex				= "2"
+				mappingImage		= "btn_option_set_colormap.bmp"
+				image				= "btn_option_set_default.bmp"
+				hoverImage			= "btn_option_set_rv.bmp"
+				downImage			= "btn_option_set_down.bmp"
+				>
+			
+				<buttonelement
+					mappingColor	= "#0033CC"
+					upToolTip		= "Display album art"
+					onClick			= "DisplayAlbumArt();"
+				/>
+			
+				<buttonelement
+					mappingColor	= "#3366FF"
+					upToolTip		= "Next visualization"
+					onClick			= "DisplayVisualizer(); Visualizer.next();"
+				/>
+			
+				<buttonelement
+					id				= "btnEqualizerToggle"
+					mappingColor	= "#6699FF"
+					upToolTip		= "Open audio controls"
+					onClick			= "ToggleEqualizer();"
+				/>
+			
+				<buttonelement
+					id				= "btnPlaylistToggle"
+					mappingColor	= "#66CCFF"
+					upToolTip		= "Open playlist"
+					onClick			= "TogglePlaylist();"
+				/>
+			</buttongroup>
+
+            <slider
+				id					= "seek"
+				zIndex				= "2"
+				left				= "297"
+				top					= "275"
+				width				= "155"
+				height				= "7"
+				toolTip				= "Seek"
+				slide				= "false"
+				thumbImage			= "btn_progress_slider_default.bmp"
+				thumbHoverImage		= "btn_progress_slider_rv.bmp"
+				thumbDownImage		= "btn_progress_slider_down.bmp"
+				transparencyColor	= "#FF00FF"
+				borderSize			= "7"
+				min					= "0"
+				max					= "wmpprop:player.currentMedia.duration"
+				value				= "wmpprop:player.controls.currentPosition"
+				onDragEnd			= "player.controls.currentPosition=value;"
+				useForegroundProgress="true"
+				foregroundProgress	= "wmpprop:player.network.downloadProgress"
+			/>
+
+			<!--					-->
+			<!--	Play Controls	-->
+			<!--					-->
+
+			<buttongroup
+				left				= "304"
+				top					= "287"
+				zIndex				= "2"
+				mappingImage		= "btn_play_controls_colormap.bmp"
+				image				= "btn_play_controls_default.bmp"
+				hoverImage			= "btn_play_controls_rv.bmp"
+				downImage			= "btn_play_controls_down.bmp"
+				disabledImage		= "btn_play_controls_disabled.bmp"
+				>
+			
+				<stopelement
+					mappingColor	= "#FFCC00"
+				/>
+			
+				<prevelement
+					mappingColor	= "#FF9900"
+				/>
+			
+				<playelement
+					mappingColor	= "#FF6600"
+					tabStop			= "wmpenabled:player.controls.play();"
+				/>
+			
+				<nextelement
+					mappingColor	= "#FF3300"
+				/>
+			
+				<pauseelement
+					mappingColor	= "#CC0000"
+				/>
+			</buttongroup>
+
+			<button
+				id					= "btnDrawerToggle"
+				left				= "367"
+				top					= "328"
+				zIndex				= "2"
+				visible				= "true"
+				image				= "btn_drawer_default.bmp"
+				hoverImage			= "btn_drawer_rv.bmp"
+				downImage			= "btn_drawer_down.bmp"
+				onClick				= "DrawerToggle();"
+				upToolTip			= "Open playlist"
+			/>
+		</subview>
+
+		<!--				-->
+		<!--	Drawer		-->
+		<!--				-->
+
+		<subview
+			id						= "svDrawer"
+			enabled					= "true"
+			visible					= "true"
+			left					= "264"
+			top						= "jscript:iDrawerClosedPos"
+			zIndex					= "-1"
+			backgroundImage			= "img_drawer.bmp"
+			backgroundTiled			= "false"
+			transparencyColor		= "#FF00FF"
+			onEndMove				= "DrawerEndMove();"
+			>
+			
+			<button
+				id					= "btnDrawerClose"
+				left				= "171"
+				top					= "38"
+				visible				= "false"
+				image				= "btn_close_drawer_default.bmp"
+				hoverImage			= "btn_close_drawer_rv.bmp"
+				downImage			= "btn_close_drawer_down.bmp"
+				transparencyColor	= "#FF00FF"
+				onClick				= "DrawerClose();"
+			/>
+
+			<playlist
+				id				= "playlist"
+				left			= "32"
+				top				= "57"
+				width			= "156"
+				height			= "120"
+				dropDownVisible	= "true"
+                visible			= "false"
+				backgroundcolor	= "#000000"
+				foregroundcolor	= "#FFFFFF"
+				columnsVisible	= "false"
+				columns			= "name=Name;Duration=Time"
+				playlistItemsVisible = "true"
+			/>
+
+			<subview
+				id					= "svEqualizer"
+				zIndex				= "1"
+				visible				= "false"
+				left				= "27"
+				top					= "57"
+				width				= "166"
+				height				= "133"
+				>
+
+				<equalizerSettings
+					id				= "eq"
+				/>
+
+                <text
+					value			= "bass"
+					left			= "2"
+					top				= "10"
+					width			= "58"
+					justification	= "right"
+					foregroundColor	= "black"
+					fontSize		= "9"
+					fontType		= "Verdana"
+                    >
+                </text>
+				
+				<slider
+					id				= "bass"
+					left			= "65"
+					top				= "10"
+					width			= "100"
+					height			= "13"
+					borderSize		= "8"
+					direction		= "horizontal"
+					toolTip			= "Bass"
+					backgroundImage	= "img_eq_slider_track_5.bmp"
+					tiled			= "true" 
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-14"
+					max				= "14"
+                    value			= "wmpprop:eq.gainLevel1"
+                    value_onchange	= "AdjustAudio(); eq.gainLevel1 = value;"
+				/>
+
+                <text
+					value			= "treble"
+					left			= "2"
+					top				= "32"
+					width			= "58"
+					justification	= "right"
+					foregroundColor	= "black"
+					fontSize		= "9"
+					fontType		= "Verdana"
+                    >
+                </text>
+				
+				<slider
+					id				= "treble"
+					left			= "65"
+					top				= "32"
+					width			= "100"
+					height			= "13"
+					borderSize		= "8"
+					direction		= "horizontal"
+					toolTip			= "Treble"
+					backgroundImage	= "img_eq_slider_track_5.bmp"
+					tiled			= "true" 
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-14"
+					max				= "14"
+                    value			= "wmpprop:eq.gainLevel10"
+                    value_onchange	= "AdjustAudio(); eq.gainLevel10 = value;"
+				/>
+                
+                <text
+					value			= "balance"
+					left			= "2"
+					top				= "54"
+					width			= "58"
+					justification	= "right"
+					foregroundColor	= "black"
+					fontSize		= "9"
+					fontType		= "Verdana"
+                    >
+                </text>
+				
+				<slider
+					id				= "balance"
+					left			= "65"
+					top				= "54"
+					width			= "100"
+					height			= "13"
+					borderSize		= "8"
+					direction		= "horizontal"
+					toolTip			= "Balance"
+					backgroundImage	= "img_eq_slider_track_5.bmp"
+					tiled			= "true" 
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-100"
+					max				= "100"
+					value			= "wmpprop:player.settings.balance"
+					value_onchange	= "player.settings.balance=value;"
+				/>
+               
+                <text
+					value			= "volume"
+					zIndex			= "1"
+					left			= "2"
+					top				= "76"
+					width			= "58"
+					justification	= "right"
+					foregroundColor	= "black"
+					fontSize		= "9"
+					fontType		= "Verdana"
+                    >
+                </text>
+				
+				<slider
+					id				= "eqVolume"
+					zIndex			= "3"
+					left			= "65"
+					top				= "76"
+					width			= "100"
+					height			= "13"
+					borderSize		= "8"
+					direction		= "horizontal"
+					toolTip			= "Volume"
+					backgroundImage	= "img_eq_slider_track_5.bmp"
+					tiled			= "true" 
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor = "#FF00FF"
+					min				= "0"
+					max				= "100"
+					value			= "wmpprop:player.settings.volume"
+					value_onchange	= "player.settings.volume=value;player.settings.mute='false';"
+				/>
+			</subview>
+			
+			<button
+				id					= "btnEqualizerReset"
+				left				= "34"
+				top					= "168"
+				visible				= "false"
+				image				= "btn_reset_default.bmp"
+				hoverImage			= "btn_reset_rv.bmp"
+				downImage			= "btn_reset_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Reset audio controls"
+				onClick				= "eq.reset(); player.settings.balance = 0;"
+			/>
+			
+			<text
+				id					= "txtEqualizerReset"
+				value				= "reset"
+				left				= "55"
+				top					= "168"
+				visible				= "false"
+				justification		= "left"
+				foregroundColor		= "black"
+				fontSize			= "9"
+				fontType			= "Verdana"
+			/>
+		</subview>
+
+		<!--					-->
+		<!-- 320x240 View		-->
+		<!--					-->
+
+		<subview
+			id						= "sv320"
+			zIndex					= "2"
+			visible					= "false"
+			left					= "223"
+			top						= "5"
+			width					= "330"
+			height					= "290"
+			backgroundImage			= "img_video_320.bmp"
+			transparencyColor		= "#FF00FF"
+			>
+
+			<text
+				left				= "11"
+				top					= "30"
+				width				= "263"
+				zIndex				= "3"
+				justification		= "center"
+				foregroundColor		= "white"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.name"
+			/>
+			
+			<text
+				left				= "280"
+				top					= "31"
+				width				= "42"
+				zIndex				= "3"
+				justification		= "center"
+				foregroundColor		= "white"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.durationString"
+			/>
+		</subview>
+
+		<text
+			id="xEqTt" enabled="false" visible="false"
+			toolTip="Open audio controls"
+			value="Close audio controls"
+		/>
+		
+		<text
+			id="xPlTt" enabled="false" visible="false"
+			toolTip="Open playlist"
+			value="Close playlist"
+		/>
+        
+        <text
+			id="xVisTt" enabled="false" visible="false"
+			toolTip="Open visualization chooser"
+			value="Close visualization chooser"
+		/>
+
+	 </view>
+</theme>

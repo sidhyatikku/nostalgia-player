@@ -1,0 +1,1045 @@
+<THEME 
+ id="Protozoa" 
+ authorVersion="0.9"
+ currentViewID="audio"
+ author="Infinil"
+ title="Protozoa"
+ copyright="©2001 Dan Mauch. All rights reserved.">
+
+<!-- ##### AUDIO MEDIA PLAYER VIEW ##### -->
+ <VIEW
+  id="audio"
+  clippingColor = "#00FF00"
+  width="405" height="417"
+  backgroundColor = "None"
+  titleBar = "False"
+  scriptFile="protozoa.js;res://wmploc.dll/RT_TEXT/#132;"
+  resizable="False">
+
+<!-- ##### UNMOVING BACK SUBVIEW ##### -->
+ <SUBVIEW
+  id="main"
+  zIndex="100"
+  backgroundImage="base_clip.gif"
+  transparencyColor="#00FF00"
+  width="405" height="417">
+
+   <BUTTON
+    id="main_button"
+    zIndex="1"
+    image="base.jpg"
+    clippingImage="base_clip.gif"
+    clippingColor="#00FF00"
+    width="405" height="417"
+    enabled="false"
+   />
+
+   <EFFECTS
+    id="viseffects"
+    visible="false"
+    zIndex="200"
+    left="106" top="127"
+    width="164" height="164"
+    clippingImage="vis_clip.gif"
+    clippingColor="#FFFFFF"
+    onClick="JScript:viseffects.next();"
+    currentEffectType="ambience"
+    windowed="false"
+   />
+
+   <video
+    onVideoStart="JScript:startupView='video';theme.currentViewID='video'"
+    visible="false"
+   />
+
+   <BUTTONGROUP
+    left="147" top="85"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_play_off.jpg"
+    hoverimage="b_play_hover.gif"
+    downimage="b_play_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <PLAYELEMENT 
+     mappingColor="#00FF00">
+    </PLAYELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="147" top="85"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_pause_off.jpg"
+    hoverimage="b_pause_hover.gif"
+    downimage="b_pause_down.jpg"
+    cursor="hand"
+    visible="wmpenabled:player.controls.pause"
+    zIndex="10" >
+    <PAUSEELEMENT 
+     mappingColor="#00FF00">
+    </PAUSEELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="113" top="100"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_stop_off.jpg"
+    hoverimage="b_stop_hover.gif"
+    downimage="b_stop_down.jpg"
+    disabledImage="b_stop_nil.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <STOPELEMENT 
+     mappingColor="#00FF00">
+    </STOPELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="113" top="285"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_prev_off.jpg"
+    hoverimage="b_prev_hover.gif"
+    downimage="b_prev_down.jpg"
+    disabledImage="b_prev_nil.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <PREVELEMENT 
+     mappingColor="#00FF00">
+    </PREVELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="147" top="300"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_next_off.jpg"
+    hoverimage="b_next_hover.gif"
+    downimage="b_next_down.jpg"
+    disabledImage="b_next_nil.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <NEXTELEMENT 
+     mappingColor="#00FF00">
+    </NEXTELEMENT>
+   </BUTTONGROUP>
+
+ </SUBVIEW>
+
+<!-- ##### PLAYLIST TOP SLIDER SUBVIEW ##### -->
+  <SUBVIEW
+   id="pltop" zIndex="50"
+   left="188" top="70"
+   width="217" height="138"
+   backgroundImage="pltop_clip.gif"
+   transparencyColor="#00FF00"
+  >
+   <BUTTON
+    id="pltop_jpg"
+    zIndex="1"
+    image="pltop.jpg"
+    clippingImage="pltop_clip.gif"
+    clippingColor="#00FF00"
+    width="217" height="138"
+    enabled="false"
+   />
+   <BUTTON
+    id="plslidetop" zIndex="60"
+    left="147" top="111"
+    width="54" height="27"
+    image="pltop_slidebutton.jpg"
+    cursor="hand"
+    onClick="JScript:movePL();"
+   />
+
+   <BUTTONGROUP
+    left="10" top="15"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_minimize_off.jpg"
+    hoverimage="b_minimize_hover.gif"
+    downimage="b_minimize_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Minimize"
+     onClick="view.Minimize();"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="53" top="29"
+    width="23" height="23"
+    mappingImage="b_23x23_clip.gif"
+    image="b_full_off.jpg"
+    hoverimage="b_full_hover.gif"
+    downimage="b_full_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Full Mode"
+     onClick="JScript:view.returnToMediaCenter();"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="85" top="47"
+    width="16" height="16"
+    mappingImage="b_16x16_clip.gif"
+    image="b_close_off.jpg"
+    hoverimage="b_close_hover.gif"
+    downimage="b_close_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Close"
+     onClick="view.Close()"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="10" top="85"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_repeat_off.jpg"
+    downImage="b_repeat_on.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     sticky="true"
+     upToolTip="Repeat On"
+     downToolTip="Repeat Off"
+     down="jscript:player.settings.getMode('loop');"
+     onclick="player.settings.setMode('loop',down);"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <CUSTOMSLIDER
+    left="81" top="94"
+    width="121" height="11"
+    direction="horizontal" tiled="true"
+    zIndex="100"
+    min="0"
+    max="100"
+    toolTip="Volume Controls"
+    borderSize="0"
+    image="progress_volume.gif"
+    cursor="hand"
+    PositionImage="progress_volume_map.gif"
+    enabled="true"
+    value="wmpprop:player.settings.volume"
+    value_onchange="player.settings.volume = value" 
+   />
+
+ </SUBVIEW>
+
+<!-- ##### PLAYLIST BOTTOM SLIDER SUBVIEW ##### -->
+  <SUBVIEW
+   id="plbottom" zIndex="50"
+   left="188" top="208"
+   width="217" height="139"
+   backgroundImage="plbottom_clip.gif"
+   transparencyColor="#00FF00"
+  >
+   <BUTTON
+    id="plbottom_jpg"
+    zIndex="1"
+    image="plbottom.jpg"
+    clippingImage="plbottom_clip.gif"
+    clippingColor="#00FF00"
+    width="217" height="139"
+    enabled="false"
+   />
+   <BUTTON
+    id="plslidebottom" zIndex="60"
+    left="147" top="0"
+    width="54" height="27"
+    image="plbottom_slidebutton.jpg"
+    cursor="hand"
+    onClick="JScript:movePL();"
+   />
+
+   <BUTTONGROUP
+    left="10" top="92"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_load_off.jpg"
+    hoverimage="b_load_hover.gif"
+    downimage="b_load_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Load Item"
+     onClick="JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="56" top="86"
+    width="27" height="27"
+    mappingImage="b_27x27_clip.gif"
+    image="b_video_off.jpg"
+    hoverimage="b_video_hover.gif"
+    downimage="b_video_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Switch to Video Mode"
+     onClick="JScript:startupView='video';theme.currentViewID='video'"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="10" top="22"
+    width="31" height="31"
+    mappingImage="b_31x31_clip.gif"
+    image="b_shuffle_off.jpg"
+    downImage="b_shuffle_on.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     sticky="true"
+     upToolTip="Shuffle On"
+     downToolTip="Shuffle Off"
+     down="jscript:player.settings.getMode('shuffle');"
+     onclick="player.settings.setMode('shuffle',down);"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <CUSTOMSLIDER
+    left="81" top="32"
+    width="121" height="11"
+    direction="horizontal" tiled="true"
+    zIndex="100"
+    toolTip="Seek"
+    min="0"
+    max="wmpprop:player.currentmedia.duration"
+    borderSize="0"
+    image="progress_volume.gif"
+    cursor="hand"
+    PositionImage="progress_volume_map.gif"
+    enabled="true"
+    value="wmpprop:player.Controls.currentPosition"
+    onDragEnd="player.controls.currentposition=value;"
+    useForegroundProgress="true"
+    foregroundProgress="wmpprop:player.network.downloadProgress"
+   />
+<!--
+   <TEXT 	
+    id="small_metadata" zIndex="110" 
+    visible="true"
+    left="82" top="31"
+    width="117" height="11"
+    value="wmpprop:player.currentmedia.name"
+    fontSize="7"
+    fontSmoothing="true"
+    fontFace="Verdana"
+    foregroundColor="#808080"
+    textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+    scrolling="true"
+    scrollingDelay="3"
+    scrollingAmount="3"
+    justification="left"
+   /> 
+-->
+ </SUBVIEW>
+
+<!-- ##### EQUALIZER TOP SLIDER SUBVIEW ##### -->
+  <SUBVIEW
+   id="eqtop" zIndex="50"
+   left="50" top="112"
+   width="137" height="96"
+   backgroundImage="eqtop_clip.gif"
+   transparencyColor="#00FF00"
+  >
+   <BUTTON
+    id="eqtop_jpg"
+    zIndex="1"
+    image="eqtop.jpg"
+    clippingImage="eqtop_clip.gif"
+    clippingColor="#00FF00"
+    width="137" height="96"
+    enabled="false"
+   />
+   <BUTTON
+    id="eqslidetop" zIndex="60"
+    left="10" top="76"
+    width="41" height="20"
+    image="eqtop_slidebutton.jpg"
+    cursor="hand"
+    onClick="JScript:moveEQ();"
+   />
+
+   <BUTTONGROUP
+    left="69" top="60"
+    width="27" height="27"
+    mappingImage="b_27x27_clip.gif"
+    image="b_vis_off.jpg"
+    downImage="b_vis_on.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     sticky="true"
+     upToolTip="Visualization On"
+     downToolTip="Visualization Off"
+     onClick="JScript:Vistoggle();"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+ </SUBVIEW>
+
+<!-- ##### EQUALIZER BOTTOM SLIDER SUBVIEW ##### -->
+  <SUBVIEW
+   id="eqbottom" zIndex="50"
+   left="50" top="208"
+   width="137" height="97"
+   backgroundImage="eqbottom_clip.gif"
+   transparencyColor="#00FF00"
+  >
+   <BUTTON
+    id="eqbottom_jpg"
+    zIndex="1"
+    image="eqbottom.jpg"
+    clippingImage="eqbottom_clip.gif"
+    clippingColor="#00FF00"
+    width="137" height="97"
+    enabled="false"
+   />
+   <BUTTON
+    id="eqslidebottom" zIndex="60"
+    left="10" top="0"
+    width="41" height="20"
+    image="eqbottom_slidebutton.jpg"
+    cursor="hand"
+    onClick="JScript:moveEQ();"
+   />
+
+   <BUTTONGROUP
+    left="69" top="9"
+    width="27" height="27"
+    mappingImage="b_27x27_clip.gif"
+    image="b_infinil_off.jpg"
+    hoverimage="b_infinil_hover.gif"
+    downimage="b_infinil_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Visit Designer's Webpage"
+     onClick="player.launchURL('http://infinil.gfxsites.net');"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+ </SUBVIEW>
+
+<!-- ##### PLAYLIST PANE SUBVIEW ##### -->
+  <SUBVIEW
+   visible="false"
+   id="pl" zIndex="40"
+   left="188" top="138"
+   width="217" height="140"
+   backgroundImage="playlist.jpg"
+   transparencyColor="#00FF00"
+  >
+   <playlist
+    id="playlist"
+    top="0" left="82"
+    width="135" height="140"
+    backgroundImage="pl_back.gif"
+    foregroundcolor="#666666"
+    itemPlayingColor="#FFFFFF"
+    itemPlayingBackgroundColor="#333333"
+    disabledItemColor="#cccccc"
+    columnsVisible="false"
+    columns="name=Name;Duration=Time"
+    editbuttonsvisible="true"
+    movebuttonsvisible="false"
+    dropDownVisible="true"
+    playlistItemsVisible="true"
+   />
+
+ </SUBVIEW>
+
+<!-- ##### EQUALIZER PANE SUBVIEW ##### -->
+  <SUBVIEW
+   visible="false"
+   id="equalizer_pane" zIndex="40"
+   left="60" top="158"
+   width="137" height="100"
+   backgroundImage="equalizer.gif"
+   transparencyColor="#00FF00"
+  >
+
+   <text 
+    id="textpreset"
+    zIndex="6"
+    visible="true"
+    left="6" top="71" width="45"
+    justification="center"
+    fontSize="7"
+    fontSmoothing="true"
+    fontFace="Verdana"
+    foregroundColor="#808080"
+    value="wmpprop:eq.currentPresetTitle" >
+   </text>
+
+   <BUTTONGROUP
+    left="53" top="60"
+    width="50" height="37"
+    mappingImage="b_eqset_map.gif"
+    image="b_eqset_off.gif"
+    downImage="b_eqset_off.gif"
+    hoverImage="b_eqset_on.gif"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Reset Equalizer"
+     onClick="eq.reset();"
+     mappingColor="#FF0000" />
+    <BUTTONELEMENT
+     upToolTip="Previous Equalizer Preset"
+     onClick="eq.previousPreset();"
+     mappingColor="#FF00FF" />
+    <BUTTONELEMENT
+     upToolTip="Next Equalizer Preset"
+     onClick="eq.nextPreset();"
+     mappingColor="#FFFF00" />
+   </BUTTONGROUP>
+
+  <equalizerSettings id="eq" enable="true">
+  </equalizerSettings>
+   <customslider
+    id="eq1" borderSize="0"
+    left="4" top="3"
+    height="52" width="9"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage="eq_percent_map.gif"
+    cursor="hand"
+    min="-4"
+    max="4"
+    value="wmpprop:eq.gainLevel1"
+    value_onchange="eq.gainLevel1=value;"/>
+
+   <customslider
+    id="eq2" borderSize="0"
+    left="jscript:eq1.left+10;"
+    top="jscript:eq1.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel2"
+    value_onchange="eq.gainLevel2=value;"/>
+
+   <customslider
+    id="eq3" borderSize="0"
+    left="jscript:eq2.left+10;"
+    top="jscript:eq2.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel3"
+    value_onchange="eq.gainLevel3=value;"/>
+
+   <customslider
+    id="eq4" borderSize="0"
+    left="jscript:eq3.left+10;"
+    top="jscript:eq3.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel4"
+    value_onchange="eq.gainLevel4=value;"/>
+
+   <customslider
+    id="eq5" borderSize="0"
+    left="jscript:eq4.left+10;"
+    top="jscript:eq4.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Graphic Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel5"
+    value_onchange="eq.gainLevel5=value;"/>
+
+   <customslider
+    id="eq6" borderSize="0"
+    left="jscript:eq5.left+10;"
+    top="jscript:eq5.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel6"
+    value_onchange="eq.gainLevel6=value;"/>
+
+   <customslider
+    id="eq7" borderSize="0"
+    left="jscript:eq6.left+10;"
+    top="jscript:eq6.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel7"
+    value_onchange="eq.gainLevel7=value;"/>
+
+   <customslider
+    id="eq8" borderSize="0"
+    left="jscript:eq7.left+10;"
+    top="jscript:eq7.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel8"
+    value_onchange="eq.gainLevel8=value;"/>
+
+   <customslider
+    id="eq9" borderSize="0"
+    left="jscript:eq8.left+10;"
+    top="jscript:eq8.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel9"
+    value_onchange="eq.gainLevel9=value;"/>
+
+   <customslider
+    id="eq10" borderSize="0"
+    left="jscript:eq9.left+10;"
+    top="jscript:eq9.top;"
+    height="52" width="9"
+    tiled="false"
+    toolTip="Equalizer Control"
+    image="eq_percent.gif"
+    positionImage= "eq_percent_map.gif"
+    cursor= "hand"
+    min="JScript:eq1.min;"
+    max="JScript:eq1.max;"
+    value="wmpprop:eq.gainLevel10"
+    value_onchange="eq.gainLevel10=value;"/>
+
+ </SUBVIEW>
+
+</VIEW>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ##### VIDEO MEDIA PLAYER VIEW ##### -->
+
+
+ <VIEW
+  id="video"
+  height="player.currentMedia.imageSourceHeight+42"
+  width="player.currentMedia.imageSourceWidth+37"
+  scriptFile="video.js;res://wmploc.dll/RT_TEXT/#132;"
+  backgroundColor="none"
+  minHeight="139"
+  minWidth="258"
+  titleBar="false"
+  resizable="true"
+  onLoad="JScript:videostart();"
+  clippingColor="#00FF00">
+
+  <SUBVIEW id="topleft"
+   zIndex="2"
+   visible="true"
+   backgroundImage="topleft.gif"
+   top="0"
+   left="0"
+   height="4"
+   width="33"
+   clippingColor="#00FF00"
+   horizontalalignment="left"
+   verticalalignment="top">
+  </SUBVIEW>
+
+  <SUBVIEW id="top"
+   zIndex="1"
+   visible="true"
+   backgroundImage="top.gif"
+   backgroundTiled="true"
+   top="0"
+   left="33"
+   height="4"
+   width="jscript:view.width-37;"
+   horizontalalignment="stretch"
+   verticalalignment="top">
+  </SUBVIEW>
+
+  <SUBVIEW id="topright"
+   zIndex="2"
+   visible="true"
+   backgroundImage="topright.gif"
+   backgroundTiled="true"
+   top="0"
+   left="jscript:view.width-4;"
+   height="4"
+   width="4"
+   transparencyColor="#00FF00"
+   horizontalalignment="right"
+   verticalalignment="top">
+  </SUBVIEW>
+
+  <SUBVIEW id="left"
+   zIndex="1"
+   visible="true"
+   backgroundImage="left.gif"
+   backgroundTiled="true"
+   top="4"
+   left="0"
+   height="jscript:view.height-138;"
+   width="33"
+   transparencyColor="#00FF00"
+   horizontalalignment="left"
+   verticalalignment="stretch">
+  </SUBVIEW>
+
+  <SUBVIEW id="right"
+   zIndex="1"
+   visible="true"
+   backgroundImage="right.gif"
+   backgroundTiled="true"
+   top="4"
+   left="jscript:view.width-4;"
+   height="jscript:view.height-42;"
+   width="jscript:view.width;"
+   horizontalalignment="right"
+   verticalalignment="stretch">
+  </SUBVIEW>
+
+  <SUBVIEW id="bottomleft1"
+   zIndex="2"
+   visible="true"
+   backgroundImage="bottomleft1_clip.gif"
+   backgroundTiled="true"
+   top="jscript:view.height-134;"
+   left="0"
+   height="134"
+   width="33"
+   transparencyColor="#00FF00"
+   horizontalalignment="left"
+   verticalalignment="bottom">
+
+    <BUTTON
+     id="console1"
+     zIndex="1"
+     image="bottomleft1.jpg"
+     clippingImage="bottomleft1_clip.gif"
+     clippingColor="#00FF00"
+     width="33" height="134"
+     enabled="false"
+    />
+
+   <BUTTONGROUP
+    left="9" top="98"
+    width="23" height="23"
+    mappingImage="b_23x23_clip.gif"
+    image="vb_play_off.jpg"
+    hoverimage="vb_play_hover.gif"
+    downimage="vb_play_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <PLAYELEMENT 
+     mappingColor="#00FF00">
+    </PLAYELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="9" top="98"
+    width="23" height="23"
+    mappingImage="b_23x23_clip.gif"
+    image="vb_pause_off.jpg"
+    hoverimage="vb_pause_hover.gif"
+    downimage="vb_pause_down.jpg"
+    cursor="hand"
+    visible="wmpenabled:player.controls.pause"
+    zIndex="10" >
+    <PAUSEELEMENT 
+     mappingColor="#00FF00">
+    </PAUSEELEMENT>
+   </BUTTONGROUP>
+
+   <CUSTOMSLIDER
+    left="0" top="0"
+    width="33" height="57"
+    direction="horizontal" tiled="true"
+    zIndex="100"
+    min="0"
+    max="100"
+    tooltip="Volume Control"
+    borderSize="0"
+    image="vidvolume.gif"
+    cursor="hand"
+    PositionImage="vidvolume_map.gif"
+    enabled="true"
+    value="wmpprop:player.settings.volume"
+    value_onchange="player.settings.volume = value" 
+   />
+
+  </SUBVIEW>
+
+  <SUBVIEW id="bottomleft2"
+   zIndex="2"
+   visible="true"
+   backgroundImage="bottomleft2_clip.gif"
+   backgroundTiled="true"
+   top="jscript:view.height-38;"
+   left="33"
+   height="38"
+   width="220"
+   transparencyColor="#00FF00"
+   horizontalalignment="left"
+   verticalalignment="bottom">
+
+    <BUTTON
+     id="console2"
+     zIndex="1"
+     image="bottomleft2.jpg"
+     clippingImage="bottomleft2_clip.gif"
+     clippingColor="#00FF00"
+     width="220" height="38"
+     enabled="false"
+    />
+
+   <BUTTONGROUP
+    left="58" top="7"
+    width="23" height="23"
+    mappingImage="b_23x23_clip.gif"
+    image="vb_stop_off.jpg"
+    hoverimage="vb_stop_hover.gif"
+    downimage="vb_stop_down.jpg"
+    disabledImage="vb_stop_nil.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <STOPELEMENT 
+     mappingColor="#00FF00">
+    </STOPELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="35" top="7"
+    width="16" height="16"
+    mappingImage="b_16x16_clip.gif"
+    image="Vb_load_off.jpg"
+    hoverimage="vb_load_hover.gif"
+    downimage="vb_load_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Load Item"
+     onClick="JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="201" top="5"
+    width="10" height="10"
+    mappingImage="b_10x10_clip.gif"
+    image="vb_close_off.jpg"
+    hoverimage="vb_close_hover.jpg"
+    downimage="vb_close_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Close"
+     onClick="view.Close()"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <BUTTONGROUP
+    left="155" top="22"
+    width="10" height="10"
+    mappingImage="b_10x10_clip.gif"
+    image="vb_player_off.jpg"
+    hoverimage="vb_player_hover.jpg"
+    downimage="vb_player_down.jpg"
+    cursor="hand"
+    zIndex="5" >
+    <BUTTONELEMENT
+     upToolTip="Switch to Audio Mode"
+     onClick="JScript:startupView='audio';theme.currentViewID='audio'"
+     mappingColor="#00FF00">
+    </BUTTONELEMENT>
+   </BUTTONGROUP>
+
+   <CUSTOMSLIDER
+    left="96" top="22"
+    width="52" height="10"
+    direction="horizontal" tiled="true"
+    zIndex="100"
+    id="seek"
+    toolTip="Seek"
+    min="0"
+    max="wmpprop:player.currentmedia.duration"
+    borderSize="0"
+    image="vidprogress.gif"
+    cursor="hand"
+    PositionImage="vidprogress_map.gif"
+    enabled="true"
+    value="wmpprop:player.Controls.currentPosition"
+    onDragEnd="player.controls.currentposition=value;"
+    useForegroundProgress="true"
+    foregroundProgress="wmpprop:player.network.downloadProgress"
+   />
+
+   <TEXT
+    zIndex="30"
+    left="5" top="8"
+    width="25"
+    foregroundColor="#808080" fontSize="7" FontType="Verdana"
+    justification="Left"
+    value="wmpprop:player.controls.currentPositionString" />
+
+   <TEXT 	
+    zIndex="3" 
+    visible="true"
+    left="94" top="3"
+    width="100" height="10"
+    value="wmpprop:player.currentmedia.name"
+    fontSize="7"
+    fontSmoothing="true"
+    fontFace="Verdana"
+    foregroundColor="#808080"
+    textwidth_onchange="JScript:scrolling=(textwidth&gt;width);"
+    scrolling="true"
+    scrollingDelay="3"
+    scrollingAmount="3"
+    justification="left" />
+
+  </SUBVIEW>
+
+
+  <SUBVIEW id="bottom"
+   zIndex="1"
+   visible="true"
+   backgroundImage="bottom.gif"
+   backgroundTiled="true"
+   top="jscript:view.height-38;"
+   left="33"
+   height="38"
+   clippingColor="#00FF00"
+   width="jscript:view.width-37;"
+   horizontalalignment="stretch"
+   verticalalignment="bottom">
+  </SUBVIEW>
+
+  <SUBVIEW id="bottomright"
+   zIndex="2"
+   visible="true"
+   backgroundImage="bottomright.gif"
+   backgroundTiled="true"
+   top="jscript:view.height-38;"
+   left="jscript:view.width-4;"
+   height="38"
+   width="4"
+   clippingColor="#00FF00"
+   horizontalalignment="right"
+   verticalalignment="bottom">
+  </SUBVIEW>
+
+  <SUBVIEW id="VideoRgn"
+   top="4"
+   left="33"
+   width="jscript:view.width-37"
+   height="jscript:view.height-42"
+   backgroundColor="black"
+   horizontalAlignment="stretch"
+   verticalAlignment="stretch">
+
+    <EFFECTS
+     id="viswin"
+     visible="true"
+     zIndex="2"
+     left="0" top="0"
+     width="jscript:view.width-37"
+     height="jscript:view.height-42"
+     onClick="JScript:viswin.next();"
+     currentEffectType="ambience"
+     windowed="false"
+    />
+
+    <wmpVideo 
+     id="vidwin"
+     visible="false"
+     zIndex="3"
+     windowless="false"
+     width="jscript:VideoRgn.width"
+     height="jscript:VideoRgn.height"
+     horizontalAlignment="stretch"
+     verticalAlignment="stretch"
+     onvideostart="JScript:videostart()"
+     onvideoend="JScript:videoend()"
+     backgroundColor="black"
+     onclick="ZoomVideo();"
+     OnDblClick="VideoWin.fullScreen=true;">
+    </wmpVideo>
+  </SUBVIEW>
+
+ </VIEW>
+
+</THEME>

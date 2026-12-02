@@ -1,0 +1,286 @@
+<theme id="ocean" author="Saltmine, LLC" copyright="@2000 Microsoft Corporation.  All Rights Reserved">
+
+	<view id="oceanview" backgroundColor="none" width="960" height="439" titleBar="false" resizable="false" scriptFile="Ocean.js;res://wmploc.dll/RT_TEXT/#132;" timerInterval="333"
+         onTimer="OnTimerTick();" onLoad="Init();">
+
+	 <player PlayState_onchange="OnPlayStateChange();" OpenState_onchange="OnOpenStateChange();">
+        </player>
+	
+		<subview id="PlayerCentral" z-index="0" left="235" top="0" backgroundImage="background_center.bmp" transparencyColor="#00FF00">
+
+		<!--Begin Exit-Min-->
+			<buttongroup z-index="2" left="90" top="25" mappingImage="exit_map.bmp" image="exit_up.bmp" downImage="exit_down.bmp" transpaerncyColor="#000000">
+				<buttonelement mappingColor="#00FF00" upToolTip="Exit" cursor="hand" onClick="view.close();"></buttonelement>
+			</buttongroup>
+			<buttongroup z-index="2" left="75" top="25" mappingImage="minimize_map.bmp" image="minimize_up.bmp" downImage="minimize_down.bmp">
+				<buttonelement mappingColor="#00FF00" upToolTip="Minimize" cursor="hand" onClick="view.minimize();"></buttonelement>
+			</buttongroup>
+
+		<!--End Exit-Min-->
+
+
+		<!--Begin Drawer Button Group-->
+			<buttongroup z-index="2" left="70" top="158" mappingImage="drawerbuttons_map.bmp" image="drawerbuttons_up.bmp" downImage="drawerbuttons_down.bmp">
+				<buttonelement mappingColor="#00FF00" upToolTip="Open Play List Drawer" cursor="hand" onClick="togglePlView();"></buttonelement>
+				<buttonelement mappingColor="#00CC00" upToolTip="Open Equalizer Drawer" cursor="hand" onClick="toggleEqView();"></buttonelement>
+				<buttonelement mappingCOlor="#009900" upToolTip="Open Video Drawer" cursor="hand" onClick="toggleVidView();"></buttonelement>
+			</buttongroup>
+		<!--End Drawer Button Group-->
+		
+		<!--Begin Volume Group-->
+			<slider id="volume" transparencyColor="#FFFFFF" z-index="3" borderSize="15" left="59" top="205" ToolTip="Volume" backgroundImage="vol_background.bmp" thumbImage="vol_thumb_up.bmp" thumbDownImage="vol_thumb_down.bmp" min="0" max="100"
+				value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;player.settings.mute=false;"></slider>
+		<!--End Volume Group-->
+		
+		<!--Begin Play Controls-->
+		<buttongroup z-index="2" transparencyColor="#FFFFFF" left="67" top="231" mappingImage="playcontrols_map.bmp" image="playcontrols_up.bmp" hoverImage="playcontrols_hover.bmp" downImage="playcontrols_down.bmp">
+			<buttonelement mappingColor="#00FF00" upToolTip="Play" cursor="hand" onClick="player.controls.play()"></buttonelement>
+			<buttonelement mappingColor="#00CC00" upToolTip="Stop" cursor="hand" onClick="player.controls.stop()"></buttonelement>
+			<buttonelement mappingColor="#009900" upToolTip="Pause" cursor="hand" onClick="player.controls.pause()"></buttonelement>
+			<buttonelement mappingColor="#006600" upToolTip="Previous" cursor="hand" onClick="player.controls.previous()"></buttonelement>
+			<buttonelement mappingColor="#003300" upToolTip="Next" cursor="hand" onClick="player.controls.next()"></buttonelement>
+		</buttongroup>
+		<!--End Play Controls-->
+
+		<!--Windows Media Player Icon-->
+		<button id="pl2" zIndex="2" left="7" top="200" upToolTip="Go to Media player Website" image="b_wmp.bmp" cursor="hand" onClick="player.launchURL('http://www.windowsmedia.com');">
+		</button>
+		<!--End Windows Media Icon-->
+		
+
+		<!--Return to Media Central-->
+			<buttongroup z-index="2" left="225" top="25" mappingImage="togglebutton_map.bmp" image="togglebutton_up.bmp" downImage="togglebutton_down.bmp">
+				<buttonelement mappingColor="#00FF00" upToolTip="Return to Full Mode" cursor="hand" onClick="view.returnToMediaCenter();"></buttonelement>
+			</buttongroup>
+
+		<!--End return to media central-->	
+
+
+		<!-- title and artist name around player controls -->
+	        <text id="metadataTitle"
+	               left="16" top="267" width="131"
+	               foregroundColor="#00FF00" 
+	               fontSize="8" 
+	               value="wmpprop:player.currentmedia.name"
+	               justification="Right">
+	        </text>
+
+		<text id="txtArtist" 
+	               left="173" top="267" width="131"
+	               foregroundColor="#00FF00" 
+	               fontSize="8" 
+			value=" "
+	               justification="Left">
+	        </text>
+
+		<text id="tTime" 
+	               left="234" top="195" width="45"
+	               foregroundColor="#00FF00" 
+	               fontSize="8" 
+	               justification="Left"
+			value="wmpprop:player.controls.currentPositionString">
+	        </text>
+
+		</subview>
+
+
+	
+<!--End Main Player-->
+		
+<!--Begin Equalizer Drawer-->	
+		<subview id="vEq" zIndex="-1" left="289" top="13" backgroundImage="background_eq.bmp" transparencyColor="#00FF00">
+		
+			<equalizerSettings id="eq" enable="true"></equalizerSettings>
+		
+					<slider id="eq1" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="17" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical"></slider>
+
+					<slider id="eq2" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="36" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical"></slider>
+
+					<slider id="eq3" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="56" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical"></slider>
+
+					<slider id="eq4" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="76" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical"></slider>
+
+					<slider id="eq5" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="95" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical"></slider>
+
+					<slider id="eq6" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="114" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical"></slider>
+
+					<slider id="eq7" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="134" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical"></slider>
+
+					<slider id="eq8" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="155" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical"></slider>
+
+					<slider id="eq9" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="176" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel19=value;" direction="vertical"></slider>
+
+					<slider id="eq10" transparencyColor="#FFFFFF" z-index="3" borderSize="5" left="196" top="45" ToolTip="" backgroundImage="eqslide_background.bmp" thumbImage="eqslide_thumb_up.bmp" thumbDownImage="eqslide_thumb_down.bmp" min="-20" max="20"
+				value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical"></slider>
+	
+			<!--Begin Balance Slider-->			
+			<slider id="bal" transparencyColor="#FF00FF" z-index="5" borderSize="10" left="77" top="9" ToolTip="Balance" backgroundImage="bal_background.bmp" thumbImage="bal_thumb_up.bmp" thumbDownImage="bal_thumb_down.bmp" min="-100" max="100"
+				value="wmpprop:player.settings.balance" value_onchange="player.settings.balance=value;"></slider>
+			<!--End Balance Slider-->							
+		
+				</subview>
+
+<!-- begin playlist drawer-->
+
+            <subview id="vPlist" zIndex="-2" left="220" top="13" backgroundImage="background_pl.bmp" transparencyColor="#00FF00"
+                backgroundColor="none"
+                titleBar="false"
+                resizable="false"
+		onEndMove="plOnEndMove();">
+
+		<buttongroup id="btngrpShuffleEject" z-index="-1" left="61" top="12" mappingImage="shuffleeject_map.bmp" image="shuffleeject_up.bmp"  downImage="shuffleeject_down.bmp">
+			<buttonelement id="btnShuffle" mappingColor="#00FF00" upToolTip="Shuffle" cursor="hand" onClick="ChangeMode();"></buttonelement>
+			<buttonelement mappingColor="#00CC00" upToolTip="Eject" cursor="hand" onClick="player.cdromcollection.item(0).eject();"></buttonelement>
+		</buttongroup>		
+		<buttongroup z-index="-1" transparencyColor="#000000" left="245" top="131" mappingImage="trackselect_map.bmp"  image="trackselect_up.bmp"  downImage="trackselect_down.bmp">
+			<buttonelement mappingColor="#32FF32" upToolTip="up" cursor="hand" onClick="Rotate('up');"></buttonelement>
+			<buttonelement mappingColor="#32CC32" upToolTip="down" cursor="hand" onClick="Rotate('down');"></buttonelement>
+		</buttongroup>
+
+
+		<!-- the seek slider -->
+		<slider id="seek" zIndex="5"
+	               	left="127" top="8"
+	               	toolTip="Seek"
+	               	direction="Horizontal"
+	               	backgroundImage="bal_background.bmp" 
+			thumbImage="bal_thumb_up.bmp" 
+			thumbDownImage="bal_thumb_down.bmp"
+	               	transparencyColor="#FF00FF"
+	          	borderSize="10" min="0"
+	               	max="wmpprop:player.currentmedia.duration"
+	               	value="wmpprop:player.controls.currentPosition"
+	               	onDragEnd="player.controls.currentposition=value;">
+	        </slider>
+
+		<playlist id="pl" zIndex="0" left="70" top="46" width="190" height="82" visible="false" backgroundColor="#666666" foregroundColor="#00FF00" textColor="#00FF00"
+			columnsVisible="false" editbuttonsvisible="false" movebuttonsvisible="false" playlistItemsVisible="true" toolbarMargin="0" columns="name=Name;Duration=Time;"></playlist>
+
+
+ 		<!-- stats -->
+
+	        <text 
+			id="txtTime" 
+	                left="74" top="140" width="60"
+	                foregroundColor="#00FF00" 
+	                fontSize="8"
+			justification="left"
+			value="Time"
+			visible="true">
+	        </text>
+	        <text 
+			id="tTime2" 
+	                left="163" top="140" width="75"
+	                foregroundColor="#00FF00" 
+	                fontSize="8"
+			justification="right"
+			value="wmpprop:player.controls.currentPositionString"
+			visible="true">
+	        </text>
+
+	        <TEXT
+	           id="txtBandWidth"
+	           left="74" top="140" width="75"
+	           foregroundColor="#00FF00" 
+	           fontSize="8" 
+		   justification="left"
+	           value="Bandwidth"
+		   visible="false">
+	        </TEXT>
+		<TEXT
+	           id="metadataBandWidth2"
+	           left="163" top="140" width="75"
+	           foregroundColor="#00FF00" 
+	           fontSize="8" 
+		   justification="right"
+	           value=""
+		   visible="false">
+	        </TEXT>
+ 
+	        <TEXT
+	           id="txtRate"
+	           left="74" top="140" width="105"
+	           foregroundColor="#00FF00" 
+	           fontSize="8"
+	           justification="left" 
+	           value="Buffering Progress"
+		   visible="false">
+	        </TEXT>
+	        <TEXT
+	           id="metadataTransfer"
+	           left="163" top="140" width="75"
+	           foregroundColor="#00FF00" 
+	           fontSize="8"
+	           justification="right" 
+	           value="wmpprop:player.network.bufferingProgress"
+		   visible="false">
+	        </TEXT>
+
+
+	</subview>
+
+		
+	<!--End Play List-->
+	
+	<!--Begin Vid-Vis-->
+
+
+	<subview id="vVideo" zIndex="-1" left="295" top="137" backgroundImage="background_vis.bmp" backgroundColor="none" titleBar="false" resizable="false" onEndMove="vidOnEndMove();visOnEndMove;" transparencyColor="#FFFFFF">
+			<visualization 
+				id="vis" 
+				zIndex="-2" 
+				visible="true" 
+				left="7" 
+				top="8" 
+				width="177" 
+				height="119" 
+				backgroundColor="#A5AFC0" 
+				foregroundColor="white"
+				columnsVisible="false" 
+				editbuttonsvisible="false" 
+				movebuttonsvisible="false" 
+				toolbarMargin="0">
+			</visualization>
+			<effects id="visEffects" zIndex="-4" left="10" top="9" width="177" height="119" allowAll="true" visible="false"
+				horizontalAlignment="stretch" verticalAlignment="false" windowed="true"></effects>
+
+			<video id="vid" zIndex="-3" border="0" left="7" top="8" width="185" height="127" allowAll="true" visible="false"
+				onVideoStart="startVideo()" onVideoEnd="endVideo()"></video>
+
+	
+          	<text id="metadataArtist"
+               left="21" top="133" width="90"
+               foregroundColor="#00FF00"
+               fontSize="7" 
+	       justification="Center"
+	       value="wmpprop:player.currentmedia.name"
+               >
+          	</text>
+	
+
+	</subview>
+			
+		<subview id="visScreen" zIndex="10"
+                left="10" top="59"
+                width="214" height="157"
+                backgroundColor="none"
+                titleBar="false"
+                resizable="false"
+                >
+		</subview>
+
+
+
+	
+	</view> 
+
+</theme>

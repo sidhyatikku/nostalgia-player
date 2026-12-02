@@ -1,0 +1,289 @@
+<!-- 
+	http://www.theskinsfactory.com
+	info@theskinsfactory.com
+-->
+
+<theme title="Tom Clancy's Splinter Cell" author="TheSkinsFactory.com" copyright="© 2002, Microsoft Corporation. All Rights Reserved." >
+
+<view id="mainView" width="409" height="378" titleBar="false" backgroundColor="none" scriptFile="sc.js" onLoad="mainStartUp()" onClose="mainShutDown()" 
+	onKeyPress="viewHotKeys();" >
+
+	<player PlayState_onchange="checkPlayerState()" OpenState_onchange="checkPlayerState()" status_onChange="updateMetadata();" >
+		<controls currentPosition_onchange="seek.value=player.controls.currentPosition;" />
+	</player>
+
+	<video visible="false" enabled="true" onvideostart="theme.openView('videoView');" />
+
+	<subview id="mainBack" backgroundImage="main_back.png" transparencyColor="#ff00ff" />
+	<subview id="mainBackFrame" width="jscript:mainBack.width" height="jscript:mainBack.height" >
+		<text id="metadata" left="54" top="190" width="80" fontSize="8" fontSmoothing="true" fontFace="arial" foregroundColor="#185f0f" 
+			scrollingDelay="80" scrollingAmount="2" justification="center" scrolling="true" toolTip="" />
+		<text id="time" left="75" top="201" width="40" fontSize="8" scrolling="false" fontSmoothing="true" foregroundColor="#185f0f" 
+			fontStyle="bold" justification="center" value="wmpprop:player.controls.currentPositionString" fontFace="arial narrow,arial,tahoma,verdana" />
+
+		<text id="metadataCopy" left="270" top="190" width="80" fontSize="8" fontSmoothing="true" fontFace="arial" foregroundColor="#185f0f" 
+			scrollingDelay="80" scrollingAmount="2" justification="center" scrolling="true" toolTip="" />
+		<text id="timeCopy" left="292" top="201" width="40" fontSize="8" scrolling="false" fontSmoothing="true" foregroundColor="#185f0f" 
+			fontStyle="bold" justification="center" value="wmpprop:player.controls.currentPositionString" fontFace="arial narrow,arial,tahoma,verdana" />
+
+		<buttongroup left="53" top="10" image="m_left_no.png" hoverImage="m_left_hov.png" downImage="m_left_do.png" mappingImage="m_left_map.png" >
+			<buttonelement mappingColor="#0000ff" id="plButton" onClick="toggleView('plView','plViewer')" onMouseOver="updateToolTip('plViewer','plButton','Playlist')" />
+			<buttonelement mappingColor="#0033ff" id="eqButton" onClick="toggleView('eqView','eqViewer')" onMouseOver="updateToolTip('eqViewer','eqButton','Equalizer')" />
+			<buttonelement mappingColor="#0066ff" id="visButton" onClick="toggleView('visView','visViewer')" onMouseOver="updateToolTip('visViewer','visButton','Visualizations')" />
+		</buttongroup>
+		<buttongroup left="117" top="20" image="m_mid_left_no.png" hoverImage="m_mid_left_hov.png" downImage="m_mid_left_do.png" mappingImage="m_mid_left_map.png" >
+			<buttonelement mappingColor="#0000ff" onClick="openFile()" upToolTip="Open Media File" />
+			<prevelement mappingColor="#0033ff" />
+			<playelement mappingColor="#0066ff" />
+		</buttongroup>
+		<pausebutton left="142" top="20" image="m_pause_no.png" hoverImage="m_pause_hov.png" downImage="m_pause_do.png" visible="wmpenabled:player.controls.pause" transparencyColor="#ff00ff" />
+		<buttongroup left="236" top="20" image="m_mid_right_no.png" hoverImage="m_mid_right_hov.png" downImage="m_mid_right_do.png" mappingImage="m_mid_right_map.png" >
+			<stopelement mappingColor="#0000ff" />
+			<nextelement mappingColor="#0033ff" />
+			<buttonelement mappingColor="#0066ff" id="mute" upToolTip="Mute" downToolTip="Sound" onClick="player.settings.mute = !player.settings.mute" down="wmpprop:player.settings.mute" sticky="true" />
+		</buttongroup>
+		<buttongroup left="305" top="10" image="m_right_no.png" hoverImage="m_right_hov.png" downImage="m_right_do.png" mappingImage="m_right_map.png" >
+			<buttonelement mappingColor="#0000ff" upToolTip="Return To Full Mode" onClick="view.returnToMediaCenter()" />
+			<buttonelement mappingColor="#0033ff" upToolTip="Minimize" onClick="view.minimize()" />
+			<buttonelement mappingColor="#0066ff" upToolTip="Close" onClick="view.close()" />
+		</buttongroup>
+		<customSlider id="seek" left="18" top="119" min="0" max="wmpprop:player.currentMedia.duration" borderSize="0" image="seek.png" positionImage="seek_map.png" 
+			enabled="true" cursor="hand" onmouseup="player.controls.currentPosition=seek.value;" toolTip="Seek" transparencyColor="#ff00ff" />
+
+		<customSlider id="volume" left="308" top="119" min="0" max="100" borderSize="0" image="vol.png" positionImage="vol_map.png" enabled="true" 
+			value="wmpprop:player.settings.volume" value_onchange="wmpprop:player.settings.volume = value;updateVolToolTip();mute.down=false;player.settings.mute = false;" cursor="hand" 
+			transparencyColor="#ff00ff" toolTip="Volume" onMouseUp="volume.toolTip='Volume'" onKeyDown="volKey(event)" />
+
+		<button left="113" top="309" image="m_logo_no.png" hoverImage="m_logo_hov.png" downImage="m_logo_do.png" id="infoButton" onClick="toggleView('infoView','infoViewer')" onMouseOver="updateToolTip('infoViewer','infoButton','Splinter Cell Information')" transparencyColor="#ff00ff" />
+	
+		<subview zIndex="20" left="42" top="148" backgroundImage="intro_left.gif" transparencyColor="#ff00ff" passThrough="true" />
+		<subview zIndex="20" left="255" top="140" backgroundImage="intro_right.gif" transparencyColor="#ff00ff" passThrough="true" />
+		<subview zIndex="20" left="169" top="53" backgroundImage="intro_top.gif" transparencyColor="#ff00ff" passThrough="true" />
+	</subview>
+
+
+</view>
+
+<!-- playlist -->
+<view id="plView" width="349" height="399" minWidth="349" minHeight="399" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="sc.js"
+	onLoad="loadPlPrefs();" onClose="savePlPrefs();" onKeyPress="viewHotKeys();" >
+
+	<player modeChange="updateShuffRep()" />
+
+	<subview zIndex="5" backgroundImage="f_top_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" top="128" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" />
+	<subview zIndex="5" top="jscript:view.height-263" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="jscript:view.width-163" top="128" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" />
+
+	<subview zIndex="20" left="jscript:view.width-20" top="3" horizontalAlignment="right" backgroundImage="f_close_no.png" transparencyColor="#ff00ff" >
+		<button image="f_close_no.png" hoverImage="f_close_hov.png" downImage="f_close_do.png" onClick="closeView('plViewer')" upToolTip="Close" transparencyColor="#ff00ff" />
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-148" top="jscript:view.height-181" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="pl_set_no.png" >
+		<buttongroup image="pl_set_no.png" hoverImage="pl_set_hov.png" downImage="pl_set_do.png" hoverDownImage="pl_set_hov.png" mappingImage="pl_set_map.png" >
+			<buttonelement mappingColor="#0000ff" id="repeatButton" sticky="true" upTooltip="Turn Repeat On" downTooltip="Turn Repeat Off" down="jscript:player.settings.getMode('loop');" onClick="player.settings.setMode('loop',down);" />
+			<buttonelement mappingColor="#0033ff" id="shuffleButton" sticky="true" upTooltip="Turn Shuffle On" downTooltip="Turn Shuffle Off" down="jscript:player.settings.getMode('shuffle');" onClick="player.settings.setMode('shuffle',down);" />
+		</buttongroup>
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-21" top="jscript:view.height-155" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resize.png" transparencyColor="#ff00ff" >
+		<button image="f_resize.png" onMouseDown="view.size( 'bottomright' );" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);" />
+	</subview>
+
+	<subview id="plBoxCover" zIndex="1" left="33" top="43" verticalAligment="stretch" horizontalAlignment="stretch" width="jscript:view.width-67" height="jscript:view.height-224" backgroundColor="#000000" />
+
+	<subview id="plBox" zIndex="20" left="jscript:plBoxCover.left" top="jscript:plBoxCover.top" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:plBoxCover.width" height="jscript:plBoxCover.height" backgroundColor="#000000" >
+		<playlist id="plFrame" width="jscript:plBox.width" height="jscript:plBox.height"
+			backgroundColor="#000000" foregroundcolor="#66b610" itemPlayingColor="#fcf1a6" itemPlayingBackgroundColor="#399230" 
+			disabledItemColor="#556382" columns="name=Name;artist=Artist;album=Album;duration=Time;" playlistItemsVisible="true" dropDownVisible="true" 
+			horizontalAlignment="stretch" verticalAlignment="stretch" allowItemEditing="true" columnsVisible="true" allowColumnSorting="true" />
+	</subview>
+
+</view>
+
+<!-- visualizations -->
+<view id="visView" width="223" height="170" minWidth="223" minHeight="170" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="sc.js"
+	onLoad="loadVisPrefs()" onClose="saveVisPrefs()" onKeyPress="viewHotKeys();" onTimer="hideVisText()" timerInterval="6000" >
+
+	<player PlayState_onchange="checkVisualsPlayerState()" OpenState_onchange="checkVisualsPlayerState()" />
+
+	<subview zIndex="5" backgroundImage="v_top_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" top="76" verticalAlignment="stretch" backgroundImage="v_left_s.png" backgroundTiled="true" />
+	<subview zIndex="5" top="jscript:view.height-76" verticalAlignment="bottom" backgroundImage="v_bot_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="30" top="jscript:view.height-76" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="v_bot_s.png" width="150" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-104" top="jscript:view.height-76" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="v_bot_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="jscript:view.width-104" top="76" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="v_right_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-104" horizontalAlignment="right" backgroundImage="v_top_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="109" horizontalAlignment="stretch" backgroundImage="v_top_s.png" backgroundTiled="true" />
+
+	<subview zIndex="20" left="jscript:view.width-14" horizontalAlignment="right" backgroundImage="v_close_no.png" transparencyColor="#ff00ff" >
+		<button image="v_close_no.png" hoverImage="v_close_hov.png" downImage="v_close_do.png" onClick="closeView('visViewer')" upToolTip="Close" transparencyColor="#ff00ff" />
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-21" top="jscript:view.height-22" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="v_resize.png" transparencyColor="#ff00ff" >
+		<button image="v_resize.png" onMouseDown="view.size( 'bottomright' );" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);" />
+	</subview>
+
+	<subview id="visHolder" zIndex="20" top="jscript:view.height-14" verticalAlignment="bottom" horizontalAlignment="center" backgroundImage="vis_holder.png" >
+		<buttongroup left="28" image="vis_set_no.png" hoverImage="vis_set_hov.png" downImage="vis_set_do.png" mappingImage="vis_set_map.png" >
+			<buttonelement mappingColor="#0000ff" upToolTip="Previous Visualization" onClick="visEffects.previous();displayVisText()" />
+			<buttonelement mappingColor="#0033ff" upToolTip="Next Visualization" onClick="visEffects.next();displayVisText()" />
+		</buttongroup>
+	</subview>
+	<subview id="visMaskCover" zIndex="1" left="22" top="20" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-44" height="jscript:view.height-40" backgroundColor="#ff00ff" />
+
+	<subview id="visMask" zIndex="20" left="jscript:visMaskCover.left" top="jscript:visMaskCover.top" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:visMaskCover.width" height="jscript:visMaskCover.height" backgroundColor="#000000" >
+		<effects zIndex="25" id="visEffects" left="0" top="0" width="jscript:visMask.width" height="jscript:visMask.height" windowed="false" horizontalAlignment="stretch" verticalAlignment="stretch" 
+		currentEffectType="wmpprop:mediacenter.effectType" currentPreset="wmpprop:mediacenter.effectPreset" currentEffectType_onchange="mediacenter.effectType=currentEffectType;" currentPreset_onchange="mediacenter.effectPreset=currentPreset;" visible="true" clippingColor="#ffffff"/>
+
+		<subview zIndex="600" top="jscript:visMask.height-20" verticalAlignment="bottom" horizontalAlignment="center" width="jscript:visMask.width" height="20" >
+			<text id="visEffectsText" fontSize="8" fontFace="verdana" fontStyle="bold" fontSmoothing="true" foregroundColor="#ffffff" horizontalAlignment="center" value="wmpprop:visEffects.currentEffectTitle" />
+		</subview>
+	</subview>
+
+</view>
+
+<!-- equalizer -->
+<view id="eqView" width="223" height="170" minWidth="223" minHeight="170" resizAble="false" titleBar="false" backgroundColor="none" scriptFile="sc.js"
+	onLoad="loadEQPrefs()" onKeyPress="viewHotKeys();" >
+
+	<subview zIndex="5" backgroundImage="v_top_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" top="76" verticalAlignment="stretch" backgroundImage="v_left_s.png" backgroundTiled="true" />
+	<subview zIndex="5" top="jscript:view.height-76" verticalAlignment="bottom" backgroundImage="v_bot_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="30" top="jscript:view.height-76" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="v_bot_s.png" width="150" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-104" top="jscript:view.height-76" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="v_bot_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="jscript:view.width-104" top="76" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="v_right_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-104" horizontalAlignment="right" backgroundImage="v_top_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="109" horizontalAlignment="stretch" backgroundImage="v_top_s.png" backgroundTiled="true" />
+
+	<subview zIndex="20" left="jscript:view.width-14" horizontalAlignment="right" backgroundImage="v_close_no.png" transparencyColor="#ff00ff" >
+		<button image="v_close_no.png" hoverImage="v_close_hov.png" downImage="v_close_do.png" onClick="closeView('eqViewer')" upToolTip="Close" transparencyColor="#ff00ff" />
+	</subview>
+
+	<subview zIndex="20" left="18" top="20" backgroundImage="eq_back.png" >
+		<equalizerSettings id="eq" enabled="true" enableSplineTension="wmpprop:eq.enableSplineTension" splineTension="wmpprop:eq.splineTension"  />
+
+		<slider id="eq1" left="10" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical" toolTip="31hz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq2" left="28" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" toolTip="63hz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq3" left="46" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" toolTip="125hz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq4" left="64" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" toolTip="250hz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq5" left="81" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" toolTip="500hz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq6" left="99" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" toolTip="1khz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq7" left="117" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" toolTip="2khz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq8" left="135" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" toolTip="4khz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq9" left="151" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" toolTip="8khz" cursor="hand" transparencyColor="#ff00ff" />
+		<slider id="eq10" left="169" top="5" width="8" height="108" thumbImage="eq_thumb.png" thumbHoverImage="eq_thumb_hov.png" foregroundImage="eq_slider.png" slide="false" borderSize="10" min="-14" max="14" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" toolTip="16khz" cursor="hand" transparencyColor="#ff00ff" />
+	</subview>
+	<subview zIndex="20" left="70" top="138" backgroundImage="eq_set_no.png" >
+		<buttongroup image="eq_set_no.png" hoverImage="eq_set_hov.png" downImage="eq_set_do.png" mappingImage="eq_set_map.png" >
+			<buttonelement mappingColor="#0000ff" upToolTip="Previous Equalizer Preset" onClick="eq.previousPreset()" />
+			<buttonelement mappingColor="#0033ff" upToolTip="Next Equalizer Preset" onClick="eq.nextPreset()" />
+			<buttonelement mappingColor="#0066ff" upToolTip="Reset Equalizer" onClick="eq.reset()" />
+		</buttongroup>
+		<text id="eqPresetText" left="21" top="-2" width="42" fontSize="8" fontSmoothing="true" fontFace="arial" foregroundColor="#47d00d" 
+			fontStyle="normal" justification="center" value="wmpprop:eq.currentPresetTitle" visible="true"/>	
+	</subview>
+
+</view>
+
+<!-- video -->
+<view id="videoView" width="349" height="399" minWidth="349" minHeight="399" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="sc.js"
+	onLoad="loadVidPrefs()" onClose="saveVidPrefs()" onKeyPress="viewHotKeys();" >
+
+	<player OpenState_onchange="checkVideoPlayerState();" PlayState_onchange="checkVideoPlayerState();" />
+
+	<subview zIndex="5" backgroundImage="f_top_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" top="128" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" />
+	<subview zIndex="5" top="jscript:view.height-263" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="jscript:view.width-163" top="128" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" />
+
+	<subview zIndex="20" backgroundImage="vid_zoom_no.png" transparencyColor="#ff00ff" >
+		<button id="vidZoom" image="vid_zoom_no.png" hoverImage="vid_zoom_hov.png" downImage="vid_zoom_do.png" onClick="videoZoom()" />
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-20" top="3" horizontalAlignment="right" backgroundImage="f_close_no.png" transparencyColor="#ff00ff" >
+		<button image="f_close_no.png" hoverImage="f_close_hov.png" downImage="f_close_do.png" onClick="closeView('vidViewer')" upToolTip="Close" transparencyColor="#ff00ff" />
+	</subview>
+	<subview zIndex="20" top="jscript:view.height-152" verticalAlignment="bottom" horizontalAlignment="center" backgroundImage="vid_drawer_open_no.png" >
+		<button id="vidDrawerButton" image="vid_drawer_open_no.png" hoverImage="vid_drawer_open_hov.png" downImage="vid_drawer_open_do.png" hoverDownImage="vid_drawer_open_do_hov.png" onClick="toggleVidDrawer()" upToolTip="Show Video Settings" downToolTip="Hide Video Settings" sticky="true" />
+	</subview>
+	<subview id="vidDrawer" zIndex="0" top="jscript:view.height-266" verticalAlignment="bottom" horizontalAlignment="center" backgroundImage="vid_drawer_back.png" transparencyColor="#ff00ff" onEndMove="checkVidDrawer()" >
+		<subview id="vidDrawerFrame" width="jscript:vidDrawer.width" height="jscript:vidDrawer.height" >
+			<videosettings id="vidset" enabled="true" />
+
+			<button left="76" top="8" image="shim.png" onClick="vidset.brightness=0" upToolTip="Reset Brightness" cursor="hand" />
+			<slider id="brightness" left="29" top="19" width="148" height="8" toolTip="Brightness" borderSize="5" direction="horizontal" slide="false" foregroundImage="vid_slider.png"
+			thumbImage="vid_thumb.png" thumbHoverImage="vid_thumb_hov.png" min="-127" max="127" value="wmpprop:vidset.brightness" value_onchange="vidset.brightness=value;" 
+			transparencyColor="#ff00ff" />
+
+ 			<button left="76" top="32" image="shim.png" onClick="vidset.contrast=0" upToolTip="Reset Contrast" cursor="hand" />
+			<slider id="contrast" left="29" top="43" width="148" height="8" toolTip="Contrast" borderSize="5" direction="horizontal" slide="false" foregroundImage="vid_slider.png"
+			thumbImage="vid_thumb.png" thumbHoverImage="vid_thumb_hov.png" min="-127" max="127" value="wmpprop:vidset.contrast" value_onchange="vidset.contrast=value;" 
+			transparencyColor="#ff00ff" />
+
+ 			<button left="76" top="56" image="shim.png" onClick="vidset.hue=0" upToolTip="Reset Hue" cursor="hand" /> 
+			<slider id="hue" left="29" top="67" width="148" height="8" toolTip="Hue" borderSize="5" direction="horizontal" slide="false" foregroundImage="vid_slider.png"
+			thumbImage="vid_thumb.png" thumbHoverImage="vid_thumb_hov.png" min="-127" max="127" value="wmpprop:vidset.hue" value_onchange="vidset.hue=value;" 
+			transparencyColor="#ff00ff" />
+
+ 			<button left="76" top="80" image="shim.png" onClick="vidset.saturation=0" upToolTip="Reset Saturation" cursor="hand" />
+			<slider id="saturation" left="29" top="91" width="148" height="8" toolTip="Saturation" borderSize="5" direction="horizontal" slide="false" foregroundImage="vid_slider.png"
+			thumbImage="vid_thumb.png" thumbHoverImage="vid_thumb_hov.png" min="-127" max="127" value="wmpprop:vidset.saturation" value_onchange="vidset.saturation=value;" 
+			transparencyColor="#ff00ff" />
+
+		</subview>
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-21" top="jscript:view.height-155" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resize.png" transparencyColor="#ff00ff" >
+		<button id="vidResize" image="f_resize.png" onMouseDown="view.size( 'bottomright' );saveVidSize()" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);saveVidSize()" />
+	</subview>
+
+	<subview id="vidBoxCover" zIndex="1" left="33" top="53" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-67" height="jscript:view.height-234" backgroundColor="#000000" />
+
+	<subview id="videoBox" zIndex="20" left="jscript:vidBoxCover.left" top="jscript:vidBoxCover.top" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:vidBoxCover.width" height="jscript:vidBoxCover.height" backgroundColor="#000000" >
+		<video zIndex="8" id="videoWin" windowless="false" width="jscript:videoBox.width" height="jscript:videoBox.height" 
+			horizontalAlignment="stretch" verticalAlignment="stretch" onvideostart="checkVideoPlayerState();"  backgroundcolor="black"  onvideoend="checkVideoPlayerState();"
+			fullScreen="true" maintainAspectRatio="true" stretchToFit="true" shrinkToFit="true"
+			tabstop="false"/>
+	</subview>
+
+	<subview id="metaBox" zIndex="50" left="jscript:vidBoxCover.left+10" top="29" horizontalAlignment="stretch" width="jscript:vidBoxCover.width-5" height="100"  >
+		<text id="vidMetadata" zIndex="20" left="2" width="jscript:metaBox.width-70" height="14" fontSize="7" fontSmoothing="true" fontFace="verdana" foregroundColor="#47cf0d" 
+			scrollingDelay="7" scrollingAmount="2" justification="left" verticalAlignment="top" horizontalAlignment="stretch"/>
+		<text id="time" zIndex="20" left="jscript:metaBox.width-70" top="1" width="60" fontSize="7" scrolling="false" fontSmoothing="true" foregroundColor="#47cf0d" scrolingDelay="50" 
+			scrollingAmmount="1" fontStyle="bold" justification="right"value="wmpprop:player.controls.currentPositionString" fontFace="verdana"
+			verticalAlignment="top" horizontalAlignment="right" />
+	</subview>
+
+</view>
+
+<!-- info / content mode -->
+<view id="infoView" width="349" height="399" minWidth="518" minHeight="495" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="sc.js"
+	onLoad="loadInfoPrefs();" onKeyPress="viewHotKeys();" >
+
+	<subview zIndex="5" backgroundImage="f_top_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" top="128" verticalAlignment="stretch" backgroundImage="f_left_s.png" backgroundTiled="true" />
+	<subview zIndex="5" top="jscript:view.height-263" verticalAlignment="bottom" backgroundImage="f_bot_left.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" top="jscript:view.height-263" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="jscript:view.width-163" top="128" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s.png" backgroundTiled="true" />
+	<subview zIndex="5" left="jscript:view.width-163" horizontalAlignment="right" backgroundImage="f_top_right.png" transparencyColor="#ff00ff" />
+	<subview zIndex="4" left="157" horizontalAlignment="stretch" backgroundImage="f_top_s.png" backgroundTiled="true" />
+
+	<subview zIndex="20" left="jscript:view.width-20" top="3" horizontalAlignment="right" backgroundImage="f_close_no.png" transparencyColor="#ff00ff" >
+		<button image="f_close_no.png" hoverImage="f_close_hov.png" downImage="f_close_do.png" onClick="closeView('infoViewer')" upToolTip="Close" transparencyColor="#ff00ff" />
+	</subview>
+
+	<subview zIndex="20" left="33" top="43" backgroundImage="c_back.png" >
+		<button left="248" top="203" image="c_link_no.png" hoverImage="c_link_hov.png" downImage="c_link_do.png" upToolTip="Click For More Information on Splinter Cell" onClick="jscript:player.launchURL('http://www.xbox.com/tomclancysplintercell/redir-wmpskin')" cursor="hand" />
+	</subview>
+
+
+	<subview id="infoBoxCover" zIndex="1" left="33" top="43" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-67" height="jscript:view.height-226" backgroundColor="#000000" />
+
+</view>
+
+</theme>

@@ -1,0 +1,109 @@
+<!--
+    ©2000 Toshiba Corporation. All rights reserved.
+    Artwork by Keith Comer
+-->
+<THEME title="Toshiba Satellite" 
+	author="Toshiba Corporation" 
+	copyright="(C)2000 Toshiba Corporation. All rights reserved.">
+
+	<VIEW
+		title="Media Player"
+		backgroundImage="background.bmp"
+		backgroundColor="none"
+		transparencyColor="#FF00FF"
+		titleBar="false" resizable="false"
+		scriptFile="satellite.js;res://wmploc.dll/RT_TEXT/#132;"
+		onLoad="OnOpenStateChange();">
+
+	<player OpenState_onchange="OnOpenStateChange();">
+	</player>
+
+	<text id="metadata" tooltip=""cursor=""
+		left="90" top="241" width="280"
+		foregroundColor="#cccccc" fontSize="10"
+		scrollingDelay="40" scrollingAmount="1">
+	</text> 
+		<BUTTONGROUP 
+			mappingImage="satellitemap.bmp"
+			hoverimage="buttonshover.bmp"
+			left="0" top="0" cursor="hand"
+			tranparencyColor="#FF00FF">
+		<!-- Control Buttons -->
+			<NEXTELEMENT mappingColor="#00FFFF" />
+			<STOPELEMENT mappingColor="#FFFF00" />
+			<PREVELEMENT mappingColor="#FF0000" />
+		<!-- Program Buttons -->
+			<BUTTONELEMENT mappingColor="#000000" upToolTip="Close" downToolTip="Close" onClick="view.close();" />
+			<BUTTONELEMENT mappingColor="#800000" upToolTip="Minimize" downToolTip="Minimize" onClick="view.minimize();" />
+			<BUTTONELEMENT mappingColor="#000080" upToolTip="Return to Full Mode" downToolTip="Return to Full Mode" onClick="view.returnToMediaCenter();" />
+			<BUTTONELEMENT id="plb" mappingColor="#0000FF" upToolTip="Show Playlist" downToolTip="Hide Playlist" sticky="true" down="false; jscript:pl.visible='true';" onclick="pl.visible=down;" />				
+			<BUTTONELEMENT mappingColor="#008000" upToolTip="Visit Toshiba online" onClick="player.launchURL('http://www.toshiba.com/worldwide/')"/>
+		</BUTTONGROUP>
+
+		<PLAYBUTTON id="playButton" zIndex="1"
+			left="94" top="366"
+			upToolTip="Play"
+			downToolTip="Pause"
+			cursor="hand"
+			tabStop="wmpprop:player.controls.play"
+			image="play.bmp"
+			hoverImage="playhover.bmp"
+			downImage="play.bmp"
+			transparencyColor="#ff00ff"/>			
+
+		<PAUSEBUTTON id="pauseButton" zIndex="1"
+			left="94" top="366" 
+			cursor="hand"
+			visible="wmpenabled:player.controls.pause"
+			image="pause.bmp"
+			hoverImage="pausehover.bmp"
+			downImage="pause.bmp"
+			transparencyColor="#ff00ff"/>
+		
+		<effects id="visEffects" zIndex="1"
+			left="78" top="34" width="302" height="208"
+			visible="true"
+			currentEffectType="smokey lines"
+			currentPreset="2"
+			onClick="visEffects.previous();"
+			>
+		</effects>
+
+		<slider left="126" top="267" toolTip="Volume"
+			direction="horizontal" slide="false"
+			min="0" max="100" borderSize="6"
+			backgroundImage="voltrack.bmp"
+			thumbImage="volthumb.bmp"
+			transparencyColor="#FF00FF"
+			value="wmpprop:player.settings.volume"
+			value_onchange="player.settings.volume=value;">
+		</slider>
+
+		<slider id="seek" toolTip="Seek"
+			left="108" top="16" width="241"
+			direction="Horizontal" tiled="true"
+			backgroundImage="seektrack.bmp"
+			foregroundImage="seektrack.bmp"
+			thumbImage="seekthumb.bmp"
+			transparencyColor="#FF00FF"
+			borderSize="6" min="0"
+			max="wmpprop:player.currentmedia.duration"
+			value="wmpprop:player.Controls.currentPosition"
+			onDragEnd="player.controls.currentposition=value;"
+			useForegroundProgress="true"
+			foregroundProgress="wmpprop:player.network.downloadProgress">
+		</slider>
+
+		<SUBVIEW id="pl" left="78" top="34" zIndex="-1" visible="false">
+			<playlist left="0" top="0" width="302" height="208" backgroundcolor="#000000" foregroundcolor="#cccccc" itemPlayingColor="#00aaff" itemPlayingBackgroundColor="#373A48" disabledItemColor="#557700"
+			columnsVisible="false" 
+			columns="name=Name;artist=Artist;duration=Time" 
+			editbuttonsvisible="false" 
+			movebuttonsvisible="false" 
+			toolbarMargin="0" toolbarVisible="true"
+			playlistItemsVisible="true" 
+			visible="true"></playlist>
+		</SUBVIEW>  
+
+	</VIEW>
+</THEME>

@@ -1,0 +1,1144 @@
+<!-- 
+	http://www.theskinsfactory.com
+	info@theskinsfactory.com
+	Microsoft Combat Flight Simulator 3 WMP 7
+-->
+
+<theme 
+	id="cfs3_mp7" 
+	title="Combat Flight Simulator 3" 
+	author="TheSkinsFactory.com" 
+	copyright="© 2002, Microsoft Corporation. All Rights Reserved."
+>
+<view 
+	id="mediaSwitcherView" 
+	width="270" 
+	height="400" 
+	titlebar="false" 
+	resizable="false" 
+	backgroundImage="preview.jpg" 
+	scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;" 
+	onload="checkMediaOnLoad();"
+>
+</view>
+<view 
+	id="mainView" 
+	width="584" 
+	height="321" 
+	titlebar="false" 
+	backgroundColor="none" 
+	scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;" 
+	onLoad="mainStartUp()" 
+	onClose="mainShutDown();" 
+	onKeyPress="viewHotKeys();"
+	timerInterval="5000"
+	onTimer="mainTimer();"
+>
+	<player 
+		PlayState_onchange="checkPlayerState();" 
+		OpenState_onchange="checkPlayerState();" 
+		currentPlaylist_onChange="checkPlayerState();" 
+		status_onChange="updateMetadata();"
+	>
+	 		<controls 
+				currentPosition_onchange="seekSlider.value=player.controls.currentPosition;updateSeekToolTip();" 
+			/>
+	</player>
+	<VIDEO
+		visible		= "false"
+		enabled		= "true"
+		onVideoStart	= "JScript:toggleVid();"
+		onVideoEnd	= ""
+	/>
+	<subview 
+		id="mainBody" 
+		zIndex="1" 
+		left="0" 
+		top="0" 
+		backgroundImage="main_bg_mask.png" 
+		clippingColor="#ffffff"
+	>
+		<button
+			id="mainJPG"
+			zIndex="1"
+			left="0"
+			top="0"
+			image="main_bg.jpg"
+			passThrough="true"
+			enabled="false"
+		/>
+		<button
+			id="mainIntro" 
+			zIndex="10" 
+			left="183" 
+			top="70" 
+			image="main_intro_anim.gif" 
+			passThrough="true" 
+			enabled="false"
+		/>
+		<button
+			id="mainShutter"
+			visible="false"
+			zIndex="11"
+			left="210"
+			top="97"
+			image="main_shutter_anim_close.gif"
+			passThrough="true"
+			enabled="false"
+		/>
+		<button
+			id="mainScreenGirl"
+			visible="true"
+			zIndex="2"
+			left="210"
+			top="97"
+			image="main_screen_girl_1.jpg"
+			clippingImage="main_screen_mask.png"
+			clippingColor="#ffffff"
+			passThrough="true"
+			enabled="false"
+		/>
+		<button
+			id="mainGirlButton"
+			zIndex="3"
+			left="271"
+			top="258"
+			width="13"
+			height="13"
+			image="main_girl_button.gif"
+			hoverImage="main_girl_button_hover.gif"
+			downImage="main_girl_button_down.gif"
+			onClick="switchGirl();"
+			upTooltip="Change Pin-Up"
+		/>
+		<button
+			id="visBg"
+			visible="false"
+			zIndex="3"
+			left="210"
+			top="97"
+			image="main_visbg.gif"
+			clippingImage="main_screen_mask.png"
+			clippingColor="#ffffff"
+			passThrough="true"
+			enabled="false"
+		/>
+		<button
+			id="playbackAnim"
+			visible="false"
+			zIndex="55"
+			left="210"
+			top="97"
+			image="main_screen_mask.png"
+			clippingImage="main_vismask.png"
+			clippingColor="#ffffff"
+			passThrough="true"
+			enabled="false"
+			visible="false"
+		/>
+
+	</subview>
+
+<!-- visualization -->
+	<subview 
+		id="vis" 
+		zIndex="10" 
+		left="210" 
+		top="97"
+		width="163"
+		height="163"
+		backgroundImage="main_vismask.png" 
+		clippingColor="#ffffff" 
+		passThrough="true" 
+		visible="false" 
+	>
+		<effects
+			zIndex="1" 
+			id="visEffects" 
+			left="0" 
+			top="0" 
+			width="jscript:vis.width" 
+			height="jscript:vis.height" 
+			windowed="false"
+			currentEffectType="jscript:mediacenter.effectType();"  
+			currentPreset="jscript:mediacenter.effectPreset();" 
+			visible="true" 
+		/>
+
+	</subview>
+
+	<subview
+		id="visButtonView" 
+		zIndex="6" 
+		left="261" 
+		top="98"
+		width="62"
+		height="24"
+		backgroundImage="main_visbuttongroup_disabled.png" 
+		clippingColor="#ff00ff" 
+		visible="false"
+	>
+		<buttongroup 
+			id="mainVisButtons" 
+			left="0" 
+			top="0" 
+			image="main_visbuttongroup.png" 
+			mappingImage="main_visbuttongroup_mask.png" 
+			disabledImage="main_visbuttongroup_disabled.png" 
+			hoverImage="main_visbuttongroup_hover.gif" 
+			downImage="main_visbuttongroup_down.gif" 
+			mappingImage="main_visbuttongroup_mask.png" 
+			transparencyColor="#ff00ff"
+			enabled="false"
+		>
+			<buttonelement 
+				id="visPrev" 
+				mappingColor="#ffff00" 
+				upToolTip="Previous Vis Effect Preset" 
+				onClick="visEffects.previous()"
+				enabled="wmpprop:vis.visible"
+			/>
+			<buttonelement 
+				id="mainVisButton" 
+				mappingColor="#ff0000" 
+				upToolTip="Visual Effects" 
+				onClick="toggleVis(visMark++)" 
+			/>
+			<buttonelement 
+				id="visNext" 
+				mappingColor="#00ff00" 
+				upToolTip="Next Vis Effect Preset" 
+				onClick="visEffects.next()" 
+				enabled="wmpprop:vis.visible"
+			/>
+		</buttongroup>
+	</subview>
+<!-- mainbuttons -->
+	<subview
+		id="cbuttons"
+		zIndex="6"
+		left="181"
+		top="206"
+		width="75"
+		height="81"
+	>
+		<buttongroup
+			id="cbuttongroup"
+			zIndex="5"
+			left="0"
+			top="0"
+			width="75"
+			height="81"
+			image="main_cbuttongroup_play.png"
+			downImage="main_cbuttongroup_play_down.gif"
+			hoverImage="main_cbuttongroup_play_hover.gif"
+			mappingImage="main_cbuttongroup_mask.png"
+			disabledImage="main_cbuttongroup_play_dis.png"
+			transparencyColor="#ff00ff"
+			visible="wmpdisabled:player.controls.pause"
+			enabled="wmpdisabled:player.controls.pause"
+		>
+			<playelement
+				id="cbuttonsPlay"
+				mappingColor="#00ff00"
+			/>
+			<stopelement
+				id="cbuttonsStop"
+				mappingColor="#ff0000"
+			/>
+			<prevelement
+				id="cbuttonsPrev"
+				mappingColor="#00ffff"	
+			/>
+			<nextelement
+				id="cbuttonsNext"
+				mappingColor="#0000ff"
+			/>
+			<buttonelement
+				id="cbuttonsOpen"
+				mappingColor="#ffff00"
+				upToolTip="Open File"
+				onClick="jscript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+			/>
+		</buttongroup>
+		<buttongroup
+			id="cbuttongroupPause"
+			zIndex="5"
+			left="0"
+			top="0"
+			width="75"
+			height="81"
+			image="main_cbuttongroup_pause.png"
+			downImage="main_cbuttongroup_pause_down.gif"
+			hoverImage="main_cbuttongroup_pause_hover.gif"
+			mappingImage="main_cbuttongroup_mask.png"
+			disabledImage="main_cbuttongroup_pause_dis.png"
+			transparencyColor="#ff00ff"
+			visible="wmpenabled:player.controls.pause"
+			enabled="wmpenabled:player.controls.pause"
+		>
+			<pauseelement
+				id="cbuttonsPause"
+				mappingColor="#00ff00"
+			/>
+			<stopelement
+				id="cbuttonsPStop"
+				mappingColor="#ff0000"
+			/>
+			<prevelement
+				id="cbuttonsPPrev"
+				mappingColor="#00ffff"	
+			/>
+			<nextelement
+				id="cbuttonsPNext"
+				mappingColor="#0000ff"
+			/>
+			<buttonelement
+				id="cbuttonsPOpen"
+				mappingColor="#ffff00"
+				upToolTip="Open File"
+				onClick="jscript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+			/>
+		</buttongroup>
+	</subview>
+	<subview
+		id="seek"
+		zIndex="4"
+		left="320"
+		top="204"
+		width="75"
+		height="75"
+	>
+		<CustomSlider 
+			id="seekSlider" 
+			zIndex="5" 
+			left="0" 
+			top="0" 
+			width="75"
+			height="75"
+			min="0" 
+			max="wmpprop:player.currentMedia.duration" 
+			borderSize="0" 
+			image="main_seek_frames.png" 
+			hoverImage="main_seek_frames_hover.png"
+			positionImage="main_seek_mask.png" 
+			enabled="true" 
+			cursor="hand" 
+			onmouseup="player.controls.currentPosition=seekSlider.value;" 
+			onKeyDown="seekUpDown(event);"
+			transparencyColor="#ff00ff"
+		/>
+	</subview>
+	<subview
+		id="vol"
+		zIndex="4"
+		left="365"
+		top="150"
+		width="47"
+		height="47"
+	>
+		<CustomSlider 
+			id="volume" 
+			zIndex="5" 
+			left="0" 
+			top="0" 
+			width="47"
+			height="47"
+			min="0" 
+			max="100" 
+			borderSize="0" 
+			image="main_volume_frames.png" 
+			hoverImage="main_volume_frames_hover.png"
+			positionImage="main_volume_mask.png" 
+			enabled="true" 
+			value="wmpprop:player.settings.volume" 
+			value_onchange="wmpprop:player.settings.volume = value;updateVolToolTip();" 
+			cursor="hand" 
+			onkeydown="volUpDown(event);" 
+			transparencyColor="#ff00ff"
+		/>
+	</subview>
+	<subview
+		id="wbuttons"
+		zIndex="5"
+		left="196"
+		top="70"
+		width="190"
+		height="71"
+	>
+		<buttongroup
+			id="wbuttongroup"
+			zIndex="5"
+			left="0"
+			top="0"
+			width="190"
+			height="71"
+			image="main_wbuttongroup.png"
+			hoverImage="main_wbuttongroup_hover.gif"
+			downImage="main_wbuttongroup_down.gif"
+			hoverDownImage="main_wbuttongroup_dhov.gif"
+			mappingImage="main_wbuttongroup_mask.png"
+			transparencyColor="#ff00ff"
+		>
+			<buttonelement
+				id="wbuttonsClose"
+				mappingColor="#ffffff"
+				upTooltip="Close"
+				onClick="view.close();"
+			/>
+			<buttonelement
+				id="wbuttonsMinimize"
+				mappingColor="#0000ff"
+				upTooltip="Minimize"
+				onClick="view.minimize();"
+			/>
+			<buttonelement
+				id="wbuttonsFullmode"
+				mappingColor="#00ffff"
+				upTooltip="Return to Full Mode"
+				onClick="view.returnToMediaCenter();"
+			/>
+			<buttonelement
+				id="wbuttonsShutter"
+				mappingColor="#000000"
+				upTooltip="Close Visualization Cover"
+				downTooltip="Open Visualization Cover"
+				sticky="true"
+				onClick="toggleShutter();"
+			/>
+			<buttonelement
+				id="wbuttonsInfo"
+				mappingColor="#00ff00"
+				upTooltip="View Combat Flight Simulator 3 Content"
+				onClick="toggleContent();"
+			/>
+			<buttonelement
+				id="wbuttonsPlaylist"
+				mappingColor="#ffff00"
+				upTooltip="Open Playlist Window"
+				onClick="togglePL();"
+			/>
+			<buttonelement
+				id="wbuttonsEq"
+				mappingColor="#ff0000"
+				upTooltip="Open Graphic Equalizer Window"
+				onClick="toggleEQ();"
+			/>
+		</buttongroup>			
+	</subview>
+	<subview
+		id="meta"
+		zIndex="6"
+		left="240"
+		top="293"
+		width="104"
+		height="25"
+	>
+		<text 
+			id="metadata" 
+			zIndex="5" 
+			left="0" 
+			top="0" 
+			width="104" 
+			height="11" 
+			fontSize="7" 
+			fontSmoothing="false" 
+			fontFace="arial narrow,arial,tahoma" 
+			foregroundColor="#a0a0b0" 
+			scrollingDelay="33" 
+			scrollingAmount="2" 
+			justification="center" 
+			scrolling="true"
+		/>
+		<text 
+			id="time" 
+			zIndex="5" 
+			left="20" 
+			top="9" 
+			width="65" 
+			height="15" 
+			fontSize="8" 
+			scrolling="false" 
+			fontSmoothing="true" 
+			foregroundColor="#808090" 
+			scrollingDelay="50" 
+			scrollingAmount="1" 
+			fontStyle="bold" 
+			justification="center"
+			value="wmpprop:player.controls.currentPositionString" 
+			fontFace="arial black,arial,tahoma,verdana" 
+		/>
+	</subview>
+</view>
+
+<!-- equalizer -->
+<view 
+	id="eqView" 
+	width="300" 
+	height="151" 
+	resizAble="false" 
+	titleBar="false" 
+	backgroundColor="none" 
+	scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad="theme.savePreference( 'eqViewer', 'true' )" 
+	onClose="" 
+	onKeyPress="viewHotKeys();" 
+>
+
+	<subview 
+		zIndex="1" 
+		left="0" 
+		top="0" 
+		backgroundImage="eq_bg.png" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="2" 
+		left="0" 
+		top="0" 
+		width="jscript:view.width" 
+		height="jscript:view.height"
+	>
+		<button 
+			left="264" 
+			top="5" 
+			hoverImage="vid_close_hover.gif" 
+			downImage="vid_close_down.gif" 
+			onClick="theme.savePreference('eqViewer', 'false'); view.close();" 
+			upToolTip="Close"
+		/>
+		<equalizerSettings 
+			id="eq" 
+			enable="true" 
+			enableSplineTension="true" 
+			splineTension="3"
+		/>
+			<slider 
+				id="eq1" 
+				borderSize="4" 
+				left="32" 
+				top="42" 
+				width="11" 
+				height="68" 
+				toolTip="Equalizer Adjustment" 
+				thumbImage="eq_slider_knob.png" 
+				thumbDownImage="eq_slider_knob.png" 
+				min="-14" 
+				max="14" 
+				value="wmpprop:eq.gainLevel1" 
+				value_onchange="eq.gainLevel1=value;" 
+				direction="vertical" 
+				toolTip="31hz" 
+				transparencyColor="#ff00ff" 
+			/>
+			<slider id="eq2" borderSize="4" left="57" top="42" width="11" height="68" toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" toolTip="63hz" transparencyColor="#ff00ff" />
+			<slider id="eq3" borderSize="4" left="82" top="42" width="11" height="68" toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" toolTip="125hz" transparencyColor="#ff00ff" />
+			<slider id="eq4" borderSize="4" left="107" top="42" width="11" height="68"  toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" toolTip="250hz" transparencyColor="#ff00ff" />
+			<slider id="eq5" borderSize="4" left="132" top="42" width="11" height="68"  toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" toolTip="500hz" transparencyColor="#ff00ff" />
+			<slider id="eq6" borderSize="4" left="157" top="42" width="11" height="68" toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" toolTip="1khz"  transparencyColor="#ff00ff" />
+			<slider id="eq7" borderSize="4" left="182" top="42" width="11" height="68"  toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" toolTip="2khz"  transparencyColor="#ff00ff" />
+			<slider id="eq8" borderSize="4" left="207" top="42" width="11" height="68"  toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" toolTip="4khz" transparencyColor="#ff00ff" />
+			<slider id="eq9" borderSize="4" left="232" top="42" width="11" height="68" toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" toolTip="8khz" transparencyColor="#ff00ff" />
+			<slider id="eq10" borderSize="4" left="257" top="42" width="11" height="68"  toolTip="Equalizer Adjustment" thumbImage="eq_slider_knob.png" thumbDownImage="eq_slider_knob.png" min="-14" max="14" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" toolTip="16khz" transparencyColor="#ff00ff" />
+
+		<text 
+			zIndex="50" 
+			id="eqPresetText" 
+			left="96" 
+			top="115" 
+			width="108" 
+			height="12" 
+			fontSize="7" 
+			scrolling="false" 
+			fontSmoothing="true" 
+			fontFace="arial black, arial" 
+			foregroundColor="#000000" 
+			scrollingDelay="85" 
+			scrollingAmount="1" 
+			fontStyle="bold" 
+			justification="center"
+			value="wmpprop:eq.currentPresetTitle" 
+			visible="true"
+		/>
+
+		<button 
+			left="82" 
+			top="116" 
+			image="eq_preset_prev.png" 
+			hoverImage="eq_preset_prev_hover.gif" 
+			downImage="eq_preset_prev_down.gif" 
+			onClick="eq.previousPreset()" 
+			upToolTip="Previous EQ Preset"
+		/>
+		<button 
+			left="207" 
+			top="116" 
+			image="eq_preset_next.png" 
+			hoverImage="eq_preset_next_hover.gif" 
+			downImage="eq_preset_next_down.gif" 
+			onClick="eq.nextPreset()" 
+			upToolTip="Next EQ Preset"
+		/>
+		<button 
+			left="243" 
+			top="117"
+			image="eq_reset_button.png" 
+			hoverImage="eq_reset_button_hover.gif" 
+			downImage="eq_reset_button_down.gif" 
+			onClick="eq.reset()" 
+			upToolTip="Reset EQ Settings" 
+		/>
+	</subview>
+</view>
+
+<!-- video -->
+<view 
+	id="videoView" 
+	width="380" 
+	height="351" 
+	minWidth="380" 
+	minHeight="351" 
+	resizAble="true" 
+	titleBar="false" 
+	backgroundColor="none" 
+	scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad="loadVidPrefs();" 
+	onKeyPress="viewHotKeys();"
+>
+
+		<player 
+			OpenState_onchange="checkPlayerMediaGlobal();SnapToVideo();" 
+			PlayState_onchange="checkVideoPlayerState();"
+		>
+		</player>
+
+	<subview 
+		zIndex="5" 
+		left="0" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_top_left.png" 
+		transparencyColor="#ff00ff"
+	>
+		<button
+			id="vidZoom"
+			left="10"
+			top="0"
+			height="29"
+			width="30"
+			image="vid_zoom.png"
+			hoverImage="vid_zoom_hover.gif"
+			downImage="vid_zoom_down.gif"
+			onClick="videoZoom();"
+			enabled="wmpenabled:player.controls.stop"
+		/>
+	</subview>
+	<subview 
+		zIndex="4" 
+		left="0" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_left_stretch.png" 
+		backgroundTiled="True" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="9" 
+		left="0" 
+		top="jscript:view.height-185" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_bottom_left.png" 
+		transparencyColor="#ff00ff" 
+	/>
+	<subview 
+		zIndex="4" 
+		left="159" 
+		top="jscript:view.height-185" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_bottom_stretch.png" 
+		backgroundTiled="true" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="5" 
+		top="jscript:view.height-74" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="center" 
+		backgroundImage="vid_controls_open.png" 
+	>
+		<button 
+			id="vidControlButton"
+			left="0" 
+			top="0" 
+			image="vid_controls_open.png" 
+			hoverImage="vid_controls_open_hover.gif" 
+			downImage="vid_controls_open_down.gif" 
+			hoverDownImage="vid_controls_open_hoverdown.gif" 
+			width="19" 
+			height="19" 
+			onClick="toggleVidDrawer();" 
+			cursor="system" 
+			upToolTip="Open Video Controls Drawer"
+			downToolTip="Close Video Controls Drawer"
+			sticky="true"
+		/>
+	</subview>
+
+	<subview
+		id="vidSettings"
+		zIndex="2" 
+		top="jscript:view.height-112" 
+ 		verticalAlignment="bottom" 
+		horizontalAlignment="center" 
+		backgroundImage="vid_controls_bg.png" 
+		transparencyColor="#ff00ff"
+		visible="true"
+		width="221" 
+		height="112" 
+		onEndMove="jscript:if(!vidDrawer)vidSliderSet.visible=false;"
+	>
+		<subview zIndex="4" id="vidSliderSet" left="0" top="0" width="221" height="56" visible="false">
+
+			<videosettings id="vidset" enable="true" />
+				<slider 
+					id="brightness" 
+					left="61" 
+					top="10" 
+					width="154" 
+					height="7" 
+					toolTip="Brightness" 
+					borderSize="1" 
+					direction="horizontal" 
+					thumbImage="vid_controls_slider_knob.png" 
+					min="-127" 
+					max="127" 
+					value="wmpprop:vidset.brightness" 
+					value_onchange="vidset.brightness=value;" 
+					transparencyColor="#ff00ff"/>
+				<button 
+					left="4" 
+					top="9" 
+					width="55" 
+					height="8" 
+					image="transparent.gif"
+					onClick="JScript:vidset.brightness=0;" 
+					upTooltip="Reset Brightness" 
+					cursor="hand"/>
+				<slider 
+					id="contrast" 
+					left="61" 
+					top="20" 
+					width="154" 
+					height="7" 
+					toolTip="Contrast" 
+					borderSize="1" 
+					direction="horizontal" 
+					slide="false" 
+					thumbImage="vid_controls_slider_knob.png" 
+					min="-127" 
+					max="127" 
+					value="wmpprop:vidset.contrast" 
+					value_onchange="vidset.contrast=value;" 
+					transparencyColor="#ff00ff"
+				/>
+				<button 
+					left="4" 
+					top="19" 
+					width="55" 
+					height="9" 
+					onClick="JScript:vidset.contrast=0;" 
+					upTooltip="Reset Contrast" 
+					image="transparent.gif"
+					cursor="hand"/>
+	
+				
+				<slider 
+					id="hue" 
+					left="61" 
+					top="30" 
+					width="154" 
+					height="7" 
+					toolTip="Hue" 
+					borderSize="1" 
+					min="-127" 
+					max="127" 
+					direction="horizontal" 
+					thumbImage="vid_controls_slider_knob.png" 
+					min="-127" 
+					max="127" 
+					value="wmpprop:vidset.hue" 
+					value_onchange="vidset.hue=value;" 
+					transparencyColor="#ff00ff"/>
+				<button 
+					left="4" 
+					top="29" 
+					width="55" 
+					height="8" 
+					onClick="JScript:vidset.hue=0;" 
+					upTooltip="Reset Hue" 
+					image="transparent.gif"
+					cursor="hand"/>
+				
+				<slider 
+					id="saturation" 
+					left="61" 
+					top="40" 
+					width="154" 
+					height="7" 
+					toolTip="Saturation" 
+					borderSize="1" 
+					direction="horizontal" 
+					slide="false" 
+					thumbImage="vid_controls_slider_knob.png" 
+					min="-127" 
+					max="127" 
+					value="wmpprop:vidset.saturation" 
+					value_onchange="vidset.saturation=value;" 
+					transparencyColor="#ff00ff"/>
+				<button 
+					left="4" 
+					top="39" 
+					width="55" 
+					height="8" 
+					onClick="JScript:vidset.saturation=0;" 
+					upTooltip="Reset Saturation" 
+					image="transparent.gif"
+					cursor="hand"/>
+		</subview>
+
+	</subview>
+	<subview 
+		zIndex="9" 
+		left="jscript:view.width-172" 
+		top="jscript:view.height-185" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_bottom_right.png" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="4" 
+		left="jscript:view.width-106" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_right_stretch.png" 
+		backgroundTIled="true"
+	/>
+	<subview 
+		zIndex="5" 
+		left="jscript:view.width-190" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_top_right.png" 
+		transparencyColor="#ff00ff"
+	>
+		<button
+			top="5"
+			left="153"
+			width="21"
+			height="21"
+			hoverImage="vid_close_hover.gif"
+			downImage="vid_close_down.gif"
+			onClick="jscript:saveVidPrefs();if(player.currentMedia.ImageSourceWidth>0) {player.controls.pause();} view.close();"
+			upTooltip="Close"
+		/>
+	</subview>
+	<subview 
+		zIndex="4" 
+		left="134" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_top_stretch.png" 
+		backgroundTiled="true" 
+	/>
+	<subview 
+		zIndex="10" 
+		left="10" 
+		top="37" 
+		backgroundImage="vid_poster.jpg"
+	/>
+
+
+	<subview id="centerBox" zIndex="40" left="10" top="37" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-20" height="jscript:view.height-(56+55)"
+		backgroundColor="#000000" visible="wmpenabled:player.controls.stop">
+		<video 
+			zIndex="55" 
+			id="videoWin" 
+			top="0"
+			left="0"
+			windowless="false" 
+			width="jscript:centerBox.width" 
+			height="jscript:centerBox.height" 
+			horizontalAlignment="stretch" 
+			verticalAlignment="stretch" 
+			onvideostart="checkVideoPlayerState();"  
+			backgroundcolor="black"  
+			onClick=""
+			onDblClick="videoWin.fullscreen=true;"
+			onvideoend="checkVideoPlayerState();"
+			fullscreen="false"
+			maintainAspectRatio="true" 
+			stretchToFit="true" 
+			shrinkToFit="true"
+			cursor="system"
+			tabstop="false"
+		/>
+	</subview>
+	<subview zIndex="10" left="jscript:view.width-18" height="18" width="18" top="jscript:view.height-(18+55)" verticalAlignment="bottom" horizontalAlignment="right" transparencyColor="#ff00ff">
+		<button id="vidResizer" left="0" top="0" height="18" width="18" onMouseDown="view.size( 'bottomright' );" cursor="resize.cur" transparencyColor="#ff00ff" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);"/>
+	</subview>
+
+</view>
+
+<!-- playlist -->
+
+<view id="plView" width="380" height="295" minWidth="380" minHeight="295" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad="loadPlPrefs();" onClose="savePlPrefs();" onKeyPress="viewHotKeys();">
+
+	<subview 
+		zIndex="5" 
+		left="0" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_top_left.png" 
+		transparencyColor="#ff00ff"
+	>
+
+		<button left="11"
+			top="0"
+			width="30"
+			height="29"
+			image="playlist_loop.png"
+			hoverImage="playlist_loop_hover.gif"
+			downImage="playlist_loop_down.png"
+			hoverdownimage="playlist_loop_hoverdown.gif"
+			sticky="true" upTooltip="Enable Repeat" downTooltip="Disable Repeat" down="jscript:player.settings.getMode('loop');" onClick="player.settings.setMode('loop',down);" />
+
+		<button 
+			left="41"
+			top="0"
+			width="30"
+			height="29"
+			image="playlist_shuffle.png"
+			hoverImage="playlist_shuffle_hover.gif"
+			downImage="playlist_shuffle_down.gif"
+			hoverdownimage="playlist_shuffle_hoverdown.gif"
+			sticky="true" 
+			upTooltip="Enable Shuffle" 
+			downTooltip="Disable Shuffle" 
+			down="jscript:player.settings.getMode('shuffle');" 
+			onClick="player.settings.setMode('shuffle',down);"  
+		/>
+
+	</subview>
+	<subview 
+		zIndex="4" 
+		left="0" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_left_stretch.png" 
+		backgroundTiled="True" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="9" 
+		left="0" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_bottom_left.png" 
+		transparencyColor="#ff00ff" 
+	/>
+	<subview 
+		zIndex="4" 
+		left="159" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_bottom_stretch.png" 
+		backgroundTiled="true" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="9" 
+		left="jscript:view.width-172" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_bottom_right.png" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="4" 
+		left="jscript:view.width-106" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_right_stretch.png" 
+		backgroundTIled="true"
+	/>
+	<subview 
+		zIndex="5" 
+		left="jscript:view.width-190" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_top_right.png" 
+		transparencyColor="#ff00ff"
+	>
+		<button
+			top="5"
+			left="153"
+			width="21"
+			height="21"
+			hoverImage="vid_close_hover.gif"
+			downImage="vid_close_down.gif"
+			onClick="jscript:theme.savePreference('plViewer', 'false');view.close();"
+			upTooltip="Close"
+		/>
+	</subview>
+	<subview 
+		zIndex="4" 
+		left="134" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_top_stretch.png" 
+		backgroundTiled="true" 
+	/>
+
+	<subview zIndex="10" left="jscript:view.width-18" top="jscript:view.height-18" width="18" height="18" verticalAlignment="bottom" horizontalAlignment="right" >
+		<button left="0" top="0" width="18" height="18" onMouseDown="view.size( 'bottomright' );" cursor="resize.cur" upToolTip="Resize - [use mouse or arrow keys]" onkeydown="viewResizer(event);"/>
+	</subview>
+
+	<subview id="plcenterBox" zIndex="20" left="10" top="37" backgroundColor="#000000" width="jscript:plView.width-21" height="jscript:plView.height-56" verticalAlignment="stretch" horizontalAlignment="stretch">
+		<playlist zIndex="-10" id="plFrame" width="jscript:plcenterBox.width" height="jscript:plcenterBox.height"
+			backgroundColor="#818192" foregroundcolor="#101015" itemPlayingColor="#cfcfdf" itemPlayingBackgroundColor="#0f0f2d" 
+			disabledItemColor="#555582" columns="name=Name;artist=Artist;album=Album;duration=Time;" playlistItemsVisible="true" dropDownVisible="true" 
+			horizontalAlignment="stretch" verticalAlignment="stretch" allowItemEditing="true" columnsVisible="true" allowColumnSorting="true" 
+			editbuttonsvisible="false" movebuttonsvisible="false" checkboxesVisible="false"
+			/>
+	</subview>
+</view>
+
+<!-- content -->
+<view id="contentView" width="360" height="295" minWidth="360" minHeight="436" resizAble="false" titleBar="false" backgroundColor="none" scriptFile="cfs3.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad="theme.savePreference( 'contentViewer', 'true' );" onClose="" onKeyPress="viewHotKeys();">
+
+	<subview 
+		zIndex="5" 
+		left="0" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_top_left.png" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="4" 
+		left="0" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_left_stretch.png" 
+		backgroundTiled="True" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="9" 
+		left="0" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="left" 
+		backgroundImage="vid_bottom_left.png" 
+		transparencyColor="#ff00ff" 
+	/>
+	<subview 
+		zIndex="4" 
+		left="159" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_bottom_stretch.png" 
+		backgroundTiled="true" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="9" 
+		left="jscript:view.width-172" 
+		top="jscript:view.height-130" 
+		verticalAlignment="bottom" 
+		horizontalAlignment="right" 
+		backgroundImage="content_bottom_right.png" 
+		transparencyColor="#ff00ff"
+	/>
+	<subview 
+		zIndex="4" 
+		left="jscript:view.width-106" 
+		top="120" 
+		verticalAlignment="stretch" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_right_stretch.png" 
+		backgroundTIled="true"
+	/>
+	<subview 
+		zIndex="5" 
+		left="jscript:view.width-190" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="right" 
+		backgroundImage="vid_top_right.png" 
+		transparencyColor="#ff00ff"
+	>
+		<button
+			top="5"
+			left="153"
+			width="21"
+			height="21"
+			hoverImage="vid_close_hover.gif"
+			downImage="vid_close_down.gif"
+			onClick="jscript:theme.savePreference('contentViewer', 'false');view.close();"
+			upToolTip="Close"
+		/>
+	</subview>
+	<subview 
+		zIndex="4" 
+		left="134" 
+		top="0" 
+		verticalAlignment="top" 
+		horizontalAlignment="stretch" 
+		backgroundImage="vid_top_stretch.png" 
+		backgroundTiled="true" 
+	/>
+
+	<subview zIndex="12" left="10" top="37" backgroundImage="content_menu_bg.jpg">
+		<buttongroup left="46" top="154" hoverImage="content_menugroup_hover.gif" downImage="content_menugroup_down.gif" mappingImage="content_menugroup_map.png" cursor="hand">
+			<buttonelement mappingColor="#ffff00" upToolTip="About Combat Flight Simulator III" onClick="contentSwitch(1)" />
+			<buttonelement mappingColor="#ff0000" upToolTip="Game Screenshots" onClick="contentSwitch(2)" />
+			<buttonelement mappingColor="#00ff00" upToolTip="Game Units: The Ground Forces" onClick="contentSwitch(3)"/>
+			<buttonelement mappingColor="#0000ff" upToolTip="Launch Mission Headquarters" onClick="jscript:player.launchURL('http://www.microsoft.com/games/combatfs3/default.asp')"/>
+		</buttongroup>
+	</subview>
+
+
+	<subview id="contentArea" zIndex="20" left="10" top="37" backgroundImage="content_bg.jpg" visible="false">
+		<subview id="contentShots" zIndex="21" left="22" top="71" width="295" height="223" visible="false"/>
+		<buttongroup id="navArrows" left="18" top="347" image="content_arrowgroup.gif" disabledImage="content_arrowgroup_disabled.gif" hoverImage="content_arrowgroup_hover.gif" downImage="content_arrowgroup_down.gif" mappingImage="content_arrowgroup_map.png" cursor="hand" visible="false">
+			<buttonelement id="navArrowBack" mappingColor="#ff0000" upToolTip="Previous page" onClick="contentPrevPage();" />
+			<buttonelement id="navMenu" mappingColor="#ffff00" upToolTip="Back to menu" onClick="contentGoToMenu();"/>
+			<buttonelement id="navArrowNext" mappingColor="#00ff00" upToolTip="Next page" onClick="contentNextPage();"/>
+		</buttongroup>
+	</subview>
+
+</view>
+
+</theme>

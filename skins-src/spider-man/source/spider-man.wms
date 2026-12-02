@@ -1,0 +1,515 @@
+<theme 	id="Spider-Man"
+	author = "Sony Pictures Digital Entertainment Inc."
+	Copyright="©2001 Sony Pictures Digital Entertainment Inc. All rights reserved.">
+
+    <VIEW   width="524" height="231"
+        backgroundColor="none"
+        titleBar="false" resizable="false"
+        titleBar = "false"
+	scriptFile="Spider-Man.js;res://wmploc.dll/RT_TEXT/#132;"
+        onload="Init();"
+        onClose="OnClose();"
+        >
+      <player           
+            PlayState_onchange="OnPlayStateChange();"
+            OpenState_onchange="OnOpenStateChange();"
+          
+            >
+        </player>       
+<subview
+      id="base" left="0" top="0"
+      backgroundImage="base.gif"
+      transparencyColor="#7d7d7d"
+      visible ="true"
+      onclick=""
+      zindex="1">
+     <button id="WebLink"
+		zIndex="" left="102" top="183" uptooltip="sony.com/spider-man"
+		image="ssite.gif" 
+		hoverImage="ssiteh.gif" 
+		onclick="player.launchURL('http://www.sony.com/spider-man');">
+		  </button>
+     <prevbutton left="146" top="183"	    
+            image="prev.gif"
+            hoverImage="prevh.gif"
+            downImage="" 
+             transparencyColor="" 
+            onmouseover=""
+            onmouseout =""          
+            >
+        </prevbutton>
+     <REWBUTTON   left="186" top="183"
+            image="rev.gif"
+            hoverimage="revh.gif"
+            enabled="wmpenabled:player.controls.fastReverse"
+            uptooltip="Video Rewind"
+            >
+     </REWBUTTON>
+
+     <playbutton id="Playb" left="224" top="165"
+            image="play.gif"
+            hoverImage="playh.gif"
+            downImage=""
+            transparencyColor="#5E392B"
+            onmouseover=""
+            onmouseout =""          
+	    >
+        </playbutton>
+     
+     <pausebutton left="224" top="165" zIndex="2"
+            visible="wmpenabled:player.controls.pause"
+             image="pause.gif"
+            hoverImage="pauseh.gif"
+            downImage=""
+           transparencyColor="#5E392B"
+           
+            >
+        </pausebutton>
+
+     <ffwdbutton left="287" top="183"
+             image="ff.gif"
+             hoverimage="ffh.gif"
+             enabled="wmpenabled:player.controls.fastForward"
+             uptooltip="Video Fast Forward"
+         >
+     </ffwdbutton>
+  
+
+     <nextbutton left="329" top="183"         
+              image="next.gif"
+              hoverImage="nexth.gif"
+              downImage=""
+              transparencyColor=""
+              onmouseover=""
+              onmouseout =""             
+              >
+           </nextbutton>
+     
+
+     <stopbutton left="369" top="183"           
+               image="stop.gif"
+               hoverImage="stoph.gif"
+               downImage="" 
+               transparencyColor="" 
+               onmouseover=""
+               onmouseout =""       
+               >
+            </stopbutton>
+                 <slider left="450" top="38" toolTip="Volume" height="181"
+	                    transparencyColor="#ff00ff"
+	                    clippingColor=""
+	                    clippingimage=""
+	                    min="0" max="100" borderSize="16"
+	                    direction="vertical" slide="false"
+	                    backgroundImage=""
+	                    foregroundImage="volbak.gif"
+	                    thumbImage="volbut.gif"
+	                    value="wmpprop:player.settings.volume"
+	                    value_onchange="player.settings.volume=value;"
+	                    >
+            </slider>
+       <button
+        left ="487" top="51"   uptooltip="Equalizer"
+        image="eqb.gif" 
+        hoverimage="eqbh.gif"
+        downimage=""
+        transparencyColor="#5E392B"
+        onclick="eqMOVE();"
+        onmouseover=""
+        onmouseout =""   >
+       </button>
+        <button  
+        left ="487" top="82"  uptooltip="Video"
+        image="video.gif" 
+        hoverimage="videoh.gif"
+        downimage=""
+        transparencyColor="#5E392B"
+        onClick="VidMove();"
+        onmouseover=""
+        onmouseout =""  >
+         </button>
+       <button
+        left ="487" top="114"   uptooltip="Playlist"
+        image="plb.gif" 
+        hoverimage="plbh.gif"
+        downimage=""
+        transparencyColor="#5E392B"
+        onclick="PlMOVE();" 
+        onmouseover=""
+        onmouseout =""  >
+         </button>
+       <button
+        left ="487" top="148"   uptooltip="Return to Full mode"
+        image="full.gif" 
+        hoverimage="fullh.gif"
+        downimage=""
+        transparencyColor="#5E392B"
+        onmouseover=""
+         onmouseout =""
+         onClick="view.returnToMediaCenter();"  >
+       </button>         
+	<button id="nextvis"
+        left ="487" top="181"  uptooltip="Next Visualization"
+        image="vis.gif" 
+        hoverimage="vish.gif"
+        downimage=""
+        transparencyColor="#5E392B"
+        onClick="viss.previous();"
+        onmouseover=""
+        onmouseout =""
+	enabled = "true">
+         </button>
+       <button left="472" top="2"   uptooltip="Minimize"
+            image="minimize.gif"
+            hoverimage="minimizeh.gif"
+            onClick="view.minimize();">
+       </button>
+       <button left="490" top="2"  uptooltip="Close"
+            image="close.gif"
+            hoverimage="closeh.gif"
+            onClick="view.close();">
+       </button>
+     <currentPositionText zIndex="2"
+                left="343" width="37"
+                top="133"
+                fontSize="8" passThrough="true"
+                fontStyle=""
+                foregroundcolor="#DFC88D"
+                >
+            </currentPositionText>
+     <statusText id="stat" left="290" top="133"  Width="55"
+            backgroundcolor=""
+            justification="right"
+            fontSize="8"
+            wordWrap="true"
+            foregroundcolor="#DFC88D"
+            >
+        </statusText>
+            <text id="metadata"
+                left="133" top="133" width="157" height="20"
+                justification="Left"
+		fontSize="8"
+		foregroundcolor="#DFC88D"
+                value="wmpprop:player.currentmedia.name"
+                >
+            </text>
+                 <subview  left="129" top="40" zindex="-1"   width="255" height="80"
+	             backgroundcolor="black" visible="true">
+	            <effects id="viss"  
+	                    left="0" top="0"   width="255" height="80"
+	                    visible="true" 
+	                    onClick="viss.next();"               
+	                    >
+	           </effects>
+    		  </subview>
+</subview>
+<subview left="150" top="0" zindex="-2" id="eqtr"  visible="false"
+           backgroundimage="eqtray.gif" 
+           transparencyColor="#7d7d7d"
+           onendmove="if((eqtr.left==150)&amp;(pltr.left==150)) view.width=524;else Show();">
+        <text  id="reseteq" left="22" top="20"   width="" justification="center"
+                 ToolTip="Reset"
+                 fontSize="7" fontStyle="UNDERLINE, bold"
+                 value="RESET"
+                 hoverforegroundColor="#ffffff"
+                 foregroundColor="#DFC88D"
+                 onClick="eq.reset();"
+		 onkeypress="if (event.keyCode == 13){eq.reset();}"
+		 visible="true"
+		 tabstop="true"
+                 ></text>
+
+        <text id="nextreseteq" tooltip=""
+            left="62" top="20" 
+             fontSize="7" fontStyle="UNDERLINE, bold"
+            value="NEXT"
+	    ToolTip="Next Preset"
+            justification="Left"
+            onclick="eq.nextPreset();"
+	    onkeypress="if (event.keyCode == 13){eq.nextPreset();}"
+            hoverforegroundColor="#ffffff"
+            foregroundColor="#DFC88D"
+	    tabstop="true"
+            >
+	</text>
+         
+        <text id="curpreset" left="112" top="20" width="110"
+                 justification="Center" toolTip=""
+                 fontSize="8" fontStyle=" bold"
+                 value="wmpprop:eq.currentPresetTitle"
+                 foregroundColor="#DFC88D"
+                        >
+                    </text>
+             <equalizerSettings id="eq" enable="true">
+    </equalizerSettings>
+           <slider id="eq1"  left="28" top="36" tooltip="31Hz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-25" max="25"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel1"
+                value_onchange="eq.gainLevel1=value;"
+                >
+            </slider>
+           <slider id="eq2"  left="48" top="36" tooltip="63Hz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+               min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel2"
+                value_onchange="eq.gainLevel2=value;"
+                >
+            </slider>
+	    <slider id="eq3"  left="68" top="36" tooltip="125Hz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel3"
+                value_onchange="eq.gainLevel3=value;"
+                >
+            </slider>
+  
+
+            <slider id="eq4"  left="88" top="36" tooltip="250Hz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel4"
+                value_onchange="eq.gainLevel4=value;"
+                >
+            </slider>
+
+            <slider id="eq5"  left="108" top="36" tooltip="500Hz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel5"
+                value_onchange="eq.gainLevel5=value;"
+                >
+            </slider>
+
+            <slider id="eq6"  left="129" top="36" tooltip="1KHz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel6"
+                value_onchange="eq.gainLevel6=value;"
+                >
+            </slider>
+
+            <slider id="eq7"  left="150" top="36" tooltip="2KHz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel7"
+                value_onchange="eq.gainLevel7=value;"
+                >
+            </slider>
+               
+            <slider id="eq8"  left="171" top="36" tooltip="4KHz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel8"
+                value_onchange="eq.gainLevel8=value;"
+                >
+            </slider>
+
+            <slider id="eq9"  left="193" top="36" tooltip="8KHz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel9"
+                value_onchange="eq.gainLevel9=value;"
+                >
+            </slider>
+
+            <slider id="eq10"  left="215" top="36" tooltip="16KHz" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="21"
+                direction="vertical" slide="false"
+                backgroundImage=""
+                foregroundImage="eqbck.gif"
+                thumbImage="eqbutt.gif"
+                min="-14" max="14"
+                transparencyColor="#ff00ff"
+                value="wmpprop:eq.gainLevel10"
+                value_onchange="eq.gainLevel10=value;"
+                >
+            </slider>
+</subview>
+<subview left="150" top="0" zindex="-2" id="pltr"  visible="true"
+           backgroundimage="pltray.gif" 
+           transparencyColor="#7d7d7d"
+           onendmove="if((pltr.left==150)&amp;(eqtr.left==150))view.width=524;else Show();">
+</subview>
+         <playlist id="plst" visible="false" 
+                left="537" top="22" width="202" height="197"
+                transparencyColor=""
+                backgroundImage="plback.gif"
+                foregroundColor="#DFC88D"
+		itemPlayingColor="#FFFFFF"
+                columnsVisible="false"
+                columns="name=Name;Duration=Time"
+                dropDownVisible="true"
+                playlistItemsVisible="true"
+                onclick="plhimove();"
+               onmouseout ="reset();"                 
+                >
+             </playlist>
+<subview left="74" top="104" zindex="-3" id="vitr"  visible="false"   
+           backgroundimage="vidtray.gif" 
+           transparencyColor="#7d7d7d"
+           onendmove="ShowVideo();">
+         <VideoSettings id="vs" enabled="true"
+	/>
+          <slider id="brightness"  left="299" top="44" toolTip="Brightness" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="16"
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="vidslide.gif"
+                thumbImage="vidbutton.gif"
+                min="-80" max="80"
+                transparencyColor="#ff00ff"
+                value="wmpprop:vs.brightness"
+                value_onchange="vs.brightness=value;"
+                >
+            </slider> 
+           
+           <slider id="contrast"  left="299" top="75" toolTip="Contrast" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="16"
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="vidslide.gif"
+                thumbImage="vidbutton.gif"
+                min="-80" max="80"
+                transparencyColor="#ff00ff"
+                value="wmpprop:vs.contrast"
+                value_onchange="vs.contrast=value;"
+                >
+            </slider> 
+       
+            <slider id="hue"  left="299" top="105" toolTip="Hue" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="16"
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="vidslide.gif"
+                thumbImage="vidbutton.gif"
+                min="-80" max="80"
+                transparencyColor="#ff00ff"
+                value="wmpprop:vs.hue"
+                value_onchange="vs.hue=value;"
+                >
+            </slider> 
+           
+           <slider id="saturation"  left="299" top="137" toolTip="Saturation" height=""
+                transparencyColor="#ff00ff"
+                clippingColor=""
+                clippingimage=""
+                borderSize="16"
+                direction="horizontal" slide="false"
+                backgroundImage=""
+                foregroundImage="vidslide.gif"
+                thumbImage="vidbutton.gif"
+                min="-80" max="80"
+                transparencyColor="#ff00ff"
+                value="wmpprop:vs.saturation"
+                value_onchange="vs.saturation=value;"
+                >
+            </slider>
+              <text id="vidreset"  left="270" top="162"   width="120" justification="center"
+                 ToolTip="Reset"
+                 fontSize="7" fontStyle="UNDERLINE, bold"
+                 value="RESET"
+                 hoverforegroundColor="#ffffff"
+                 foregroundColor="#DFC88D"
+                 onClick="vs.reset();"
+		 onkeypress="if (event.keyCode == 13){vs.reset();}"
+		 visible="true"
+		 tabstop="true"
+                 ></text> 
+      <video id="vidd" visible="false"  enabled="false"
+                left="21" top="38"
+                width="180"
+                height="125"
+                backgroundColor=""
+                shrinktofit=""
+                onVideoStart="vidIsRunning=true;SetVisibility(vid);"
+                onVideoEnd="vidIsRunning=false;OnOpenStateChange();"
+                >
+       </video>
+</subview>
+    </VIEW>
+</THEME>

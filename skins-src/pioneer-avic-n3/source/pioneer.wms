@@ -1,0 +1,2550 @@
+<!-- 
+	Copyright © 2004. CHOICE ENTERPRIESES, LLC. All Rights Reserved.
+	http://www.choiceinternet.com
+	
+	Marcelo Caetano Martins Muniz 
+	marcelo@marcelomuniz.com.br
+
+	Pioneer AVIC-N1 WMP Skin
+-->
+
+
+
+<theme id="Pioneer"
+	title="Pioneer AVIC-N3"
+	author="ChoiceInteractive.com" 
+	copyright="© 2006 by Pioneer Corporation and Pioneer Electronics (USA) Inc. All Rights Reserved.">
+
+<view id="mediaSwitcherView" 
+	titlebar="false" 
+	resizable="false" 
+	backgroundImage="preview.png" 
+	scriptFile="pioneer.js" 
+	onload="onLoadPreview();"
+/>
+
+
+<view  id="mainView" width="535" height="407"
+	scriptFile="pioneer.js"
+	titleBar="false" resizable="false"
+	backgroundImage="main_background.png"
+	backgroundColor="none"
+	transparencyColor="#ff00ff"
+	onLoad="OnLoad()"
+	onClose="OnClose()"
+	timerInterval="2000" 
+	onTimer="AnimateScreen()"
+	onmousemove="hideVisButtons();"
+	onKeyPress="viewHotKeys();"
+	>
+
+	<player PlayState_onchange="" OpenState_onchange="" 
+        currentPlaylist_onChange="updateMetadata();" 
+        status_onChange="updateMetadata();" >
+
+		<controls currentPosition_onchange="updateSliders();updateTime();updateSeekToolTip();" />
+
+	</player>
+
+
+<!-- Closed Unit-->
+
+	<subview id="lcd" zIndex="1"
+        left="10" top="253"
+        width="515" height="154"
+		visible="false" >
+			<equalizerSettings id="eq" enabled="true" enableSplineTension="wmpprop:eq.enableSplineTension" splineTension="wmpprop:eq.splineTension"  />
+
+
+    		<text id="disp" left="225" top="49" width="117"  height="20"
+                fontSize="12" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#3B63F0"
+			    justification="left" scrolling="false" scrolingDelay="1000" scrollingAmmount="1"
+			    toolTip="" passThrough="false" fontStyle="bold" value=""
+            />
+
+    		<text id="tempo" left="174" top="49" width="70"  height="20"
+                fontSize="12" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#3B63F0"
+			    justification="left" scrolling="false"
+			    toolTip="" passThrough="true" fontStyle="bold"
+                value="wmpprop:player.controls.currentPositionString" 
+            />
+
+ 	</subview>
+
+	<subview id="lcd_glass" zIndex="2"
+		left="31" top="277"
+		width="473" height="58"
+		visible="true"
+		passThrough="true"
+		backgroundImage="lcd_glass.png"
+	/>
+
+	<subview id="unused_buttons" zIndex="3"
+		left="165" top="379"
+		width="206" height="20"
+		visible="true"
+		backgroundImage="unused_buttons.gif"
+	/>
+
+   	<subview id="HeadButtons" zIndex="4" 
+        left="10" top="253" 
+        width="515" height="154" 
+        visible="true" >
+
+		<buttongroup left="86" top="125" 
+            image="src.gif" hoverImage="src_hover.gif" 
+            downImage="src_down.gif" mappingImage="src_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT id="src" mappingColor="#0000ff"
+				onClick="sourceFunction()"
+			    upToolTip = "Show Main Menu" cursor="hand"
+			/>
+		</buttongroup>
+		
+		<buttongroup left="387" top="125" 
+            image="eq.gif" hoverImage="eq_hover.gif" 
+            downImage="eq_down.gif" mappingImage="eq_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT mappingColor="#0000ff"
+				onClick="proxPreset()"
+			    upToolTip = "Next Equalizer Preset" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="361" top="118" 
+            image="eject.gif" downImage="eject_down.gif" 
+            hoverImage="eject_hover.gif"  mappingImage="eject_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT id="eject" mappingColor="#0000ff"
+			    onClick="openFile()"
+                upToolTip="Open Media File"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="open_b" left="450" top="50" 
+            image="open.gif" downImage="open_down.gif" 
+            hoverImage="open_hover.gif"  mappingImage="open_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = "Open"
+				onClick="Open();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="fold_b" left="413" top="50" 
+            image="fold.gif" downImage="fold_down.gif" 
+            hoverImage="fold_hover.gif"  mappingImage="open_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = ""
+				onClick="" 
+				enabled="false"
+				tabStop="false"
+			/>
+		</buttongroup>
+
+		<buttongroup id="pgm_b" left="67" top="50" 
+            image="pgm.gif" downImage="pgm_down.gif" 
+            hoverImage="pgm_hover.gif"  mappingImage="open_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT mappingColor="#0000ff"
+				upToolTip = "Pause"
+				onClick="PlayPause();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="disp_b" left="30" top="50" 
+            image="disp.gif" downImage="disp_down.gif" 
+            hoverImage="disp_hover.gif"  mappingImage="open_map.gif" 
+            transparencyColor="#ff00ff" >
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = "Display"
+				onClick="nextDispMode();" cursor="hand"
+			/>
+		</buttongroup>
+		
+		<buttongroup left="435" top="98" 
+            image="toggle_dial.png" downImage="toggle_dial_down.png" 
+            hoverImage="toggle_dial_hover.png"  mappingImage="toggle_dial_map.png" 
+            transparencyColor="#ff00ff" >
+			<buttonelement mappingColor="#FF0000" onClick="player.controls.previous()" 
+                upToolTip="Previous Media File" cursor="hand" 
+            />
+			<buttonelement mappingColor="#00ff00" onClick="player.controls.next()" 
+                upToolTip="Next Media File" cursor="hand" 
+            />
+			<buttonelement mappingColor="#3140E1" 
+				onClick="prevPlaylist()" 
+                upToolTip="Previous Playlist" cursor="hand" 
+			/>
+			<buttonelement mappingColor="#FFFF00" 
+			    onClick="nextPlaylist()"
+                upToolTip="Next Playlist" cursor="hand" 
+            />
+		</buttongroup>
+
+	</subview>
+
+	<subview id="SystemButtons2" zIndex="5"
+		left="455" top="260"
+		width="44" height="11"
+		visible="false" >
+
+		<buttongroup left="0" top="0" 
+            image="system_buttons2.png" hoverImage="system_buttons2_hover.png" 
+            downImage="system_buttons2_down.png" mappingImage="system_buttons2_map.png" >
+			<buttonelement mappingColor="#426BEE" onClick="view.minimize();" 
+                upToolTip="Minimize" cursor="hand" 
+            />
+			<buttonelement mappingColor="#00ff00" onClick="view.returnToMediaCenter()" 
+                upToolTip="Return To Full Mode" cursor="hand" 
+            />
+			<buttonelement mappingColor="#ff0000" onClick="view.close();" 
+                upToolTip="Close" cursor="hand" 
+            />
+		</buttongroup>
+
+	</subview>
+
+    <subview id="vol" zIndex="6"
+		left="51" top="359"
+		width="32" height="32" >
+
+		<CustomSlider id="volume" 
+                  left="0" top="0"
+			width="32" 	height="32"
+			min="0" max="100"
+			borderSize="0" image="vol.png"
+			hoverImage="vol_hover.png" positionImage="vol_map.png"
+			enabled="true" value="wmpprop:player.settings.volume"
+			value_onchange="wmpprop:player.settings.volume = value;updateVolToolTip();"
+			cursor="hand" transparencyColor="#ff00ff"
+		/>
+
+	</subview>
+
+	<subview id="logo_closed_unit" zIndex="7"
+		left="234" top="361"
+		width="71" height="12"
+		visible="true">
+		<button image="logo_unit.png"  downImage="logo_unit.png" 
+			onClick="jscript:player.launchURL('http://www.pioneerelectronics.com')" 
+			upToolTip="Visit Pioneer Website" cursor="hand"
+		/>
+	</subview>
+
+<!-- Screen & Screen Animation -->
+
+	<subview id="Touchscreen" zIndex="9"
+		left="32" top="3"
+		width="471" height="349"
+		visible="false"
+		passThrough="true"
+		backgroundImage="touchscreen.png">
+		<buttongroup left="336" top="274" 
+            image="navi_b.png" downImage="navi_b_down.png" 
+            hoverImage="navi_b_hover.png"  mappingImage="navi_b_map.gif" 
+            transparencyColor="#ff00ff">
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = ""
+				onClick="showMenu(12)" cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+	<subview id="TouchscreenButtons" zIndex="10"
+		left="367" top="277"
+		width="48" height="48"
+		visible="false">
+		<buttongroup left="0" top="0"
+            image="navi_b.png" downImage="navi_b_down.png" 
+            hoverImage="navi_b_hover.png"  mappingImage="navi_b_map.gif" 
+            transparencyColor="#ff00ff">
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = "Show Product Info"
+				onClick="showMenu(12)" cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+	
+
+	<subview id="logo" zIndex="10"
+		left="234" top="15"
+		width="71" height="12"
+		visible="true">
+		<button image="logo_unit.png"  downImage="logo_unit.png" 
+			onClick="jscript:player.launchURL('http://www.pioneerelectronics.com')" 
+			upToolTip="Visit Pioneer Website" cursor="hand"
+		/>
+	</subview>
+
+
+	<subview id="Touchscreen_back" zIndex="1"
+		left="62" top="57"
+		width="410" height="197"
+		backgroundColor="#000000"
+		visible="false" >
+	</subview>
+
+
+	<subview id="animation" zIndex="10"
+		left="0" top="0" 
+		width="535" height="343" 
+		visible="false"
+		backgroundImage="open02.png"
+		transparencyColor="#ff00ff"
+	/>
+
+
+
+<!-- visualization Menu-->
+	<subview id="background" zIndex="11"
+		left="62" top="57"
+		width="410" height="197"
+		visible="false" 
+		backgroundImage="background1.png"
+	/>
+
+
+	<subview id="vis" zIndex="11"
+		left="62" top="57"
+		width="410" height="197"
+		visible="false" >
+		<effects zIndex="1" id="visEffects" 
+            left="0" top="0" 
+			width="jscript:vis.width" height="jscript:vis.height" 
+			windowed="false" 
+			currentEffectType="wmpprop:mediacenter.effectType" 
+			currentPreset="wmpprop:mediacenter.effectPreset" currentEffectType_onchange="mediacenter.effectType=currentEffectType;" 
+			visible="true" 		
+		/>
+	</subview>
+
+	<subview id="vis_button_back" zIndex="21" 
+        left="402" top="225" 
+        width="54" height="22" 
+        visible="false" >
+
+		<buttongroup left="0" top="0" 
+            width="54" height="22" image="esc.gif" 
+            downImage="esc_down.gif" mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff">
+
+			<BUTTONELEMENT id="visback" mappingColor="#0000ff"
+				onClick="showMenu(1);"
+                upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+	</subview>
+
+	<subview id="vis_button_prev" zIndex="21" 
+        left="364" top="225" 
+        width="35" height="22" 
+        visible="false" >
+
+		<buttongroup left="0" top="0" 
+            width="35" height="22" image="right.gif" 
+            downImage="right_down.gif" mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="visprev" mappingColor="#0000ff"
+				onClick="jscript:visEffects.next();"
+                upToolTip="Next Visualization"  cursor="hand"
+			/>
+		</buttongroup>
+	</subview>
+
+	<subview id="vis_button_next" zIndex="21" 
+        left="326" top="225" 
+        width="35" height="22" 
+        visible="false" >
+		
+        <buttongroup left="0" top="0" 
+            width="35" height="22" 
+            image="left.gif" downImage="left_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="visnext" mappingColor="#0000ff"
+				onClick="jscript:visEffects.previous();"
+                upToolTip="Previous Visualization"  cursor="hand"
+			/>
+		</buttongroup>
+	</subview>
+
+
+<!-- Main Menu -->
+
+	<subview id="backControlButtons" zIndex="13"
+		left="342" top="134"
+		width="118" height="83" 
+		visible="false"
+		backgroundImage="controls_back.gif"
+		transparencyColor="#ff00ff"
+	/>
+
+	<subview id="mainMenu" zIndex="14" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup id="playlist_b" left="20" top="63" 
+            image="playlist_button.gif" downImage="playlist_button_down.gif"
+            mappingImage="button_g_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+				upToolTip = "Playlist"
+                onClick = "showMenu(3);" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="vis_b" left="95" top="63" 
+            image="vis_button.gif" downImage="vis_button_down.gif" 
+            mappingImage="button_g_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				upToolTip = "Visualizations"
+                onClick = "showMenu(4)" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="equalizer_b" left="20" top="123" 
+            image="equalizer_button.gif" downImage="equalizer_button_down.gif" 
+            mappingImage="button_g_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = "Equalizer"
+                onClick = "showMenu(6)" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="setup_b" left="95" top="123" 
+            image="setup_button.gif" downImage="setup_button_down.gif" 
+            mappingImage="button_g_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT  mappingColor="#0000ff"
+				upToolTip = "Setup"
+                onClick = "showMenu(5)" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="308" top="82" 
+            image="control_play_pause.gif" downImage="control_play_pause_down.gif" 
+            mappingImage="control_play_pause_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="play_pause" mappingColor="#0000ff"
+				upToolTip = "Play"
+                onClick = "PlayPause();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="308" top="132" 
+            image="control_stop.gif" downImage="control_stop_down.gif" 
+            mappingImage="control_stop_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="stop" mappingColor="#0000ff"
+				upToolTip = "Stop"
+                onClick = "Stop();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="284" top="107" 
+            image="control_prev.gif" downImage="control_prev_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+            <prevelement mappingColor="#0000ff" cursor="hand"/>
+		</buttongroup>
+
+		<buttongroup left="341" top="107" 
+            image="control_next.gif" downImage="control_next_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			<nextelement mappingColor="#0000ff" cursor="hand" />
+		</buttongroup>
+
+		<buttongroup id="MainAddMediaInfo" left="225" top="134" 
+            image="file_info.gif" downImage="file_info_down.gif" 
+            mappingImage="button_p_map.gif" >
+			
+            <buttonelement mappingColor="#0000ff" onClick="showMenu(2);" 
+                upToolTip="Additional Media Info" cursor="hand" 
+            />
+		</buttongroup>
+
+		<buttongroup  left="340" top="168" 
+            image="folder.gif" downImage="folder_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="folder" mappingColor="#0000ff"
+				onClick="openFile()"
+                upToolTip="Open Media File"  cursor="hand"
+			/>
+		</buttongroup>
+
+
+		<buttongroup id="hideOptions_b" left="283" top="168" 
+            image="disp_b.gif" downImage="disp_b_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="hideOptions" mappingColor="#0000ff"
+				onClick="optionsHide()"
+                upToolTip="Hide Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="hideAddControls_b"
+            left="225" top="168" 
+            image="right_arrow.gif" downImage="right_arrow_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" cursor="hand" >
+			
+            <BUTTONELEMENT id="mainHideAddControls" mappingColor="#0000ff"
+				onClick="hideMainAddControls()"
+                upToolTip="Hide Additional Controls"
+			/>
+		</buttongroup>
+
+		<button id="mute" 
+			left="225" top="47" 
+			image="mute.gif" downImage="mute_down.gif"
+			upToolTip="Mute" downToolTip="Sound" 
+			onClick="player.settings.mute = !player.settings.mute" 
+			down="wmpprop:player.settings.mute" 
+			sticky="true" cursor="hand"
+		/>
+
+		<buttongroup id="backtovideo" left="225" top="168" 
+            image="back.gif" downImage="back_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" 
+			visible = "false">
+			
+            <BUTTONELEMENT  mappingColor="#0000ff"
+				onClick="StartVideo()"
+                upToolTip="Back to Video"  cursor="hand"
+			/>
+		</buttongroup>
+		
+		<button id="repeat" 
+            left="283" top="47" 
+            image="repeat.gif" downImage="repeat_down.gif" 
+            sticky="true" upTooltip="Turn Repeat On" 
+            downTooltip="Turn Repeat Off" 
+            down="jscript:player.settings.getMode('loop');" 
+            onClick="player.settings.setMode('loop',down);" cursor="hand" 
+        />
+
+		<button id="shuffle" 
+            left="340" top="47" 
+            image="shuffle.gif" downImage="shuffle_down.gif" 
+            sticky="true" upTooltip="Turn Shuffle On" downTooltip="Turn Shuffle Off"
+            down="jscript:player.settings.getMode('shuffle');" 
+            onClick="player.settings.setMode('shuffle',down);" cursor="hand" 
+        />
+
+    </subview>
+
+	<subview id="MainMenuBar" zIndex="15"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="main_menu_bar.png">
+
+		<text id="mediaType2" left="33" top="15" width="30"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000" 
+			justification="left" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<text id="mediaType" left="32" top="14" width="30"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff" 
+			justification="left" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<slider id="progressMain" 
+            left="136" top="6" 
+            width="126" height="8" bordersize="3" 
+            direction="horizontal" min="0" max="wmpprop:player.currentMedia.duration" 
+			foregroundImage="seek_back.gif" slide="false" 
+            thumbImage="seek_thumb.gif" thumbDownImage="seek_thumb.gif" 
+            onmouseup="player.controls.currentPosition=progressMain.value;" 
+            enabled="true" 
+        />
+
+		<text id="min2" left="263" top="4" width="24"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000" 
+			justification="right" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+		<text id="min" left="262" top="3" width="24"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff" 
+			justification="right" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<text id="sec2" left="309" top="4" width="24"  height="14" 
+            fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+            fontStyle="Strikeout"
+            justification="right" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+		<text id="sec" left="308" top="3" width="24"  height="14" 
+            fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+            fontStyle="Strikeout"
+            justification="right" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<text id="metadata2" left="137" top="21" width="216"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<text id="metadata" left="136" top="20" width="216"  height="14" 
+            fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+	</subview>
+
+
+<!-- Aditional Media Info Menu-->
+
+	<subview id="InfoBackground" zIndex="20"
+		left="107" top="74"
+		width="271" height="171"
+		visible="false"
+		backgroundImage="media_info_back.png"
+	/>
+
+	<subview id="InfoLabels" zIndex="21"
+		left="112" top="80"
+		width="262" height="160"
+		visible="false"
+		backgroundImage="media_info_labels.gif"
+		transparencyColor="#ff00ff"
+	/>
+
+   	<subview id="MediaInfo" zIndex="20"
+		left="107" top="74"
+		width="271" height="171"
+		visible="false"	>
+
+		<text id="infotitle2" left="84" top="8" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="infotitle" left="83" top="7" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+			
+		<text id="tracktitle2" left="84" top="31" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="tracktitle" left="83" top="30" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+
+		<text id="foldertitle2" left="84" top="57" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="foldertitle" left="83" top="56" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+
+		<text id="filename2" left="84" top="82" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="filename" left="83" top="81" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+
+		<text id="artistname2" left="84" top="106" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="artistname" left="83" top="105" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+
+		<text id="genre2" left="84" top="131" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="genre" left="83" top="130" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+
+		<text id="year2" left="84" top="154" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+		<text id="year" left="83" top="153" width="186"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold" 
+        />
+	</subview>
+
+   	<subview id="MediaInfoButtons" zIndex="20"
+		left="402" top="225"
+		width="54" height="22"
+		visible="false">
+
+		<buttongroup left="0" top="0" 
+            image="back.gif" downImage="back_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="mediainfoback" mappingColor="#0000ff"
+				onClick="mediaInfoBack();"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+<!-- Playlist -->
+
+	<subview id="PlaylistMenu" zIndex="30" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="308" top="82" 
+            image="control_play_pause.gif" downImage="control_play_pause_down.gif" 
+            mappingImage="control_play_pause_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="play_pause2" mappingColor="#0000ff"
+				upToolTip = "Play"
+                onClick = "PlayPause();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="308" top="132" 
+            image="control_stop.gif" downImage="control_stop_down.gif" 
+            mappingImage="control_stop_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="stop2" mappingColor="#0000ff"
+				upToolTip = "Stop"
+                onClick = "Stop();" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="284" top="107" 
+            image="control_prev.gif" downImage="control_prev_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+
+			<prevelement mappingColor="#0000ff" cursor="hand"/>
+		</buttongroup>
+
+		<buttongroup left="341" top="107" 
+            image="control_next.gif" downImage="control_next_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+
+			<nextelement mappingColor="#0000ff" cursor="hand" />
+		</buttongroup>
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="playlistback" mappingColor="#0000ff"
+				onClick="showMenu(1);"
+                upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="disp_b.gif" downImage="disp_b_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT id="playlistDisp" mappingColor="#0000ff"
+				onClick="hidePlaylistSelection()"
+                upToolTip="Hide Playlist"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup 
+            left="225" top="168" 
+            image="right_arrow.gif" downImage="right_arrow_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" cursor="hand" >
+			
+            <BUTTONELEMENT id="playlistHideButtons" mappingColor="#0000ff"
+				onClick="hidePlaylistButtons()"
+                upToolTip="Hide Additional Controls"
+			/>
+		</buttongroup>
+
+		<buttongroup id="playlistFileInfo"
+            left="225" top="134" 
+            image="file_info.gif" downImage="file_info_down.gif" 
+            mappingImage="button_p_map.gif" >
+			
+            <buttonelement mappingColor="#0000ff" onClick="showMenu(2);" 
+                upToolTip="Additional Media Info" cursor="hand" 
+            />
+		</buttongroup>
+
+        
+
+        <button id="repeat2" 
+            left="283" top="47" image="repeat.gif"  
+            downImage="repeat_down.gif" sticky="true" 
+            upTooltip="Turn Repeat On" downTooltip="Turn Repeat Off" 
+            down="jscript:player.settings.getMode('loop');" 
+            onClick="player.settings.setMode('loop',down);" cursor="hand" 
+        />
+
+		<button id="shuffle2" 
+            left="340" top="47" 
+            image="shuffle.gif" downImage="shuffle_down.gif" 
+            sticky="true" upTooltip="Turn Shuffle On" downTooltip="Turn Shuffle Off" 
+            down="jscript:player.settings.getMode('shuffle');" 
+            onClick="player.settings.setMode('shuffle',down);" cursor="hand" 
+        />
+
+		<buttongroup id="upFolder" 
+            left="225" top="47" 
+            image="up_disable.png" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="getPlaylistFolders()"
+                upToolTip="Up"
+			/>
+		</buttongroup>
+
+		<buttongroup id="playlistFolder1_b" 
+            left="45" top="43" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif" 
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT id="playlistFolder1" mappingColor="#0000ff"
+				onClick="PlaylistButton(1);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="FolderLabel1_dark" 
+            left="72" top="48" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false"  cursor="hand"
+        />
+		<text id="FolderLabel1" left="71" top="47" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false"  cursor="hand"
+         />
+
+   		<buttongroup id="playlistFolder2_b" 
+            left="45" top="68" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif" 
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT id="playlistFolder2" mappingColor="#0000ff"
+				onClick="PlaylistButton(2);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="FolderLabel2_dark" left="72" top="73" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+		<text id="FolderLabel2" left="71" top="72" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+
+		<buttongroup id="playlistFolder3_b" 
+            left="45" top="93" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT id="playlistFolder3" mappingColor="#0000ff"
+				onClick="PlaylistButton(3);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="FolderLabel3_dark" left="72" top="98" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+        />
+		<text id="FolderLabel3" left="71" top="97" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+        />
+
+        <buttongroup id="playlistFolder4_b" 
+            left="45" top="118" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT id="playlistFolder4" mappingColor="#0000ff"
+				onClick="PlaylistButton(4);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+   		<text id="FolderLabel4_dark" left="72" top="123" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+   		<text id="FolderLabel4" left="71" top="122" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+
+		<buttongroup id="playlistFolder5_b" 
+            left="45" top="143" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false">
+
+			<BUTTONELEMENT id="playlistFolder5" mappingColor="#0000ff"
+				onClick="PlaylistButton(5);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+   		<text id="FolderLabel5_dark" left="72" top="148" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+   		<text id="FolderLabel5" left="71" top="147" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false" cursor="hand"
+         />
+
+
+		<buttongroup id="playlistFolder6_b" 
+            left="45" top="168" 
+            image="folder_list_button.gif" downImage="folder_list_button_down.gif"
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT id="playlistFolder6" mappingColor="#0000ff"
+				onClick="PlaylistButton(6);"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+   		<text id="FolderLabel6_dark" left="72" top="173" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false"  cursor="hand"
+         />
+   		<text id="FolderLabel6" left="71" top="172" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "false"  cursor="hand"
+         />
+
+		<buttongroup id="scroll_up_b" 
+            left="15" top="43" 
+            image="scroll_up.gif" downImage="scroll_up_down.gif" 
+            mappingImage="scroll_b_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT id="scroll_up" mappingColor="#0000ff"
+				onClick="scrollFolderUp()"
+				onmousedown="startScrollUp()"
+				onmouseup="stopScrollUp()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="scroll_down_b" 
+            left="15" top="152" 
+            image="scroll_down.gif" downImage="scroll_down_down.gif"
+            mappingImage="scroll_b_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT id="scroll_down" mappingColor="#0000ff"
+				onClick="scrollFolderDown()"
+				onmousedown="startScrollDown()"
+				onmouseup="stopScrollDown()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+        <slider id="scroll_seeker" 
+            left="20" top="81" 
+            direction="vertical" 
+            backgroundImage="scroll_background.gif" thumbImage="scroll_thumb.gif" 
+            transparencyColor="#FF00FF" 
+            borderSize="6" min="0" max="1" value="1" 
+            onPositionChange="updatePlaylistFolders()" 
+            visible="false" 
+        />
+
+	</subview>
+
+<!-- Setup Menu -->
+
+
+	<subview id="setupMenu" zIndex="35" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="24" top="45"
+            image="back_vis_button.gif" downImage="back_vis_button_down.gif" 
+            mappingImage="button_g_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="back_vis_b" mappingColor="#0000ff"
+			    upToolTip = ""
+    			onClick = "showMenu(7)" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="98" top="45" 
+            image="video_settings_button.gif" downImage="video_settings_button_down.gif" 
+            mappingImage="button_g_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="video_settings_b" mappingColor="#0000ff"
+			    upToolTip = "Video Settings"
+    			onClick = "showMenu(8)" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="172" top="45" 
+            image="balance_cross_button.gif" downImage="balance_cross_button_down.gif"
+            mappingImage="button_g_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="balance_cross_b" mappingColor="#0000ff"
+			    upToolTip = "Balance/Crossfade"
+    			onClick="showMenu(9);"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="246" top="45" 
+            image="srs_wow_button.gif" downImage="srs_wow_button_down.gif" 
+            mappingImage="button_g_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="srs_wow_b" mappingColor="#0000ff"
+			    upToolTip = "SRS WOW Effects"
+    			onClick = "showMenu(10);" cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="320" top="45" 
+            image="pioneer_info.gif" downImage="pioneer_info_down.gif" 
+            mappingImage="button_g_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="pioneer_info_b" mappingColor="#0000ff"
+			    upToolTip = "Pioneer Product Information"
+    			onClick = "showMenu(12);" cursor="hand"
+			/>
+		</buttongroup>
+
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="setupback" mappingColor="#0000ff"
+			    onClick="showMenu(1);"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+
+	</subview>
+
+	<subview id="setupMenuBar" zIndex="36"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="setup_menu_bar.png" 
+    />
+
+	<subview id="mediaTypeDisp" zIndex="62"
+		left="109" top="76"
+		width="31" height="15" 
+		visible="false"	>
+
+		<text id="mediaType3" left="1" top="1" width="30"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000" 
+			justification="left" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+
+		<text id="mediaType4" left="0" top="0" width="30"  height="14" 
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff" 
+			justification="left" scrolling="false" 
+			toolTip="" passThrough="true" fontStyle="bold" 
+        />
+	</subview>
+
+
+<!-- EQ Memu-->
+
+	<subview id="EqMenuBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="eq_menu_bar.png" 
+    />
+
+
+	<subview id="eqBackBar1" zIndex="40"
+		left="77" top="106"
+		width="380" height="26" 
+		visible="false"
+		backgroundImage="eq_back_bar.png" 
+    />
+
+	<subview id="eqBackBar2" zIndex="40"
+		left="77" top="134"
+		width="380" height="26" 
+		visible="false"
+		backgroundImage="eq_back_bar.png" 
+    />
+
+	<subview id="eqBackBar3" zIndex="40"
+		left="77" top="162"
+		width="380" height="26" 
+		visible="false"
+		backgroundImage="eq_back_bar.png" 
+    />
+
+	<subview id="eqBackBar4" zIndex="40"
+		left="77" top="190"
+		width="380" height="26" 
+		visible="false"
+		backgroundImage="eq_back_bar.png" 
+    />
+
+	<subview id="EqLabels" zIndex="41" 
+        left="54" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		backgroundImage="eq_labels.gif" 
+		transparencyColor="#ff00ff"
+	/>
+
+	<subview id="EqMenu" zIndex="42" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="band_b1" left="127" top="51" 
+            image="left.gif" downImage="left_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="prevBand()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="band_b2" left="359" top="51" 
+            image="right.gif" downImage="right_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="nextBand()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="level_b1" left="127" top="79" 
+            image="minus.gif" downImage="minus_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:levelSlider.value--;updateGinLevels();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="level_b2" left="359" top="79" 
+            image="plus.gif" downImage="plus_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:levelSlider.value++;updateGinLevels();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq_b1" left="127" top="107" 
+            image="left.gif" downImage="left_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="prevFreq()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="freq_b2" left="359" top="107" 
+            image="right.gif" downImage="right_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="nextFreq()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+
+		<buttongroup id="pres_b1" left="127" top="135" 
+            image="left.gif" downImage="left_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="prevPreset()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="pres_b2" left="359" top="135" 
+            image="right.gif" downImage="right_down.gif" 
+            mappingImage="button_pp_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="proxPreset()"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+	</subview>
+
+	<subview id="BandLow" zIndex="42"
+		left="227" top="101"
+		width="191" height="122" 
+		visible="false"
+		backgroundImage="BandLow.png"
+		transparencyColor="#ff00ff"
+    />
+
+	<subview id="BandMid" zIndex="42"
+		left="227" top="101"
+		width="191" height="122" 
+		visible="false"
+		backgroundImage="BandMid.png"
+		transparencyColor="#ff00ff"
+    />
+
+	<subview id="BandHigh" zIndex="42"
+		left="227" top="101"
+		width="191" height="122" 
+		visible="false"
+		backgroundImage="BandHigh.png"
+		transparencyColor="#ff00ff"
+    />
+
+	<subview id="PresetsLabelBack" zIndex="42"
+		left="239" top="193"
+		width="170" height="21" 
+		visible="false"
+		backgroundImage="presets_label_back.gif"
+    >
+   		<text id="presetLabel_dark" left="4" top="4" width="162"  height="16"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#083840"
+			justification="center" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" 
+         />
+   		<text id="presetLabel" left="3" top="3" width="162"  height="16"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#FFFF00"
+			justification="center" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" 
+         />
+
+	</subview>
+
+
+	<subview id="EqButtons" zIndex="43" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup id="freq1" left="179" top="108" 
+            image="31Hz.gif" downImage="31Hz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" 
+			visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=1;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq2" left="234" top="108" 
+            image="62Hz.gif" downImage="62Hz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=2;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq3" left="288" top="108" 
+            image="125Hz.gif" downImage="125Hz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=3;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq4" left="179" top="108" 
+            image="250Hz.gif" downImage="250Hz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=4;updateFreq();"
+				upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq5" left="234" top="108" 
+            image="500Hz.gif" downImage="500Hz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=5;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq6" left="288" top="108" 
+            image="1KHz.gif" downImage="1KHz_down.gif" 
+            mappingImage="Hz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=6;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq7" left="179" top="108" 
+            image="2KHz.gif" downImage="2KHz_down.gif" 
+            mappingImage="KHz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=7;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq8" left="220" top="108" 
+            image="4KHz.gif" downImage="4KHz_down.gif" 
+            mappingImage="KHz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=8;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq9" left="261" top="108" 
+            image="8KHz.gif" downImage="8KHz_down.gif" 
+            mappingImage="KHz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=9;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="freq10" left="302" top="108" 
+            image="16KHz.gif" downImage="16KHz_down.gif" 
+            mappingImage="KHz_map.gif" 
+            transparencyColor="#ff00ff" visible="false" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="jscript:freq=10;updateFreq();"
+    			upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+   		<text id="levelLabel_dark" left="321" top="84" width="24"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#083840"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" 
+         />
+   		<text id="levelLabel" left="320" top="83" width="24"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#FFFF00"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="false" fontStyle="bold"
+            visible = "true" 
+         />
+
+		<slider id="levelSlider" 
+			left="179" top="81" 
+			width="132" height="17" 
+			thumbImage="balance_thumb.gif" 
+			slide="false" 
+			borderSize="8" direction="horizontal" 
+			toolTip="Balance" min="-20" max="20" 
+			value="jscript:getLevelPos()"
+			onPositionChange="updateGinLevels();updateLevelToolTip();" 
+			onMouseUp="levelSlider.toolTip='Level'" 
+            enabled="true" cursor="hand"
+		/>	
+
+
+
+	</subview>
+
+<!-- backgorund Selection Menu-->
+
+	<subview id="BackgrounMenu" zIndex="41" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		transparencyColor="#ff00ff">
+
+		<buttongroup left="225" top="168" 
+            image="done.gif" downImage="done_down.gif" 
+            mappingImage="done_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(5)"
+    			upToolTip="Done"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="225" top="140" 
+            image="select_picture.gif" downImage="select_picture_down.gif" 
+            mappingImage="done_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(16)"
+    			upToolTip="Select another Picture"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="picAsBack" left="225" top="112" 
+            image="pic_as_back.gif" downImage="pic_as_back_down.gif" 
+            mappingImage="done_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="setPicAsBack()"
+    			upToolTip="Set a Picture as Background"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="visAsBack" left="225" top="84" 
+            image="vis_as_back.gif" downImage="vis_as_back_down.gif" 
+            mappingImage="done_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="setVisAsBack()"
+    			upToolTip="Set Visualization as Background"  cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+
+<!-- Video Settings Menu-->
+
+	<subview id="VideoSetMenuBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="video_set_menu_bar.png" 
+    />
+
+	<subview id="VideoSetBack" zIndex="40" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		backgroundImage="video_set_back.png" 
+	/>
+
+	<subview id="VideoSetLabels" zIndex="41" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		backgroundImage="video_set_labels.gif" 
+		transparencyColor="#ff00ff"
+	/>
+
+	<subview id="VideoSetMenu" zIndex="41" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		transparencyColor="#ff00ff">
+
+		<videosettings id="vidset" enabled="true" />
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="BackVideoSet()"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="bright_b1" left="204" top="56" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="brightness.value--;vidset.brightness=brightness.value;updateBrightToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="bright_b2" left="332" top="56" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="brightness.value++;vidset.brightness=brightness.value;updateBrightToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<slider id="brightness" 
+			left="229" top="58" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="-127" max="127" 
+			value="wmpprop:vidset.brightness" 
+			onPositionChange="jscript:vidset.brightness=value;updateBrightToolTip();" 
+			toolTip="jscript:value" 
+		/>
+
+		<buttongroup id="contrast_b1" left="204" top="81" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="contrast.value--;vidset.contrast=contrast.value;updateContrastToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="contrast_b2" left="332" top="81" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="contrast.value++;vidset.contrast=contrast.value;updateContrastToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<slider id="contrast" 
+			left="229" top="83" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="-127" max="127" 
+			value="wmpprop:vidset.contrast" 
+			onPositionChange="jscript:vidset.contrast=value;updateContrastToolTip();" 
+			toolTip="jscript:value" 
+		/>
+
+		<buttongroup id="sat_b1" left="204" top="106" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="saturation.value--;vidset.saturation=saturation.value;updateSaturationToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="sat_b2" left="332" top="106" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="saturation.value++;vidset.saturation=saturation.value;updateSaturationToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<slider id="saturation" 
+			left="229" top="108" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="-127" max="127" 
+			value="wmpprop:vidset.saturation" 
+			onPositionChange="jscript:vidset.saturation=value;updateSaturationToolTip();" 
+			toolTip="jscript:value" 
+		/>
+
+
+		<buttongroup id="hue_b1" left="204" top="131" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="hue.value--;vidset.hue=hue.value;updateHueToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<buttongroup id="hue_b2" left="332" top="131" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="hue.value++;vidset.hue=hue.value;updateHueToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<slider id="hue" 
+			left="229" top="133" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="-127" max="127" 
+			value="wmpprop:vidset.hue" 
+			onPositionChange="jscript:vidset.hue=value;updateHueToolTip();" 
+			toolTip="jscript:value" 
+		/>
+
+		<buttongroup left="225" top="168" 
+            image="reset.gif" downImage="reset_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="resetVideoSet()"
+                upToolTip="Reset Settings"  cursor="hand"
+			/>
+		</buttongroup>
+
+
+	</subview>
+
+<!-- Balance Crossfade Menu-->
+
+	<subview id="balanceMenuBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="balance_menu_bar.png" 
+    />
+
+	<subview id="balanceBack" zIndex="40"
+		left="104" top="118"
+		width="324" height="34" 
+		visible="false"
+		backgroundImage="balance_back.png" 
+    />
+
+	<subview id="balanceLabel" zIndex="41"
+		left="114" top="131"
+		width="52" height="11" 
+		visible="false"
+		backgroundImage="balance_label.gif" 
+		transparencyColor="#ff00ff"
+    />
+
+	<subview id="crossBack" zIndex="40"
+		left="104" top="167"
+		width="324" height="34" 
+		visible="false"
+		backgroundImage="cross_back.png" 
+    />
+
+	<subview id="crossLabel" zIndex="40"
+		left="114" top="180"
+		width="78" height="11" 
+		visible="false"
+		backgroundImage="crossfading_label.gif" 
+		transparencyColor="#ff00ff"
+    />
+
+	<subview id="balanceSliderBack" zIndex="40"
+        left="62" top="57" 
+        width="410" height="197" 
+		visible="false"
+		backgroundImage="balance_slider_back.gif" 
+		transparencyColor="#ff00ff"
+    />
+
+
+	<subview id="balanceMenu" zIndex="42" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(5)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="bal_1" left="204" top="68" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+				onClick="balanceSlider.value--;jscript:player.settings.balance=balanceSlider.value;updateBalToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="bal_2" left="332" top="68" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+				onClick="balanceSlider.value++;jscript:player.settings.balance=balanceSlider.value;updateBalToolTip();"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<slider id="balanceSlider" 
+			left="229" top="70" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			slide="false" 
+			borderSize="8" direction="horizontal" 
+			toolTip="Balance" min="-100" max="100" 
+			value="wmpprop:player.settings.balance"
+			onPositionChange="jscript:player.settings.balance=value;updateBalToolTip();" 
+            enabled="true" cursor="hand"
+		/>	
+
+
+		<buttongroup id="cross_on" left="283" top="117" 
+            image="on.gif" downImage="on_down.gif"  
+            mappingImage="on_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="cross_on_b" mappingColor="#0000ff"
+				onClick="turnCrossfade()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="cross_off" left="204" top="117" 
+            image="off.gif" downImage="off_down.gif"  
+            mappingImage="on_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="cross_off_b" mappingColor="#0000ff"
+				onClick="turnCrossfade()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+<!-- SRS WOW Menu-->
+
+	<subview id="SRSMenuBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="srs_menu_bar.png" 
+    />
+
+	<subview id="SRSBack" zIndex="40" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		backgroundImage="video_set_back.png" 
+	/>
+
+	<subview id="SRSLabels" zIndex="41" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" 
+		backgroundImage="srs_labels.gif" 
+		transparencyColor="#ff00ff"
+	/>
+
+	<subview id="SRSMenu" zIndex="42" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(5)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="srs_on" left="283" top="56" 
+            image="on.gif" downImage="on_down.gif"  
+            mappingImage="on_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="srs_on_b" mappingColor="#0000ff"
+				onClick="turnSRSeffects()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="srs_off" left="204" top="56" 
+            image="off.gif" downImage="off_down.gif"  
+            mappingImage="on_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT id="srs_off_b" mappingColor="#0000ff"
+				onClick="turnSRSeffects()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="speaker_b1" left="204" top="81" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="prevSpeakerSize()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+		<buttongroup id="speaker_b2" left="332" top="81" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="nextSpeakerSize()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+   		<text id="speakerLabel_dark" left="232" top="85" width="100"  height="16"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#083840"
+			justification="center" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" 
+         />
+   		<text id="speakerLabel" left="231" top="84" width="100"  height="16"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#FFFF00"
+			justification="center" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" 
+         />
+
+		<buttongroup id="wow_b1" left="204" top="106" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="prevWowLevel()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+		<buttongroup id="wow_b2" left="332" top="106" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="nextWowLevel()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+		<slider id="wowEffect" 
+			left="229" top="108" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="0" max="100" 
+			value="wmpprop:eq.wowLevel" 
+			onPositionChange="jscript:eq.wowLevel=value;updateWowEffectToolTip();" 
+			toolTip="jscript:value"
+			enabled="wmpprop:eq.enhancedAudio"
+		/>
+
+		<buttongroup id="tru_b1" left="204" top="131" 
+            image="left_p.gif" downImage="left_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="prevTruBassLevel()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+		<buttongroup id="tru_b2" left="332" top="131" 
+            image="right_p.gif" downImage="right_p_down.gif"  
+            mappingImage="button_ppp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="nextTruBassLevel()"
+                upToolTip=""  cursor="hand"
+				enabled="wmpprop:eq.enhancedAudio"
+			/>
+		</buttongroup>
+
+		<slider id="truBass" 
+			left="229" top="133" 
+			width="103" height="17" 
+			thumbImage="balance_thumb.gif" 
+			borderSize="8" direction="horizontal" 
+			slide="false" 
+			min="0" max="100" 
+			value="wmpprop:eq.truBassLevel" 
+			onPositionChange="jscript:eq.truBassLevel=value;updateTruBassToolTip();" 
+			toolTip="jscript:value" 
+			enabled="wmpprop:eq.enhancedAudio"
+		/>
+
+
+
+
+	</subview>
+
+
+<!-- Video Menu -->
+
+	<subview id="VideoMenu" zIndex="50" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<video id="vid" 
+            visible="false" 
+            left="0" top="0" 
+            width="410" height="160" 
+            backgroundColor="none" 
+            onVideoStart="StartVideo();" 
+            onVideoEnd="EndVideo();" shrinkToFit="true"
+		/>
+
+	</subview>
+
+	<subview id="VideoStatus" zIndex="2" 
+        left="77" top="227" 
+        width="145" height="18" 
+		visible="false"
+		backgroundImage="video_status.gif" >
+
+		<slider id="Videoprogress" 
+			left="44" top="5" 
+	        width="100" height="8" bordersize="3" 
+            direction="horizontal" min="0" max="wmpprop:player.currentMedia.duration" 
+			foregroundImage="seek_back.gif" slide="false" 
+            thumbImage="seek_thumb.gif" thumbDownImage="seek_thumb.gif" 
+            onmouseup="player.controls.currentPosition=Videoprogress.value;" 
+            enabled="true" 
+        />
+
+	</subview>
+
+	<subview id="VideoButtons" zIndex="2" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="setup_p.gif" downImage="setup_p_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(8)"
+    			upToolTip="Video Settings"  cursor="hand"
+			/>
+		</buttongroup>
+
+
+		<buttongroup left="257" top="168" 
+            image="video_next.gif" downImage="video_next_down.gif" 
+            mappingImage="video_b_map.gif" transparencyColor="#ff00ff" >
+
+			<nextelement mappingColor="#0000ff" cursor="hand" />
+		</buttongroup>
+
+		<buttongroup left="234" top="168" 
+            image="video_stop.gif" downImage="video_stop_down.gif" 
+            mappingImage="video_b_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="Stop()"
+    			upToolTip="Stop"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="211" top="168" 
+            image="video_pause.gif" downImage="video_pause_down.gif" 
+            mappingImage="video_b_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="PlayPause()"
+    			upToolTip="Pause"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="188" top="168" 
+            image="video_play.gif" downImage="video_play_down.gif" 
+            mappingImage="video_b_map.gif" transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="Play()"
+    			upToolTip="Play"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="165" top="168" 
+            image="video_prev.gif" downImage="video_prev_down.gif" 
+            mappingImage="video_b_map.gif" transparencyColor="#ff00ff" >
+
+			<prevelement mappingColor="#0000ff" cursor="hand"/>
+		</buttongroup>
+
+
+	</subview>
+
+<!-- product Info Main Menu -->
+
+	<subview id="ProductMenuBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="product_info_menu_bar.png" 
+    />
+
+
+	<subview id="ProductInfoMainMenu" zIndex="60" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="esc.gif" downImage="esc_down.gif" 
+            mappingImage="button_p_map.gif" 
+            transparencyColor="#ff00ff" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+			    onClick="showMenu(1)"
+    			upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="283" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(5)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="54" top="77" 
+            image="avic_info.gif" downImage="avic_info_down.gif"  
+            mappingImage="product_gallery_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(13)"
+                upToolTip="AVIC-N1 Information"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="158" top="77" 
+            image="product_gallery.gif" downImage="product_gallery_down.gif"  
+            mappingImage="product_gallery_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(14)"
+                upToolTip="Product Gallery"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="262" top="77" 
+            image="web_dest.gif" downImage="web_dest_down.gif"  
+            mappingImage="product_gallery_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(15)"
+                upToolTip="Web Destinations"  cursor="hand"
+			/>
+		</buttongroup>
+
+	</subview>
+
+<!-- product Info Text -->
+
+	<subview id="ProductTextBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="product_info_menu_bar2.png" 
+    />
+
+
+	<subview id="ProductInfoTextMenu" zIndex="60" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(12)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<subview id="text_back" zIndex="59"
+			left="16" top="46"
+			width="379" height="119" 
+			visible="false"
+			backgroundImage="product_info_text_back.png" 
+		/>
+
+		<subview id="InfoLayerText" zIndex="61"
+	        left="52" top="62" 
+	        visible="false" 
+			backgroundImage="text_info1.gif" 
+			transparencyColor="#ff00ff"
+		/>
+
+	</subview>
+
+<!-- Gallery Menu -->
+
+	<subview id="GalleryMenu" zIndex="60" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="320" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(12)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="280" top="168" 
+            image="right.gif" downImage="right_down.gif"  
+            mappingImage="button_pp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="nextGalleryImage()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup left="240" top="168" 
+            image="left.gif" downImage="left_down.gif"  
+            mappingImage="button_pp_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="prevGalleryImage()"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+
+		<subview id="GalleryImage" zIndex="60"
+			left="0" top="0"
+			width="410" height="161" 
+			visible="false"
+			backgroundImage="gallery1.jpg" 
+		/>
+
+		<subview id="GalleryImageTitle" zIndex="60"
+			left="37" top="168"
+			width="182" height="20" 
+			visible="false"
+			backgroundImage="gallery1_title.png" 
+		/>
+
+
+	</subview>
+
+<!-- Web Destination Menu -->
+
+	<subview id="WebDestBar" zIndex="40"
+		left="77" top="62"
+		width="380" height="37" 
+		visible="false"
+		backgroundImage="product_info_menu_bar3.png" 
+    />
+
+
+	<subview id="WebDestMenu" zIndex="60" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="back.gif" downImage="back_down.gif"  
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(12)"
+                upToolTip="Back to Previous Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<subview id="WebDestBack" zIndex="59"
+			left="16" top="46"
+			width="379" height="119" 
+			visible="false"
+			backgroundImage="web_dest_back.png" 
+		/> 
+
+		<buttongroup left="93" top="50" 
+            image="pioneer_link.png" hoverImage="pioneer_link_hover.png" downImage="pioneer_link_hover.png"  
+            mappingImage="avic_link_map.gif" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="jscript:player.launchURL('http://www.pioneerelectronics.com')" 
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup> 
+
+		<buttongroup 
+			left="93" top="100"
+            image="avic_link.png" hoverImage="avic_link_hover.png" downImage="avic_link_hover.png"  
+            mappingImage="avic_link_map.gif" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="jscript:player.launchURL('http://www.drivehappier.com/')" 
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+
+
+	</subview>
+
+<!-- Select BG Image -->
+
+	<subview id="BgImageSelection" zIndex="30" 
+        left="62" top="57" 
+        width="410" height="197" 
+        visible="false" >
+
+		<buttongroup left="340" top="168" 
+            image="back.gif" downImage="back_down.gif" 
+            mappingImage="button_p_map.gif" transparencyColor="#ff00ff" >
+			
+            <BUTTONELEMENT mappingColor="#0000ff"
+				onClick="showMenu(7);"
+                upToolTip="Back to Main Menu"  cursor="hand"
+			/>
+		</buttongroup>
+
+		<buttongroup id="PictureFolder1_b" 
+            left="45" top="18" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif" 
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT mappingColor="#0000ff"
+				onClick="SetBgPicture(0)"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="PictureLabel1_dark" 
+            left="56" top="23" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true"  cursor="hand" value="NONE"
+        />
+		<text id="PictureLabel1" left="55" top="22" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true"  cursor="hand" value="NONE"
+         />
+
+   		<buttongroup id="PictureFolder2_b" 
+            left="45" top="43" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif" 
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT id="PictureFolder2" mappingColor="#0000ff"
+				onClick="SetBgPicture(1)"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="PictureLabel2_dark" left="56" top="48" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" cursor="hand" value="ORIGINAL"
+         />
+		<text id="PictureLabel2" left="55" top="47" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" cursor="hand" value="ORIGINAL"
+         />
+
+		<buttongroup id="PictureFolder3_b" 
+            left="45" top="68" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT id="PictureFolder3" mappingColor="#0000ff"
+				onClick="SetBgPicture(2)"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="PictureLabel3_dark" left="56" top="73" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" cursor="hand" value="GRID"
+        />
+		<text id="PictureLabel3" left="55" top="72" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible = "true" cursor="hand" value="GRID"
+        />
+
+		<buttongroup id="PictureFolder4_b" 
+            left="45" top="93" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+				<BUTTONELEMENT mappingColor="#0000ff"
+				onClick="SetBgPicture(3)"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+		<text id="PictureLabel4_dark" left="56" top="98" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="HAWK"
+        />
+		<text id="PictureLabel4" left="55" top="97" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="HAWK"
+        />
+
+        <buttongroup id="PictureFolder5_b" 
+            left="45" top="118" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true" >
+
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				onClick="SetBgPicture(4)"
+                upToolTip=""  cursor="hand"
+			/>
+		</buttongroup>
+   		<text id="PictureLabel5_dark" left="56" top="123" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="ORCA"
+         />
+   		<text id="PictureLabel5" left="55" top="122" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="ORCA"
+         />
+
+		<buttongroup id="PictureFolder6_b" 
+            left="45" top="143" 
+            image="file_list_button.gif" downImage="file_list_button_down.gif"  
+            mappingImage="folder_list_button_map.gif" 
+            transparencyColor="#ff00ff" visible="true">
+
+			<BUTTONELEMENT  mappingColor="#0000ff"
+				onClick="SetBgPicture(5)"
+                upToolTip=""  cursor="hand" 
+			/>
+		</buttongroup>
+   		<text id="PictureLabel6_dark" left="56" top="148" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#000000"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="STREAM"
+         />
+   		<text id="PictureLabel6" left="55" top="147" width="127"  height="14"
+		    fontSize="9" fontSmoothing="true" fontFace="Arial Narrow, Arial" foregroundColor="#ffffff"
+			justification="left" scrolling="false"
+			toolTip="" passThrough="true" fontStyle="bold"
+            visible="true" cursor="hand" value="STREAM"
+         />
+
+	</subview>
+
+
+<!-- Screen Buttons -->
+
+	<subview id="SystemButtons" zIndex="50"
+		left="447" top="14"
+		width="48" height="13"
+		visible="false" >
+
+		<buttongroup left="0" top="0" 
+            image="system_buttons.gif" hoverImage="system_buttons_hover.gif" 
+            downImage="system_buttons_down.gif" mappingImage="system_buttons_map.gif" >
+
+			<buttonelement mappingColor="#0000ff" onClick="view.minimize();" upToolTip="Minimize" cursor="hand" />
+			<buttonelement mappingColor="#00ff00" onClick="view.returnToMediaCenter()" upToolTip="Return To Full Mode" cursor="hand" />
+			<buttonelement mappingColor="#ff0000" onClick="view.close();" upToolTip="Close" cursor="hand" />
+		</buttongroup>
+	</subview>
+
+	<subview id="TopButtons" zIndex="51"
+		left="32" top="0"
+		width="471" height="4"
+		transparencyColor="#ff00ff"
+		backgroundImage="top_buttons_back.gif"
+		visible="false" >
+
+		<buttongroup left="427" top="0" 
+            image="top_button.gif" hoverImage="top_button_hover.gif" 
+            downImage="top_button_down.gif" mappingImage="top_button_map.gif" >
+			
+            <buttonelement mappingColor="#0000ff" onClick="Close();" upToolTip="Close Screen" cursor="hand" />
+		</buttongroup>
+	</subview>
+
+</view>
+
+</theme>
+

@@ -1,0 +1,217 @@
+<!--
+    ©2000 Microsoft Corporation. All rights reserved.
+-->
+
+<theme id="Age Of Kings"
+    author="Microsoft Corporation"
+    copyright="©2000 Microsoft Corporation. All rights reserved."
+    >
+    <view
+        backgroundImage="background.bmp"
+        backgroundColor="black"
+        clippingColor="#FF0000"
+        transparencyColor="#FF00FF"
+        titleBar="false"
+        scriptFile="aoe.js;res://wmploc.dll/RT_TEXT/#132"
+        onLoad="OnLoad();"
+        >
+        <player OpenState_onchange="OnOpenStateChange();">
+        </player>
+        <equalizerSettings id="eq" enabled="true">
+        </equalizerSettings>
+
+        <effects id="visEffects" zIndex="-1"
+            left="85" top="155" width="161" height="108"
+            onClick="previous()"
+            >
+        </effects>
+        <itemsPlaylist id="pl"
+            left="111" top="156" width="134" height="106"
+            dropDownVisible="true"
+            >
+        </itemsPlaylist>
+        <video id="vid"
+            left="111" top="156" width="134" height="106"
+            onVideoStart="StartVideo();"
+            onVideoEnd="EndVideo();"
+            >
+        </video>
+        <subview id="sAud"
+            left="84" top="154"
+            backgroundImage="settings_background.bmp"
+            >
+            <slider id="bass" left="28" top="19"
+                toolTip="Bass"
+                backgroundImage="Bass_SliderBG.bmp"
+                thumbImage="Settings_Thumb_UP.bmp"
+                thumbHoverImage="Settings_Thumb_Hover.bmp"
+                thumbDownImage="Settings_Thumb_Down.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                borderSize="8"
+                value="wmpprop:eq.gainLevel1"
+                value_onchange="AdjustAudio();"
+                >
+            </slider>
+            <text toolTip=""
+                left="jscript:bass.left+2;"
+                top="jscript:bass.top-15;"
+                fontSize="9"
+                value="Bass"
+                >
+            </text>
+            <slider id="treble"
+                toolTip="Treble"
+                left="jscript:bass.left-10;"
+                top="jscript:bass.top+bass.height+15;"
+                backgroundImage="Treble_SliderBG.bmp"
+                thumbImage="Settings_Thumb_UP.bmp"
+                thumbHoverImage="Settings_Thumb_Hover.bmp"
+                thumbDownImage="Settings_Thumb_Down.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                borderSize="8"
+                value="wmpprop:eq.gainLevel10"
+                value_onchange="AdjustAudio();"
+                >
+            </slider>
+            <text toolTip=""
+                left="jscript:treble.left+10;"
+                top="jscript:treble.top-15;"
+                fontSize="9"
+                value="Treble"
+                >
+            </text>
+            <volumeSlider id="volume"
+                left="jscript:treble.left-13;"
+                top="jscript:treble.top+treble.height+15;"
+                backgroundImage="Volume_SliderBG.bmp"
+                thumbImage="Settings_Thumb_UP.bmp"
+                thumbHoverImage="Settings_Thumb_Hover.bmp"
+                thumbDownImage="Settings_Thumb_Down.bmp"
+                transparencyColor="#FF00FF"
+                borderSize="8"
+                >
+            </volumeSlider>
+            <text toolTip=""
+                left="jscript:volume.left+2;"
+                top="jscript:volume.top-15;"
+                fontSize="9"
+                value="Volume"
+                >
+            </text>
+        </subview>
+
+        <button left="93" top="7"
+            image="AOELINK_UP.bmp"
+            hoverImage="AOELINK_Hover.bmp"
+            downImage="AOELINK_Down.bmp"
+            onClick="player.launchURL('http://www.microsoft.com/games/age2');"
+            >
+        </button>
+
+        <buttongroup left="224" top="54"
+            mappingImage="Close_Min_Map.bmp"
+            image="Close_Min_Up.bmp"
+            hoverImage="Close_Min_Hover.bmp"
+            downImage="Close_Min_Down.bmp"
+            >
+            <buttonelement mappingColor="#FF0000"
+                upToolTip="Minimize"
+                onClick="view.minimize();"
+                >
+            </buttonelement>
+            <buttonelement mappingColor="#00FF00"
+                upToolTip="Close"
+                onClick="view.close();"
+                >
+            </buttonelement>
+        </buttongroup>
+
+	<returnButton left="205" top="54"
+            image="Toggle_Up.bmp"
+            hoverImage="Toggle_HOVER.bmp"
+            downImage="Toggle_DOWN.bmp"
+            >
+        </returnButton>
+
+        <buttongroup left="100" top="97"
+            mappingImage="SettingPlaylistViz_btns_Map.bmp"
+            image="SettingPlaylistViz_btns_Up.bmp"
+            hoverImage="SettingPlaylistViz_btns_Hover.bmp"
+            downImage="SettingPlaylistViz_btns_Down.bmp"
+            >
+            <buttonelement mappingColor="#FF0000"
+                upToolTip="Audio controls"
+                onClick="SetPane((currentPane==audPane)?(vidIsRunning?vidPane:visPane):audPane);"
+                >
+            </buttonelement>
+            <buttonelement mappingColor="#00FF00"
+                upToolTip="Playlist"
+                onClick="SetPane((currentPane==plPane)?(vidIsRunning?vidPane:visPane):plPane);"
+                >
+            </buttonelement>
+            <buttonelement id="bgVis" mappingColor="#0000FF"
+                onClick="if(currentPane==visPane)visEffects.next();else SetPane(vidIsRunning?vidPane:visPane);"
+                >
+            </buttonelement>
+        </buttongroup>
+
+        <text id="metadata" tooltip=""
+            left="116" top="282" width="146"
+            foregroundColor="#FFFFFF" fontSize="10"
+            value="wmpprop:player.currentmedia.name"
+            scrollingDelay="50" scrollingAmount="1"
+            >
+        </text>
+                
+        <currentPositionText left="38" top="309" width="53"
+            foregroundColor="#FFFFFF" fontSize="10"
+            backgroundColor="none"
+            >
+        </currentPositionText>
+
+        <buttongroup left="109" top="309"
+            mappingImage="Transport_Map.bmp"
+            image="Transport_UP.bmp"
+            hoverImage="Transport_Hover.bmp"
+            downImage="Transport_Down.bmp"
+            disabledImage="Transport_Disabled.bmp"
+            >
+            <playelement mappingColor="#FF0000">
+            </playelement>
+            <pauseelement mappingColor="#00FF00">
+            </pauseelement>
+            <stopelement mappingColor="#0000FF">
+            </stopelement>
+            <prevelement mappingColor="#FFFF00">
+            </prevelement>
+            <nextelement mappingColor="#FF00FF">
+            </nextelement>
+        </buttongroup>
+
+        <seekSlider top="337"
+            backgroundImage="SeekSliderBG.bmp"
+            thumbImage="SeekThumb_UP.bmp"
+            thumbHoverImage="SeekThumb_Hover.bmp"
+            thumbDownImage="SeekThumb_Down.bmp"
+            borderSize="25"
+            >
+        </seekSlider>
+
+        <text id="xVis" enabled="false" visible="false"
+            toolTip="Change visualization"
+            value="Return to visualization"
+            >
+        </text>
+        <text id="xVid" enabled="false" visible="false"
+            toolTip="Change visualization"
+            value="Return to video"
+            >
+        </text>
+        <text id="xSep" enabled="false" visible="false"
+            toolTip=" -- "
+            >
+        </text>
+    </view>
+</theme>

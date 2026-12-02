@@ -1,0 +1,431 @@
+<theme 
+	title="plasma steel" 
+	author="G.K. a Gamer" 
+	copyright="© 2011 Gueensyst. All rights reserved. ">
+
+	<!-- main view -->
+	
+	<view 
+		id="mainView" 
+		width="400" 
+		height="500" 
+		titleBar="false" 
+		backgroundColor="none"
+		scriptFile="scriptfile.js"
+		onLoad="updateMetaData();">
+				
+		<subview 
+			id="miniBack"
+			visible="false"
+			backgroundImage="bgmini.png"
+			backgroundColor="none"
+			width="300" 
+			height="30" 
+			transparencyColor="#FF00FF"
+			clippingColor="#FF00FF">
+			<player 
+				playStateChange="updateMetaData();" > 
+			</player>
+			<text
+				id="txtMiniMetaData"
+				left="10"
+				top="10"
+				width="132"
+				height="13"
+				fontFace="Tahoma"
+				fontSize="8"
+				fontStyle="Regular"
+				fontSmoothing="True"
+				foregroundColor="#aaaaaa"
+				scrollingDelay="40" 
+				scrollingAmount="1" 
+				justification="center" 
+				scrolling="true" />
+			<button
+				id="btnSwitchMini"
+				left="273"
+				top="6"
+				image="btnswitchmini.png"
+				cursor="Hand"
+				alphaBlend="0"
+				upToolTip="Return to normal mode"
+				downToolTip="Return to normal mode"
+				onMouseDown="switchViewBack();"
+				onMouseOver="JScript:btnSwitchMini.alphablendto(255,400);"
+				onMouseOut="JScript:btnSwitchMini.alphablendto(0,400);"/>
+			<nextbutton 
+				id="btnNextMini" 
+				left="250" 
+				top="6" 
+				image="btnnextmini.png"  
+				upToolTip="Next Track" 
+				downToolTip="Next Track"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnNextMini.alphablendto(255,400);"																onMouseOut="JScript:btnNextMini.alphablendto(0,400);"/>
+			<stopbutton 
+				id="btnStopMini" 
+				left="227" 
+				top="6" 
+				image="btnstopmini.png"  
+				upToolTip="Stop" 
+				downToolTip="Stop"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnStopMini.alphablendto(255,400);"																onMouseOut="JScript:btnStopMini.alphablendto(0,400);"/>
+			<playbutton 
+				id="btnPlayMini" 
+				left="204" 
+				top="6" 
+				image="btnplaymini.png"  
+				upToolTip="Play" 
+				downToolTip="Play"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnPlayMini.alphablendto(255,400);" 																onMouseOut="JScript:btnPlayMini.alphablendto(0,400);"/>
+			<pausebutton 
+				id="btnPauseMini" 
+				left="186" 
+				top="6" 
+				image="btnpausemini.png"  
+				upToolTip="Pause" 
+				downToolTip="Pause"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnPauseMini.alphablendto(255,400);" 																	onMouseOut="JScript:btnPauseMini.alphablendto(0,400);"/>
+			<prevbutton 
+				id="btnPrevMini" 
+				left="158" 
+				top="6" 
+				image="btnprevmini.png"  
+				upToolTip="Previous Track" 
+				downToolTip="Previous Track"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnPrevMini.alphablendto(255,400);"																	onMouseOut="JScript:btnPrevMini.alphablendto(0,400);"/>
+			
+		</subview>
+
+		<subview 
+			id="mainBack" 
+			backgroundImage="bg.png"
+			backgroundColor="none"
+			width="400" 
+			height="500" 
+			transparencyColor="#FF00FF"
+			clippingColor="#FF00FF">
+			<player 
+				playStateChange="updateMetaData();" > 
+			</player>
+			<automenu
+				id="mnuQA"
+				top="50"
+				left="31" />
+			<volumeslider
+				thumbImage="sldvol.png"
+				borderSize="10"
+				direction="Horizontal"
+				top="194"
+				left="102"
+				height="20"
+				width="148" />
+			<seekslider
+				thumbImage="sldseek.png"
+				borderSize="10"
+				direction="Horizontal"
+				top="275"
+				left="83"
+				height="20"
+				width="187" />
+			<currentpositiontext
+				id="txtPos"
+				top="226"
+				left="80"
+				width="70"
+				height="30"
+				fontFace="Tahoma"
+				fontStyle="Regular"
+				fontSize="19"
+				FontSmoothing="True"
+				foregroundColor="#FFFFFF"
+				scrollingDelay="40" 
+				scrollingAmount="1" 
+				justification="center" 
+				scrolling="false" 
+				zIndex="1" />
+			<text
+				id="txtMetaData"
+				left="600"
+				top="110"
+				width="200"
+				height="35"
+				fontFace="Tahoma"
+				fontSize="0"
+				fontStyle="Regular"
+				fontSmoothing="True"
+				foregroundColor="#aaaaaa"
+				scrollingDelay="40" 
+				scrollingAmount="1" 
+				justification="center" 
+				scrolling="true" />
+			<playbutton 
+				id="btnPlay" 
+				left="128" 
+				top="331" 
+				image="btnplay.png"  
+				upToolTip="Play" 
+				downToolTip="Play"
+				cursor="Hand" 
+				alphaBlend="1" 
+				onMouseOver="JScript:btnPlay.alphablendto(255,400);" 																	onMouseOut="JScript:btnPlay.alphablendto(0,400);"/>
+			<pausebutton 
+				id="btnPause" 
+				left="82" 
+				top="312" 
+				image="btnpause.png"  
+				upToolTip="Pause" 
+				downToolTip="Pause"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnPause.alphablendto(255,400);" 																	onMouseOut="JScript:btnPause.alphablendto(0,400);"/>
+			<stopbutton 
+				id="btnStop" 
+				left="241" 
+				top="313" 
+				image="btnstop.png"  
+				upToolTip="Stop" 
+				downToolTip="Stop"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnStop.alphablendto(255,400);"																	onMouseOut="JScript:btnStop.alphablendto(0,400);"/>
+			<prevbutton 
+				id="btnPrev" 
+				left="56" 
+				top="65" 
+				image="btnprev.png"  
+				upToolTip="Previous Track" 
+				downToolTip="Previous Track"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnPrev.alphablendto(255,400);"																	onMouseOut="JScript:btnPrev.alphablendto(0,400);"/>
+			<nextbutton 
+				id="btnNext" 
+				left="225" 
+				top="66" 
+				image="btnnext.png"  
+				upToolTip="Next Track" 
+				downToolTip="Next Track"
+				cursor="Hand" 
+				alphaBlend="0" 
+				onMouseOver="JScript:btnNext.alphablendto(255,400);"																	onMouseOut="JScript:btnNext.alphablendto(0,400);"/>
+			<minimizebutton 
+				id="btnMin" 
+				left="171" 
+				top="25" 
+				image="btnmin.png"  
+				upToolTip="Minimize" 
+				downToolTip="Minimize"
+				cursor="Hand" 
+				alphaBlend="15" 
+				onMouseOver="JScript:btnMin.alphablendto(255,400);"																	onMouseOut="JScript:btnMin.alphablendto(0,400);"/>
+			<closebutton 
+				id="btnClose" 
+				left="148" 
+				top="58" 
+				image="btnclose.png"  
+				upToolTip="Exit" 
+				downToolTip="Exit"
+				cursor="Hand" 
+				alphaBlend="6" 
+				onMouseOver="JScript:btnClose.alphablendto(255,400);"																	onMouseOut="JScript:btnClose.alphablendto(0,400);"/>
+			<returnbutton 
+				id="btnReturn" 
+				left="172" 
+				top="11" 
+				image="btnReturn.png"  
+				upToolTip="Return To Full Mode (Media Centre)" 
+				downToolTip="Return To Full Mode (Media Centre)"
+				cursor="Hand" 
+				alphaBlend="15" 
+				onMouseOver="JScript:btnReturn.alphablendto(255,400);"																	onMouseOut="JScript:btnReturn.alphablendto(0,400);"/>
+			<button
+				id="btnQA"
+				left="172"
+				top="600"
+				image="btnmedia.png"
+				upToolTip="Media Menu"
+				downToolTip="Media Menu"
+				cursor="Hand"
+				alphaBlend="0"
+				onMouseDown="JScript:mnuQA.show('Play');"
+				onMouseOver="JScript:btnQA.alphablendto(255,400);"
+				onMouseOut="JScript:btnQA.alphablendto(0,400);"/>
+			<button
+				id="btnPL"
+				left="400"
+				top="400"
+				image="btnpl.png"
+				upToolTip="Playlist"
+				downToolTip="Playlist"
+				cursor="Hand"
+				alphaBlend="0"
+				onMouseDown="JScript:theme.openView('playlistView');"
+				onMouseOver="JScript:btnPL.alphablendto(255,400);"
+				onMouseOut="JScript:btnPL.alphablendto(0,400);"/>
+			<button
+				id="btnVis"
+				left="400"
+				top="400"
+				image="btnvis.png"
+				upToolTip="Visualisations"
+				downToolTip="Visualisations"
+				cursor="Hand"
+				alphaBlend="0"
+				onMouseDown="JScript:theme.openView('visView');"
+				onMouseOver="JScript:btnVis.alphablendto(255,400);"
+				onMouseOut="JScript:btnVis.alphablendto(0,400);"/>
+			<button
+				id="btnWeb"
+				left="500"
+				top="500"
+				image="btnweb.png"
+				cursor="Hand"
+				alphaBlend="0"
+				upToolTip="Visit our website"
+				downToolTip="Visit our website"
+				onMouseDown="jscript:player.launchURL('http://www.ciansoftware.com/');"
+				onMouseOver="JScript:btnWeb.alphablendto(255,400);"
+				onMouseOut="JScript:btnWeb.alphablendto(0,400);"/>
+			<button
+				id="btnSwitch"
+				left="400"
+				top="500"
+				image="btnswitch.png"
+				cursor="Hand"
+				alphaBlend="0"
+				upToolTip="Switch to mini mode"
+				downToolTip="Switch to mini mode"
+				onMouseDown="switchView();"
+				onMouseOver="JScript:btnSwitch.alphablendto(255,400);"
+				onMouseOut="JScript:btnSwitch.alphablendto(0,400);"/>
+
+		<effects 
+			id="eBars" 
+            		top="210" 
+			left="160" 
+			height="55" 
+			width="110" 
+            		windowed="false"
+			alphaBlend="255"
+           		allowall="false" >
+        	
+            		<bars 
+				id="eBars1"
+                		displayMode="1" 
+                		levelWidth="4" 
+                		levelFallbackSpeed="10" 
+                		showPeaks="true" 
+                		peakHangTime="20"
+               
+                		horizontalSpacing="3" 
+                		transparent="true"
+                		fadeMode="3"
+                		levelScale="0.7"
+                		levelColor="#FFFFFF" 
+                		peakColor="#FFFFFF" 
+                		backgroundcolor="none"
+				
+            		/>
+            
+        	</effects>
+		
+		</subview>
+	</view>
+	<!-- Playlist -->
+	<view 
+		id="playlistView" 
+		width="300" 
+		height="400" 
+		titleBar="false" 
+		backgroundColor="none"
+		scriptFile="scriptfile.js"
+		onLoad="">
+				
+		<subview 
+			id="playlistBack" 
+			backgroundImage="bgpl.png"
+			backgroundColor="none"
+			width="300" 
+			height="400" 
+			transparencyColor="#FF00FF"
+			clippingColor="#FF00FF">
+			
+			<playlist
+				id="plMain"
+				dropdownVisible="false"
+				columnsVisible="False"
+				itemplayingColor="#FFFFFF"
+				backgroundColor="none"
+				backgroundImage="bgpl2.png"
+				top="66"
+				left="20"
+				height="270"
+				width="261"/>
+			<button 
+				id="btnPLClose" 
+				left="226" 
+				top="16" 
+				image="btnclose.png"  
+				upToolTip="Close Playlist"
+				downToolTip="Close Playlist"
+				cursor="Hand"
+				alphaBlend="0"
+				onMouseDown="JScript:playlistView.close();"
+				onMouseOver="JScript:btnPLClose.alphablendto(255,400);"
+				onMouseOut="JScript:btnPLClose.alphablendto(0,400);"/>
+			
+		</subview>
+	</view>
+	<!-- vis -->
+	<view 
+		id="visView" 
+		width="300" 
+		height="400" 
+		titleBar="false" 
+		backgroundColor="none"
+		scriptFile="scriptfile.js"
+		onLoad="">
+				
+		<subview 
+			id="visBack" 
+			backgroundImage="bgvis.png"
+			backgroundColor="none"
+			width="300" 
+			height="400" 
+			transparencyColor="#FF00FF"
+			clippingColor="#FF00FF">
+			<wmpeffects
+				id="visMain"
+				top="66"
+				left="20"
+				height="270"
+				width="261"/>
+			
+			<button 
+				id="btnVClose" 
+				left="226" 
+				top="16" 
+				image="btnclose.png"  
+				upToolTip="Close Visualisation"
+				downToolTip="Close Visualisation"
+				cursor="Hand"
+				alphaBlend="0"
+				onMouseDown="JScript:visView.close();"
+				onMouseOver="JScript:btnVClose.alphablendto(255,400);"
+				onMouseOut="JScript:btnVClose.alphablendto(0,400);"/>
+			
+		</subview>
+	</view>
+	
+
+</theme>

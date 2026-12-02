@@ -1,0 +1,680 @@
+<!-- 
+	The Skins Factory
+	http://www.theskinsfactory.com
+	info@theskinsfactory.com
+	Need For Speed Underground WMP 9 Skin
+-->
+
+<theme title="Need For Speed Underground" author="TheSkinsFactory.com" copyright="©2003 Electronic Arts Inc. All Rights Reserved.">
+
+<view id="mediaSwitcherView" titlebar="false" resizable="false" backgroundImage="preview.png" scriptFile="nfs.js" onload="onLoadPreview();" />
+
+<view id="controlView" titleBar="false" backgroundColor="none" scriptFile="nfs.js" onLoad="onLoadSkin()" onClose="onCloseSkin()" timerInterval="100" onTimer="checkViewStatus()" onKeyPress="viewHotKeys();" >
+	<player PlayState_onchange="checkControlPlayerState()" OpenState_onchange="checkControlPlayerState()" />
+	<video visible="false" enabled="true" />
+</view>
+
+<view id="mainView" width="300" height="298" titleBar="false" backgroundColor="none" scriptFile="nfs.js" onLoad="mainStartUp()" onClose="mainShutDown()"
+	onKeyPress="viewHotKeys();" onTimer="toggleShutter()" timerInterval="1500" >
+
+	<player PlayState_onchange="checkPlayerState()" OpenState_onchange="checkPlayerState()" status_onChange="updateMetadata('status');" currentPlaylist_onChange="updateMetadata('playlist')" >
+		<controls currentPosition_onchange="seek.value=player.controls.currentPosition;" />
+	</player>
+
+	<video visible="false" enabled="true" />
+
+	<subview id="mainBack1" zIndex="1" backgroundImage="main_back_1.png" transparencyColor="#ff00ff" />
+	<subview id="mainBack2" zIndex="2" backgroundImage="main_back_2.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+	<subview id="mainBack3" zIndex="3" backgroundImage="main_back_3.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+	<subview id="mainBack4" zIndex="4" backgroundImage="main_back_4.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+	<subview id="mainBack5" zIndex="5" backgroundImage="main_back_5.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+	<subview id="mainBack6" zIndex="6" backgroundImage="main_back_6.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+	<subview id="mainBack7" zIndex="7" backgroundImage="main_back_7.png" transparencyColor="#ff00ff" alphaBlend="0" onEndAlphaBlend="htcpCheck()" />
+
+	<subview id="shutterLight" zIndex="8" left="21" top="32" backgroundImage="shutter_light.png" transparencyColor="#ff00ff" />
+
+	<subview id="mainBackFrame" zIndex="10" width="jscript:view.width" height="jscript:view.height" >
+
+		<button left="44" top="37" image="m_min_no.png" hoverImage="m_min_hov.png" downImage="m_min_do.png" onClick="checkSoundPref('button.wav');theme.savePreference('minimizeView', 'true');" upToolTip="Minimize" />
+		<button left="55" top="11" image="m_full_no.png" hoverImage="m_full_hov.png" downImage="m_full_do.png" onClick="view.returnToMediaCenter()" upToolTip="Return To Full Mode" />
+		<button left="87" top="10" image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="theme.savePreference('exitView', 'true');" upToolTip="Close" />
+
+		<button zIndex="5" left="64" top="52" image="m_open_no.png" hoverImage="m_open_hov.png" downImage="m_open_do.png" onClick="checkSoundPref('button.wav');openFile('file')" upToolTip="Open Media File" />
+		<button id="visButton" left="37" top="86" image="m_vis_no.png" hoverImage="m_vis_hov.png" downImage="m_vis_do.png" onClick="checkSoundPref('button.wav');theme.savePreference('remoteCallVis', 'true');" onMouseOver="updateToolTip('visViewer','visButton','Vis')" />
+		<button id="plButton" left="27" top="126" image="m_pl_no.png" hoverImage="m_pl_hov.png" downImage="m_pl_do.png" onClick="checkSoundPref('button.wav');theme.savePreference('remoteCallPl', 'true');" onMouseOver="updateToolTip('plViewer','plButton','Pl')"/>
+		<button id="eqButton" left="32" top="168" image="m_eq_no.png" hoverImage="m_eq_hov.png" downImage="m_eq_do.png" onClick="checkSoundPref('button.wav');theme.savePreference('remoteCallEq', 'true');" onMouseOver="updateToolTip('eqViewer','eqButton','Eq')" />
+
+	</subview>
+	<subview id="mainBackFrame2" zIndex="10" width="jscript:view.width" height="jscript:view.height" >
+		<text id="metadata" left="62" top="117" width="177" fontSize="8" height="30" fontSmoothing="true" fontFace="Arial" foregroundColor="#00AEEF" 
+			scrollingDelay="80" scrollingAmount="2" justification="center" scrolling="true" toolTip="" passThrough="true" fontStyle="bold" />
+
+		<customSlider id="volume" left="81" top="65" min="0" max="100" borderSize="0" image="volume.png" positionImage="volume_map.png" enabled="true" 
+			value="wmpprop:player.settings.volume" value_onchange="wmpprop:player.settings.volume = value;updateVolToolTip('volume');player.settings.mute = false;" cursor="hand" 
+			toolTip="Volume" onMouseUp="toolTip='Volume'" onKeyDown="volKey(event)" />
+
+		<button zIndex="13" left="58" top="134" image="m_logo_no.png" hoverImage="m_logo_hov.png" downImage="m_logo_no.png" onClick="checkSoundPref('eagames.wav');jscript:player.launchURL('http://www.needforspeed.com/')" upToolTip="Visit The Need For Speed Website" cursor="hand" />
+
+		<customSlider id="seek" zIndex="10" left="71" top="164" min="0" max="wmpprop:player.currentMedia.duration" borderSize="0" image="seek.png" positionImage="seek_map.png" 
+			enabled="true" cursor="hand" onMouseUp="player.controls.currentPosition=seek.value;toolTip='Seek'" toolTip="Seek" onKeyDown="seekKey(event)" 
+			onPositionChange="updateSeekToolTip();" value_onchange="drawSeekDigits(value);"/>
+
+		<button zIndex="11" left="108" top="102" image="vol_seek_mat.png" enabled="false" passThrough="true" />
+
+		<subview left="120" top="168" zIndex="30" >
+	
+			<button left="33" top="0" image="time_sign.png" tabstop="false" onClick="SetTimeShowState();" />
+			<subview width="9" height="14" >
+				<button id="timeDash" image="time_dash.png" tabstop="false" onClick="SetTimeShowState();" />
+			</subview>
+	
+			<subview left="19" width="9" height="14" >
+				<button id="time1" width="90" height="14" image="time_1.png" tabstop="false" onClick="SetTimeShowState();" />
+			</subview>
+	
+			<subview left="28" top="0" width="9" height="14" >
+				<button id="time2" width="90" height="14" image="time_2.png" tabstop="false" onClick="SetTimeShowState();" />
+			</subview>
+	
+			<subview left="41" top="0" width="9" height="14" >
+				<button id="time3" width="90" height="14" image="time_3.png" tabstop="false" onClick="SetTimeShowState();" />
+			</subview>
+	
+			<subview left="50" top="0" width="9" height="14"  >
+				<button id="time4" width="90" height="14" image="time_4.png" tabstop="false" onClick="SetTimeShowState();" />
+			</subview>
+	
+		</subview>
+
+	</subview>
+	<subview id="mainBackFrame3" zIndex="10" width="jscript:view.width" height="jscript:view.height" >
+
+		<nextbutton left="240" top="100" image="m_next_no.png" hoverImage="m_next_hov.png" downImage="m_next_do.png" onClick="checkSoundPref('button.wav');player.controls.next()" />
+		<stopbutton left="244" top="142" image="m_stop_no.png" hoverImage="m_stop_hov.png" downImage="m_stop_do.png" onClick="checkSoundPref('button.wav');player.controls.stop()" />
+		<playbutton left="234" top="182" image="m_play_no.png" hoverImage="m_play_hov.png" downImage="m_play_do.png" onClick="checkSoundPref('button.wav');player.controls.play()" />
+		<pausebutton left="234" top="182" image="m_pause_no.png" hoverImage="m_pause_hov.png" downImage="m_pause_do.png" onClick="checkSoundPref('button.wav');player.controls.pause()" visible="wmpenabled:player.controls.pause" />
+		<prevbutton left="208" top="217" image="m_prev_no.png" hoverImage="m_prev_hov.png" downImage="m_prev_do.png" onClick="checkSoundPref('button.wav');player.controls.previous()" />
+
+		<button left="194" top="269" image="m_color_no.png" hoverImage="m_color_hov.png" downImage="m_color_do.png" onClick="checkSoundPref('button.wav');colorPlayer()" upToolTip="Change Skin Color" />
+		<button id="infoButton" left="215" top="257" image="m_info_no.png" hoverImage="m_info_hov.png" downImage="m_info_do.png" onClick="checkSoundPref('button.wav');theme.savePreference('remoteCallInfo', 'true');" onMouseOver="updateToolTip('inViewer','infoButton','Info')" />
+		<button id="shutterButton" left="237" top="242" image="m_shutter_no.png" hoverImage="m_shutter_hov.png" downImage="m_shutter_do.png" onClick="checkSoundPref('shutter.wav');toggleShutter()" upToolTip="Close Shutter" downToolTip="Open Shutter" sticky="true" />
+
+	</subview>
+
+	<subview id="introAnim" zIndex="30" left="53" top="52" backgroundImage="intro_static.png" transparencyColor="#ff00ff" passThrough="true" />
+	<subview id="shutterSub" zIndex="40" left="54" top="52" backgroundImage="shutter_f012.png" passThrough="true" />
+
+	<subview id="locSub" >
+		<text id="locShowPl" toolTip="Show Playlist" />
+		<text id="locHidePl" toolTip="Hide Playlist" />
+		<text id="locShowEq" toolTip="Show Equalizer" />
+		<text id="locHideEq" toolTip="Hide Equalizer" />
+		<text id="locShowVis" toolTip="Show Visualizations" />
+		<text id="locHideVis" toolTip="Hide Visualizations" />
+		<text id="locShowInfo" toolTip="Show Need For Speed Information" />
+		<text id="locHideInfo" toolTip="Hide Need For Speed Information" />
+		<text id="locShutterClose1" toolTip="Close Shutter" />
+		<text id="locShutterClose2" toolTip="Open Shutter" />
+		<text id="timeRemaining" toolTip="Click to show elapsed time" />
+		<text id="timeElapsed" toolTip="Click to show remaining time" />
+	</subview>
+
+</view>
+
+<!-- playlist -->
+<view id="plView" width="350" height="193" minWidth="350" minHeight="293" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="nfs.js"
+	onLoad="loadPlPrefs();" onClose="savePlPrefs();" onKeyPress="viewHotKeys();" timerInterval="500" onTimer="htcpPl()"  >
+
+	<player modeChange="updateShuffRep()" />
+
+	<subview id="pl1_1" zIndex="2" backgroundImage="f_top_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="pl2_1" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="pl3_1" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="pl4_1" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_1.png" backgroundTiled="true" />
+	<subview id="pl5_1" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="pl6_1" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="pl7_1" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="pl8_1" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_1.png" backgroundTiled="true" />
+
+	<subview id="pl1_2" zIndex="2" backgroundImage="f_top_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_2" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_2" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_2" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="pl5_2" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_2" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_2" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_2" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="pl1_3" zIndex="2" backgroundImage="f_top_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_3" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_3" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_3" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="pl5_3" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_3" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_3" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_3" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="pl1_4" zIndex="2" backgroundImage="f_top_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_4" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_4" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_4" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_4.png" backgroundTiled="true" alphaBlend="0" />
+	<subview id="pl5_4" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_4" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_4" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_4" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_4.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="pl1_5" zIndex="2" backgroundImage="f_top_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_5" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_5" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_5" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="pl5_5" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_5" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_5" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_5" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="pl1_6" zIndex="2" backgroundImage="f_top_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_6" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_6" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_6" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="pl5_6" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_6" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_6" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_6" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="pl1_7" zIndex="2" backgroundImage="f_top_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl2_7" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl3_7" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl4_7" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="pl5_7" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl6_7" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl7_7" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="pl8_7" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview zIndex="20" left="jscript:view.width-110" top="6" horizontalAlignment="right" width="40" height="19" >
+		<button id="shuffleButton" image="pl_shuffle_no.png" hoverImage="pl_shuffle_hov.png" downImage="pl_shuffle_do.png" sticky="true" upTooltip="Turn Shuffle On" downTooltip="Turn Shuffle Off" down="jscript:player.settings.getMode('shuffle');" onClick="checkSoundPref('button.wav');player.settings.setMode('shuffle',down);" />
+		<button id="repeatButton" left="21" image="pl_repeat_no.png" hoverImage="pl_repeat_hov.png" downImage="pl_repeat_do.png" sticky="true" upTooltip="Turn Repeat On" downTooltip="Turn Repeat Off" down="jscript:player.settings.getMode('loop');" onClick="checkSoundPref('button.wav');player.settings.setMode('loop',down);" />
+	</subview>
+
+	<subview zIndex="20" left="jscript:view.width-68" top="6" horizontalAlignment="right" backgroundImage="m_close_no.png" >
+		<button image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="closeView('plViewer')" upToolTip="Close" />
+	</subview>
+
+	<subview id="plOutline" zIndex="10" left="34" top="37" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-68" height="jscript:view.height-139" backgroundColor="#000000" />
+
+	<subview id="plFrame" left="jscript:plOutline.left" top="jscript:plOutline.top" width="jscript:plOutline.width" height="jscript:plOutline.height" verticalAlignment="stretch" horizontalAlignment="stretch" backgroundColor="#000000">
+		<playlist id="playlist1" width="jscript:plFrame.width" height="jscript:plFrame.height" horizontalAlignment="stretch" verticalAlignment="stretch" 
+			backgroundColor="#000000" foregroundcolor="#9fa2b0" itemPlayingColor="#ffffff" itemPlayingBackgroundColor="#a01a1a"
+			disabledItemColor="#556382" columns="WM/TrackNumber= ;name=Title;artist=Artist;album=Album;FileType=Type;duration=Length;" playlistItemsVisible="true" dropDownVisible="true" 
+			allowItemEditing="true" columnsVisible="true" allowColumnSorting="true" dropDownImage="pl_dropdown.png" dropDownBackgroundImage="pl_dropdown_back.png"
+			rightStatus="Total Time: %duration%" leftStatus="Selected: %SelectedDuration%" />
+	</subview>
+
+	<subview zIndex="20" left="jscript:view.width-36" top="jscript:view.height-96" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resize.png" transparencyColor="#ff00ff" >
+		<button image="f_resize.png" onMouseDown="view.size( 'bottomright' );" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - Use Mouse or Arrow Keys" onkeydown="viewResizer(event);" />
+	</subview>
+
+</view>
+
+<!-- visualizations -->
+<view id="visView" width="350" height="193" minWidth="341" minHeight="230" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="nfs.js"
+	onLoad="loadVisPrefs()" onClose="saveVisPrefs()" onKeyPress="viewHotKeys();" timerInterval="500" onTimer="htcpVis()" >
+
+	<player PlayState_onchange="checkVisualsPlayerState()" OpenState_onchange="checkVisualsPlayerState()" />
+
+	<subview id="vis1_1" zIndex="2" backgroundImage="f_top_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="vis2_1" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="vis3_1" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="vis4_1" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_1.png" backgroundTiled="true" />
+	<subview id="vis5_1" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="vis6_1" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="vis7_1" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="vis8_1" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_1.png" backgroundTiled="true" />
+
+	<subview id="vis1_2" zIndex="4" backgroundImage="f_top_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_2" zIndex="3" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_2" zIndex="4" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_2" zIndex="3" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vis5_2" zIndex="4" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_2" zIndex="3" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_2" zIndex="4" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_2" zIndex="3" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vis1_3" zIndex="6" backgroundImage="f_top_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_3" zIndex="5" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_3" zIndex="6" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_3" zIndex="5" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vis5_3" zIndex="6" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_3" zIndex="5" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_3" zIndex="6" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_3" zIndex="5" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vis1_4" zIndex="8" backgroundImage="f_top_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_4" zIndex="7" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_4" zIndex="8" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_4" zIndex="7" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_4.png" backgroundTiled="true" alphaBlend="0" />
+	<subview id="vis5_4" zIndex="8" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_4" zIndex="7" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_4" zIndex="8" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_4" zIndex="7" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_4.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vis1_5" zIndex="10" backgroundImage="f_top_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_5" zIndex="9" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_5" zIndex="10" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_5" zIndex="9" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vis5_5" zIndex="10" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_5" zIndex="9" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_5" zIndex="10" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_5" zIndex="9" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vis1_6" zIndex="12" backgroundImage="f_top_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_6" zIndex="11" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_6" zIndex="12" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_6" zIndex="11" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vis5_6" zIndex="12" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_6" zIndex="11" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_6" zIndex="12" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_6" zIndex="11" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vis1_7" zIndex="14" backgroundImage="f_top_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis2_7" zIndex="13" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis3_7" zIndex="14" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis4_7" zIndex="13" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vis5_7" zIndex="14" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis6_7" zIndex="13" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis7_7" zIndex="14" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="pl_top_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vis8_7" zIndex="13" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview zIndex="20" left="jscript:view.width-110" top="6" horizontalAlignment="right" width="40" height="19" >
+		<button image="vis_prev_no.png" hoverImage="vis_prev_hov.png" downImage="vis_prev_do.png" onClick="checkSoundPref('button.wav');visEffects.previous()" upToolTip="Previous Visualization" />
+		<button left="21" image="vis_next_no.png" hoverImage="vis_next_hov.png" downImage="vis_next_do.png" onClick="checkSoundPref('button.wav');visEffects.next();" upToolTip="Next Visualization" />
+	</subview>
+
+	<subview zIndex="20" left="jscript:view.width-68" top="6" horizontalAlignment="right" backgroundImage="m_close_no.png" >
+		<button image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="closeView('visViewer')" upToolTip="Close" />
+	</subview>
+
+	<subview id="visOutline" zIndex="10" left="34" top="37" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-68" height="jscript:view.height-139" backgroundColor="#000000" />
+
+	<subview id="visMask" zIndex="15" left="jscript:visOutline.left" top="jscript:visOutline.top" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:visOutline.width" height="jscript:visOutline.height" backgroundColor="#000000" >
+		<effects zIndex="25" id="visEffects" left="0" top="0" width="jscript:visMask.width" height="jscript:visMask.height" windowed="false" horizontalAlignment="stretch" verticalAlignment="stretch" 
+		currentEffectType="wmpprop:mediacenter.effectType" currentPreset="wmpprop:mediacenter.effectPreset" currentEffectType_onchange="mediacenter.effectType=currentEffectType;" visible="true" clippingColor="#ffffff"/>
+
+	</subview>
+
+	<subview zIndex="20" left="jscript:view.width-36" top="jscript:view.height-96" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resize.png" transparencyColor="#ff00ff" >
+		<button image="f_resize.png" onMouseDown="view.size( 'bottomright' );" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - Use Mouse or Arrow Keys" onkeydown="viewResizer(event);" />
+	</subview>
+
+</view>
+
+<!-- equalizer -->
+<view id="eqView" width="350" height="193" minWidth="353" minHeight="271" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="nfs.js"
+	onLoad="loadEQPrefs()" onKeyPress="viewHotKeys();" timerInterval="500" onTimer="htcpEq()" >
+
+	<subview id="eq1_1" zIndex="2" backgroundImage="f_top_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="eq2_1" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="eq3_1" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="eq4_1" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_1.png" backgroundTiled="true" />
+	<subview id="eq5_1" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="eq6_1" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="eq7_1" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="eq8_1" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_1.png" backgroundTiled="true" />
+
+	<subview id="eq1_2" zIndex="4" backgroundImage="f_top_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_2" zIndex="3" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_2" zIndex="4" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_2" zIndex="3" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="eq5_2" zIndex="4" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_2" zIndex="3" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_2" zIndex="4" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_2" zIndex="3" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="eq1_3" zIndex="6" backgroundImage="f_top_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_3" zIndex="5" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_3" zIndex="6" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_3" zIndex="5" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="eq5_3" zIndex="6" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_3" zIndex="5" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_3" zIndex="6" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_3" zIndex="5" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="eq1_4" zIndex="8" backgroundImage="f_top_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_4" zIndex="7" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_4" zIndex="8" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_4" zIndex="7" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_4.png" backgroundTiled="true" alphaBlend="0" />
+	<subview id="eq5_4" zIndex="8" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_4" zIndex="7" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_4" zIndex="8" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_4" zIndex="7" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_4.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="eq1_5" zIndex="10" backgroundImage="f_top_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_5" zIndex="9" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_5" zIndex="10" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_5" zIndex="9" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="eq5_5" zIndex="10" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_5" zIndex="9" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_5" zIndex="10" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_5" zIndex="9" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="eq1_6" zIndex="12" backgroundImage="f_top_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_6" zIndex="11" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_6" zIndex="12" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_6" zIndex="11" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="eq5_6" zIndex="12" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_6" zIndex="11" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_6" zIndex="12" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_6" zIndex="11" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="eq1_7" zIndex="14" backgroundImage="f_top_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq2_7" zIndex="13" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq3_7" zIndex="14" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq4_7" zIndex="13" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="eq5_7" zIndex="14" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq6_7" zIndex="13" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq7_7" zIndex="14" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="eq8_7" zIndex="13" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview zIndex="20" left="jscript:view.width-89" top="6" horizontalAlignment="right" backgroundImage="eq_reset_no.png" >
+		<button image="eq_reset_no.png" hoverImage="eq_reset_hov.png" downImage="eq_reset_do.png" onClick="checkSoundPref('button.wav');eq.reset();player.settings.balance=0;balance.toolTip='Balance'" upToolTip="Reset Equalizer" />
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-68" top="6" horizontalAlignment="right" backgroundImage="m_close_no.png" >
+		<button image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="closeView('eqViewer')" upToolTip="Close" />
+	</subview>
+
+	<subview zIndex="20" left="33" top="35" backgroundImage="eq_back.png" >
+
+	<equalizerSettings id="eq" enabled="true" enableSplineTension="wmpprop:eq.enableSplineTension" splineTension="wmpprop:eq.splineTension"  />
+
+		<slider id="eq1" left="14" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" toolTip="31hz" direction="vertical" />
+		<slider id="eq2" left="27" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" toolTip="63hz" />
+		<slider id="eq3" left="39" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" toolTip="125hz" />
+		<slider id="eq4" left="52" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" toolTip="250hz" />
+		<slider id="eq5" left="64" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" toolTip="500hz" />
+		<slider id="eq6" left="77" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" toolTip="1khz" />
+		<slider id="eq7" left="90" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" toolTip="2khz" />
+		<slider id="eq8" left="102" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" toolTip="4khz" />
+		<slider id="eq9" left="115" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" toolTip="8khz" />
+		<slider id="eq10" left="128" top="19" width="16" height="72" thumbImage="eq_thumb.png" thumbDownImage="eq_thumb_do.png" slide="false" borderSize="6" min="-14" max="14" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" toolTip="16khz"/>
+
+		<button left="7" top="107" image="eq_prev_no.png" hoverImage="eq_prev_hov.png" downImage="eq_prev_do.png" onClick="checkSoundPref('button.wav');eq.previousPreset();" upToolTip="Previous Equalizer Preset" />
+		<button left="134" top="107" image="eq_next_no.png" hoverImage="eq_next_hov.png" downImage="eq_next_do.png" onClick="checkSoundPref('button.wav');eq.nextPreset()" upToolTip="Next Equalizer Preset" />
+
+	<slider id="balance" left="200" top="11" width="70" height="17" thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" slide="false" borderSize="6" direction="horizontal" toolTip="Balance" min="-100" max="100" value="wmpprop:player.settings.balance" value_onchange="jscript:player.settings.balance=value;updateBalToolTip();" onMouseUp="balance.toolTip='Balance'" />	
+
+	<slider id="truBass" left="200" top="30" width="70" height="17" thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" slide="false" borderSize="6" direction="horizontal" toolTip="TruBass" min="0" max="100" onPositionChange="jscript:eq.truBassLevel=value" value="wmpprop:eq.truBassLevel" enabled="wmpprop:eq.enhancedAudio" />
+	<slider id="wowEffect" left="200" top="47" width="70" height="17" thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" slide="false" borderSize="6" direction="horizontal" toolTip="WOW Effect" min="0" max="100" onPositionChange="jscript:eq.wowLevel=value" value="wmpprop:eq.wowLevel" enabled="wmpprop:eq.enhancedAudio" />
+
+		<buttongroup left="154" top="67" image="eq_set_no.png" hoverImage="eq_set_hov.png" downImage="eq_set_do.png" mappingImage="eq_set_map.png" onClick="checkSoundPref('button.wav');" >
+			<buttonelement mappingColor="#0000ff" onClick="toggleSpeaker()" enabled="wmpprop:eq.enhancedAudio" upToolTip="Next Speaker Size" />
+			<buttonelement mappingColor="#0033ff" onClick="eq.enhancedAudio = !eq.enhancedAudio" sticky="true" down="wmpprop:eq.enhancedAudio" upToolTip="Turn On SRS WOW Effects" downToolTIp="Turn Off SRS WOW Effects" />
+			<buttonelement mappingColor="#0066ff" onClick="eq.crossFade = !eq.crossFade;eq.crossFadeWindow=7000" sticky="true" down="wmpprop:eq.crossFade" upToolTip="Turn On Crossfading" downToolTip="Turn Off Crossfading" />
+			<buttonelement mappingColor="#0099ff" id="fxButton" onClick="toggleSkinFx()" down="jscript:if('false'==theme.loadPreference('soundFX')) fxButton.down=true;" downToolTip="Turn On Skin Sounds" upToolTip="Turn Off Skin Sounds" sticky="true" />
+		</buttongroup>
+
+
+		<text id="eqPresetText" left="40" top="110" width="79" fontSize="7" fontSmoothing="true" fontFace="verdana" foregroundColor="#f8f8f8" 
+			fontStyle="bold" justification="center" value="wmpprop:eq.currentPresetTitle" passThrough="true" />	
+
+		<text id="balanceText" left="152" top="15" fontFace="verdana" fontSize="6" fontSmoothing="true" foregroundColor="#d1d1d1" value="Balance" justification="right" passThrough="true" fontStyle="bold" />
+
+<!-- 		<text id="SrsWowText" left="152" top="34" fontFace="arial" fontSize="7" fontSmoothing="true" foregroundColor="#d1d1d1" value="SRS WOW Effects" fontStyle="bold" passThrough="true" /> -->
+		<text id="SrsSpeaker" left="190" top="70" width="90" fontFace="verdana" fontSize="7" fontSmoothing="true" foregroundColor="#f8f8f8" value="wmpprop:eq.currentSpeakerName" justification="center" passThrough="true" fontStyle="bold" />
+		<text id="SrsTruBass" left="152" top="35" fontFace="verdana" fontSize="6" fontSmoothing="true" foregroundColor="#d1d1d1" value="TruBass" justification="right" passThrough="true" fontStyle="bold" />
+		<text id="SrsWowEffect" left="156" top="50" fontFace="verdana" fontSize="6" fontSmoothing="true" foregroundColor="#d1d1d1" value="WOW" justification="right" passThrough="true" fontStyle="bold" />
+
+
+	</subview>
+
+</view>
+
+
+<!-- video -->
+<view id="videoView" width="350" height="193" minWidth="341" minHeight="230" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="nfs.js"
+	onLoad="loadVidPrefs()" onClose="saveVidPrefs()" onKeyPress="viewHotKeys();" timerInterval="500" onTimer="htcpVid()"  >
+
+	<player OpenState_onchange="checkVideoPlayerState();" PlayState_onchange="checkVideoPlayerState();" />
+
+	<subview id="vid1_1" zIndex="2" backgroundImage="f_top_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="vid2_1" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="vid3_1" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="vid4_1" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_1.png" backgroundTiled="true" />
+	<subview id="vid5_1" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="vid6_1" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="vid7_1" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="vid8_1" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_1.png" backgroundTiled="true" />
+
+	<subview id="vid1_2" zIndex="4" backgroundImage="f_top_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_2" zIndex="3" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_2" zIndex="4" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_2" zIndex="3" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vid5_2" zIndex="4" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_2" zIndex="3" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_2" zIndex="4" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_2" zIndex="3" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vid1_3" zIndex="6" backgroundImage="f_top_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_3" zIndex="5" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_3" zIndex="6" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_3" zIndex="5" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vid5_3" zIndex="6" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_3" zIndex="5" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_3" zIndex="6" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_3" zIndex="5" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vid1_4" zIndex="8" backgroundImage="f_top_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_4" zIndex="7" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_4" zIndex="8" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_4" zIndex="7" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_4.png" backgroundTiled="true" alphaBlend="0" />
+	<subview id="vid5_4" zIndex="8" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_4" zIndex="7" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_4" zIndex="8" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_4" zIndex="7" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_4.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vid1_5" zIndex="10" backgroundImage="f_top_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_5" zIndex="9" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_5" zIndex="10" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_5" zIndex="9" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vid5_5" zIndex="10" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_5" zIndex="9" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_5" zIndex="10" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_5" zIndex="9" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vid1_6" zIndex="12" backgroundImage="f_top_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_6" zIndex="11" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_6" zIndex="12" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_6" zIndex="11" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vid5_6" zIndex="12" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_6" zIndex="11" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_6" zIndex="12" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_6" zIndex="11" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="vid1_7" zIndex="14" backgroundImage="f_top_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid2_7" zIndex="13" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid3_7" zIndex="14" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid4_7" zIndex="13" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="vid5_7" zIndex="14" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_bot_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid6_7" zIndex="13" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid7_7" zIndex="14" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="eq_top_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="vid8_7" zIndex="13" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview zIndex="20" left="jscript:view.width-89" top="6" horizontalAlignment="right" backgroundImage="vid_zoom_no.png" >
+		<button id="vidZoom" image="vid_zoom_no.png" hoverImage="vid_zoom_hov.png" downImage="vid_zoom_do.png" onClick="checkSoundPref('button.wav');videoZoom()" />
+	</subview>
+	<subview zIndex="20" left="jscript:view.width-68" top="6" horizontalAlignment="right" backgroundImage="m_close_no.png" >
+		<button image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="closeView('vidViewer')" upToolTip="Close" />
+	</subview>
+
+	<subview id="vidBack" zIndex="20" left="34" top="37" backgroundImage="vid_back.jpg" />
+	<subview id="vidOutline" zIndex="10" left="34" top="37" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:view.width-68" height="jscript:view.height-139" backgroundColor="#000000" />
+
+	<subview id="videoFrame" zIndex="25" left="jscript:vidOutline.left" top="jscript:vidOutline.top" verticalAlignment="stretch" horizontalAlignment="stretch" width="jscript:vidOutline.width" height="jscript:vidOutline.height" backgroundColor="#000000" >
+		<video zIndex="8" id="videoWin" width="jscript:videoFrame.width" height="jscript:videoFrame.height" horizontalAlignment="stretch" verticalAlignment="stretch" 
+			onvideostart="checkVideoPlayerState();" backgroundColor="black" onvideoend="checkVideoPlayerState();" fullScreen="true" maintainAspectRatio="true" stretchToFit="true" shrinkToFit="true"
+			tabStop="true" />
+	</subview>
+
+	<subview zIndex="20" top="jscript:view.height-94" verticalAlignment="bottom" horizontalAlignment="center" width="30" height="20" >
+		<button id="vidDrawerButton" image="vid_drawer_no.png" hoverImage="vid_drawer_hov.png" downImage="vid_drawer_do.png" hoverDownImage="vid_drawer_do_hov.png" onClick="checkSoundPref('button.wav');toggleVidDrawer()" sticky="true" upToolTip="Show Video Settings" downToolTip="Hide Video Settings" />
+	</subview>
+	<subview id="vidDrawer" zIndex="0" top="jscript:view.height-160" verticalAlignment="bottom" horizontalAlignment="center" backgroundImage="vid_drawer.png" onEndMove="checkVidDrawer()" transparencyColor="#ff00ff" >
+		<subview id="vidDrawerFrame" width="jscript:vidDrawer.width" height="jscript:vidDrawer.height" >
+			<videosettings id="vidset" enabled="true" />
+
+			<text id="brightnessText" left="20" top="10" width="55" fontSize="6" fontFace="verdana" fontStyle="bold" foregroundColor="#d1d1d1" value="Brightness" toolTip="Reset Brightness" onClick="JScript:vidset.brightness=0;" hoverForegroundColor="#f8f8f8" tabStop="true" onkeyup="if ( event.keyCode == 13 ) vidset.brightness=0;" justification="right" />
+			<slider id="brightness" left="82" top="6" width="70" height="17" toolTip="Brightness" borderSize="6" direction="horizontal" slide="false" 
+				thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" min="-127" max="127" value="wmpprop:vidset.brightness" value_onchange="vidset.brightness=value;" />
+
+			<text id="contrastText" left="20" top="25" width="55" fontSize="6" fontFace="verdana" fontStyle="bold" foregroundColor="#d1d1d1" value="Contrast" toolTip="Reset Contrast" onClick="JScript:vidset.contrast=0;" hoverForegroundColor="#f8f8f8" tabStop="true" onkeyup="if ( event.keyCode == 13 ) vidset.contrast=0;" justification="right" />
+			<slider id="contrast" left="82" top="22" width="70" height="17" toolTip="Contrast" borderSize="6" direction="horizontal" slide="false" 
+				thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" min="-127" max="127" value="wmpprop:vidset.contrast" value_onchange="vidset.contrast=value;"/>
+
+			<text id="hueText" left="20" top="40" width="55" fontSize="6" fontFace="verdana" fontStyle="bold" foregroundColor="#d1d1d1" value="Hue" toolTip="Reset Hue" onClick="JScript:vidset.hue=0;" hoverForegroundColor="#f8f8f8" tabStop="true" onkeyup="if ( event.keyCode == 13 ) vidset.hue=0;" justification="right" />
+			<slider id="hue" left="82" top="37" width="70" height="17" toolTip="Hue" borderSize="6" direction="horizontal" slide="false" 
+				thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" min="-127" max="127" value="wmpprop:vidset.hue" value_onchange="vidset.hue=value;"/>
+
+			<text id="saturationText" left="20" top="55" width="55" fontSize="6" fontFace="verdana" fontStyle="bold" foregroundColor="#d1d1d1" value="Saturation" toolTip="Reset Saturation" onClick="JScript:vidset.saturation=0;" hoverForegroundColor="#f8f8f8" tabStop="true" onkeyup="if ( event.keyCode == 13 ) vidset.saturation=0;" justification="right" />
+			<slider id="saturation" left="82" top="53" width="70" height="17" toolTip="Saturation" borderSize="6" direction="horizontal" slide="false" 
+				thumbImage="eq_thumb2.png" thumbDownImage="eq_thumb2_do.png" min="-127" max="127" value="wmpprop:vidset.saturation" value_onchange="vidset.saturation=value;"/>
+
+		</subview>
+
+	</subview>
+
+	<subview zIndex="20" left="jscript:view.width-36" top="jscript:view.height-96" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="f_resize.png" transparencyColor="#ff00ff" >
+		<button id="vidResize" image="f_resize.png" onMouseDown="view.size( 'bottomright' );saveVidSize()" cursor="sizenwse"  transparencyColor="#ff00ff" upToolTip="Resize - Use Mouse or Arrow Keys" onkeydown="viewResizer(event);saveVidSize()" />
+	</subview>
+	<subview id="vidResizeDis" zIndex="20" left="jscript:view.width-36" top="jscript:view.height-96" verticalAlignment="bottom" horizontalAlignment="right" width="23" height="24" transparencyColor="#ff00ff"  >
+		<subview id="vidResize1" backgroundImage="f_resize_dis_1.png" transparencyColor="#ff00ff" />
+		<subview id="vidResize2" backgroundImage="f_resize_dis_2.png" transparencyColor="#ff00ff" alphaBlend="0" />
+		<subview id="vidResize3" backgroundImage="f_resize_dis_3.png" transparencyColor="#ff00ff" alphaBlend="0" />
+		<subview id="vidResize4" backgroundImage="f_resize_dis_4.png" transparencyColor="#ff00ff" alphaBlend="0" />
+		<subview id="vidResize5" backgroundImage="f_resize_dis_5.png" transparencyColor="#ff00ff" alphaBlend="0" />
+		<subview id="vidResize6" backgroundImage="f_resize_dis_6.png" transparencyColor="#ff00ff" alphaBlend="0" />
+		<subview id="vidResize7" backgroundImage="f_resize_dis_7.png" transparencyColor="#ff00ff" alphaBlend="0" />
+	</subview>
+
+	<subview id="vidLocSub" >
+		<text id="vidSetTip" toolTip="Click To Set Video Size" />
+		<text id="vidZoomIn" toolTip="Change Video Size - Current: " />
+		<text id="vidZoomMid" toolTip="% - Next: " />
+		<text id="vidZoomOut" toolTip="%" />
+	</subview>
+
+</view>
+
+
+<!-- info mode -->
+<view id="infoView" width="350" height="193" minWidth="413" minHeight="354" resizAble="true" titleBar="false" backgroundColor="none" scriptFile="nfs.js"
+	onLoad="loadInfoPrefs()" onKeyPress="viewHotKeys();" timerInterval="500" onTimer="htcpInfo()" >
+
+	<subview id="info1_1" zIndex="2" backgroundImage="f_top_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="info2_1" zIndex="1" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="info3_1" zIndex="2" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_1.png" transparencyColor="#ff00ff" />
+	<subview id="info4_1" zIndex="1" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_1.png" backgroundTiled="true" />
+	<subview id="info5_1" zIndex="2" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="info6_1" zIndex="1" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_1.png" backgroundTiled="true" transparencyColor="#ff00ff" />
+	<subview id="info7_1" zIndex="2" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_1.png" transparencyColor="#ff00ff" />
+	<subview id="info8_1" zIndex="1" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_1.png" backgroundTiled="true" />
+
+	<subview id="info1_2" zIndex="4" backgroundImage="f_top_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_2" zIndex="3" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_2" zIndex="4" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_2" zIndex="3" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="info5_2" zIndex="4" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_2" zIndex="3" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_2.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_2" zIndex="4" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_2.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_2" zIndex="3" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_2.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="info1_3" zIndex="6" backgroundImage="f_top_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_3" zIndex="5" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_3" zIndex="6" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_3" zIndex="5" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="info5_3" zIndex="6" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_3" zIndex="5" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_3.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_3" zIndex="6" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_3.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_3" zIndex="5" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_3.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="info1_4" zIndex="8" backgroundImage="f_top_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_4" zIndex="7" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_4" zIndex="8" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_4" zIndex="7" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_4.png" backgroundTiled="true" alphaBlend="0" />
+	<subview id="info5_4" zIndex="8" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_4" zIndex="7" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_4.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_4" zIndex="8" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_4.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_4" zIndex="7" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_4.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="info1_5" zIndex="10" backgroundImage="f_top_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_5" zIndex="9" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_5" zIndex="10" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_5" zIndex="9" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="info5_5" zIndex="10" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_5" zIndex="9" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_5.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_5" zIndex="10" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_5.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_5" zIndex="9" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_5.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="info1_6" zIndex="12" backgroundImage="f_top_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_6" zIndex="11" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_6" zIndex="12" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_6" zIndex="11" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="info5_6" zIndex="12" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_6" zIndex="11" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_6.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_6" zIndex="12" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_6.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_6" zIndex="11" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_6.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview id="info1_7" zIndex="14" backgroundImage="f_top_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info2_7" zIndex="13" top="61" verticalAlignment="stretch" backgroundImage="f_left_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info3_7" zIndex="14" top="jscript:view.height-129" verticalAlignment="bottom" backgroundImage="f_bot_left_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info4_7" zIndex="13" left="177" top="jscript:view.height-132" verticalAlignment="bottom" horizontalAlignment="stretch" backgroundImage="f_bot_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+	<subview id="info5_7" zIndex="14" left="jscript:view.width-164" top="jscript:view.height-129" verticalAlignment="bottom" horizontalAlignment="right" backgroundImage="info_bot_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info6_7" zIndex="13" left="jscript:view.width-164" top="61" verticalAlignment="stretch" horizontalAlignment="right" backgroundImage="f_right_s_7.png" backgroundTiled="true" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info7_7" zIndex="14" left="jscript:view.width-164" horizontalAlignment="right" backgroundImage="f_top_right_7.png" transparencyColor="#ff00ff" alphaBlend="0"/>
+	<subview id="info8_7" zIndex="13" left="177" horizontalAlignment="stretch" backgroundImage="f_top_s_7.png" backgroundTiled="true" alphaBlend="0"/>
+
+	<subview zIndex="20" left="jscript:view.width-68" top="6" horizontalAlignment="right" backgroundImage="m_close_no.png" >
+		<button image="m_close_no.png" hoverImage="m_close_hov.png" downImage="m_close_do.png" onClick="closeView('infoViewer')" upToolTip="Close" />
+	</subview>
+
+	<subview zIndex="19" left="14" top="34" backgroundImage="c_back.png" />
+
+	<subview id="menuBack" zIndex="20" left="37" top="35" backgroundImage="c_back.jpg" >
+		<buttongroup id="menuBackButtons" left="134" top="68" image="c_menu_no.jpg" hoverImage="c_menu_hov.jpg" downImage="c_menu_do.jpg" mappingImage="c_menu_map.png" cursor="hand" >
+			<buttonelement mappingColor="#0000ff" onClick="showInfo('true','false',1)" upToolTip="About The Game" />
+			<buttonelement mappingColor="#0033ff" onClick="showInfo('true','true',2)" upToolTip="Story" />
+			<buttonelement mappingColor="#0066ff" onClick="showInfo('true','true',3)" upToolTip="Screenshots" />
+			<buttonelement mappingColor="#0099ff" onClick="showInfo('true','false',4)"  upToolTip="Web Destinations" />
+		</buttongroup>
+
+	</subview>
+
+<!-- infosub -->
+	<subview id="infoSub" zIndex="20" left="jscript:menuBack.left" top="jscript:menuBack.top" backgroundImage="" width="jscript:menuBack.width" height="jscript:menuBack.height" onEndAlphaBlend="endAlphaBlend();" passThrough="true" />
+
+
+<!-- links -->
+
+	<subview id="link1" zIndex="24" left="jscript:menuBack.left+90" top="jscript:menuBack.top+83" backgroundImage="c_link_no.jpg" visible="false" >
+		<buttongroup image="c_link_no.jpg" hoverImage="c_link_hov.jpg" downImage="c_link_no.jpg" mappingImage="c_link_map.png" cursor="hand" >
+			<buttonelement mappingColor="#0000ff" onClick="jscript:player.launchURL('http://www.needforspeed.com/')" upToolTip="Visit The Need For Speed Website" />
+			<buttonelement mappingColor="#0066ff" onClick="jscript:player.launchURL('http://www.microsoft.com/windowsxp/games/downloads/xpextras.asp')" upToolTip="Windows XP Extras" />
+		</buttongroup>
+	</subview>
+
+<!-- nav -->
+	<subview id="infoMenuBack" zIndex="25" left="jscript:menuBack.left+10" top="jscript:menuBack.top+191" width="62" height="28" visible="false" >
+		<button image="c_menu_return_no.png" hoverImage="c_menu_return_hov.png" downImage="c_menu_return_do.png" onClick="showInfo('false','false',0)" upToolTip="Return To Menu" cursor="hand" />
+	</subview>
+	<subview id="infoNavSub" zIndex="23" left="jscript:menuBack.left+286" top="jscript:menuBack.top+191" width="23" height="28" visible="false" transparencyColor="#ff00ff" >
+
+		<button id="navPrev" image="c_nav_prev_no.png" hoverImage="c_nav_prev_hov.png" downImage="c_nav_prev_do.png" disabledImage="c_nav_prev_dis.png" upToolTip="Previous" onClick="infoNavPrev(navGo--)" cursor="hand" />
+
+	</subview>
+	<subview id="infoNavSub2" zIndex="23" left="jscript:menuBack.left+311" top="jscript:menuBack.top+191" width="23" height="28" visible="false" transparencyColor="#ff00ff" >
+
+		<button id="navNext" image="c_nav_next_no.png" hoverImage="c_nav_next_hov.png" downImage="c_nav_next_do.png" disabledImage="c_nav_next_dis.png" upToolTip="Next" onClick="infoNavNext(navGo++)" cursor="hand" />
+
+	</subview>
+
+</view>
+
+</theme>
+

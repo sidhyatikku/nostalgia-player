@@ -1,0 +1,1281 @@
+<THEME
+	author		= "Ilmari Heikkinen of Skins Factory"
+	authorVersion	= "1.0"
+	copyright	= "©2001 WEBPRO International &amp; The Pedestal Magazine.com. All rights reserved."
+	title		= "Portals"
+	currentViewID	= "mode1"
+>
+
+<!-- ************ MODE 2 VIEW ************ -->
+<VIEW
+	id 			= "mode2"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	width 			= "359"
+	height 			= "465"
+	scriptFile 		= "Portals2.js;res://wmploc.dll/RT_TEXT/#132;"
+	onLoad			= "init();"
+	onClose			= "shutdown();"
+>
+
+
+<!-- MAIN SUBVIEW -->
+	<SUBVIEW
+		id			= "mode2_main"
+		zIndex			= "0"
+		top			= "0"
+		left			= "0"
+		width			= "359"
+		height			= "465"
+		backgroundImage		= "mode2_main_mask.gif"
+		transparencyColor	= "#FF00FF"
+	>
+		<BUTTON
+			id		= "mode2_main_button"
+			zIndex		= "0"
+			top		= "0"
+			left		= "0"
+			width		= "359"
+			height		= "465"
+			image		= "mode2_main.jpg"
+			clippingImage	= "mode2_main_mask.gif"
+			clippingColor	= "#FF00FF"
+			enabled		= "false"
+		/>
+	</SUBVIEW>		
+
+
+<!-- BUTTONS SUBVIEW -->
+	<SUBVIEW
+		id			= "mode2_buttons"
+		zIndex			= "6"
+		top			= "0"
+		left			= "0"
+		width			= "359"
+		height			= "465"
+	>
+		<BUTTON
+			id		= "mode2_togmodebutton"
+			zIndex		= "2"
+			top		= "376"
+			left		= "152"
+			width		= "56"
+			height		= "36"
+			image		= "mode2_togmodebutton_normal.gif"
+			clippingImage	= "mode2_togmodebutton_mask.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode2_togmodebutton_hover.gif"
+			downImage	= "mode2_togmodebutton_down.gif"
+			cursor		= "hand"
+			upTooltip	= "Change to Player Mode"
+			onClick		= "JScript:startupView='mode1';theme.currentViewID='mode1'"
+		/>
+		<BUTTONGROUP
+			id		= "mode2_leftbuttongroup"
+			zIndex		= "2"
+			top		= "121"
+			left		= "37"
+			width		= "40"
+			height		= "220"
+			image		= "mode2_leftbuttongroup_normal.gif"
+			mappingImage	= "mode2_leftbuttongroup_mask.gif"
+			clippingImage	= "mode2_leftbuttongroup_mask.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode2_leftbuttongroup_hover.gif"
+			downImage	= "mode2_leftbuttongroup_down.gif"
+		>
+			<BUTTONELEMENT
+				id		= "togmenubutton"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Toggle Menu"
+				onClick		= "JScript:togMenu();"
+			/>
+			<NEXTELEMENT
+				mappingColor	= "#00FF00"
+			/>
+			<PREVELEMENT
+				mappingColor	= "#FFFF00"
+			/>
+		</BUTTONGROUP>
+		<BUTTONGROUP
+			id		= "mode2_rightbuttongroup"
+			zIndex		= "2"
+			top		= "121"
+			left		= "281"
+			width		= "40"
+			height		= "220"
+			image		= "mode2_rightbuttongroup_normal.gif"
+			mappingImage	= "mode2_rightbuttongroup_mask.gif"
+			clippingImage	= "mode2_rightbuttongroup_mask.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode2_rightbuttongroup_hover.gif"
+			downImage	= "mode2_rightbuttongroup_down.gif"
+		>
+			<BUTTONELEMENT
+				id		= "backtomode1"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Return to Player Mode"
+				onClick		= "JScript:startupView='mode1';theme.currentViewID='mode1'"
+			/>
+			<BUTTONELEMENT
+				id		= "playpause_button"
+				mappingColor	= "#00FF00"
+				onClick		= "JScript:playPause();"
+				upTooltip	= "Play"
+				downTooltip	= "Pause"
+				sticky		= "true"
+				down		= "wmpenabled:player.controls.pause"
+			/>
+			<STOPELEMENT
+				mappingColor	= "#FFFF00"
+			/>
+		</BUTTONGROUP>
+		<BUTTON
+			id		= "tpm_button"
+			zIndex		= "1"
+			top		= "87"
+			left		= "91"
+			width		= "177"
+			height		= "50"
+			onClick		= "JScript:togMenu();"
+			sticky		= "true"
+			cursor		= "hand"
+			upTooltip	= "Show Menu"
+			downTooltip	= "Hide Menu"
+		/>
+		<BUTTONGROUP
+			id			= "menu"
+			zIndex			= "2"
+			top			= "142"
+			left			= "88"
+			width			= "186"
+			height			= "190"
+			image			= "mode2_menu.gif"
+			transparencyColor	= "#FF00FF"
+			mappingImage		= "mode2_menu_map.gif"
+			hoverImage		= "mode2_menu_hover.gif"
+			downImage		= "mode2_menu_down.gif"
+			visible			= "false"
+		>
+			<BUTTONELEMENT
+				id		= "menu_hr"
+				mappingColor	= "#000000"
+				enabled		= "false"
+			/>
+			<BUTTONELEMENT
+				id		= "about"
+				upTooltip	= "Find out more about The Pedestal Magazine"
+				mappingColor	= "#FF0000"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage('about');"
+			/>
+			<BUTTONELEMENT
+				id		= "content"
+				upTooltip	= "Poetry, Interviews and the Featured Artist"
+				mappingColor	= "#FFFF00"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage('content');"
+			/>
+			<BUTTONELEMENT
+				id		= "contact"
+				upTooltip	= "Contact The Pedestal Magazine staff"
+				mappingColor	= "#00FF00"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage('contact');"
+			/>
+			<BUTTONELEMENT
+				id		= "links"
+				upTooltip	= "Links to The Pedestal Magazine"
+				mappingColor	= "#00FFFF"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage('links');"
+			/>
+			<BUTTONELEMENT
+				id		= "submissions"
+				upTooltip	= "Submission Guidelines for submitting content to The Pedestal Magazine"
+				mappingColor	= "#0000FF"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage('submission');"
+			/>
+			<BUTTONELEMENT
+				id		= "poetry"
+				upTooltip	= "Read an Assortment of Poems from The Pedestal Magazine"
+				mappingColor	= "#FFFF20"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage(CONTENTPG+POETRYOFFSET);"
+			/>
+			<BUTTONELEMENT
+				id		= "interview"
+				upTooltip	= "Read an excerpt from the Interview with Stan Rice"
+				mappingColor	= "#FFFF40"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage(CONTENTPG+INTERVIEWOFFSET);"
+			/>
+			<BUTTONELEMENT
+				id		= "featuredartist"
+				upTooltip	= "Read about Charlotte Foust"
+				mappingColor	= "#FFFF60"
+				cursor		= "hand"
+				onClick		= "JScript:togMenu();showPage(CONTENTPG+ARTOFFSET);"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+
+<!-- MONTAGE BG -->
+	<SUBVIEW
+		id			= "bg"
+		zIndex			= "1"
+		top			= "38"
+		left			= "56"
+		width			= "247"
+		height			= "377"
+		backgroundImage		= "mode2_bg_mask.gif"
+		transparencyColor	= "#FF00FF"
+	>
+		<BUTTON
+			id		= "bg_button"
+			zIndex		= "0"
+			top		= "0"
+			left		= "0"
+			width		= "359"
+			height		= "465"
+			image		= "mode2_bg_montage.jpg"
+			clippingImage	= "mode2_bg_mask.gif"
+			clippingColor	= "#FF00FF"
+			enabled		= "false"
+		/>
+		<SUBVIEW
+			id			= "imagine"
+			zIndex			= "1"
+			top			= "280"
+			left			= "90"
+			width			= "247"
+			height			= "377"
+			backgroundImage		= "mode2_imagine.gif"
+			transparencyColor	= "#FF00FF"
+		/>
+	</SUBVIEW>		
+
+
+<!-- CONTENT AREA -->
+	<SUBVIEW
+		id			= "content_bg"
+		zIndex			= "2"
+		top			= "38"
+		left			= "56"
+		width			= "247"
+		height			= "377"
+		backgroundImage		= "mode2_bg_mask.gif"
+		transparencyColor	= "#FF00FF"
+		visible			= "false"
+	>
+		<BUTTON
+			id		= "content_bg_button"
+			zIndex		= "0"
+			top		= "0"
+			left		= "0"
+			width		= "359"
+			height		= "465"
+			image		= "mode2_bg_content.jpg"
+			clippingImage	= "mode2_bg_mask.gif"
+			clippingColor	= "#FF00FF"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "prevpage"
+			zIndex		= "3"
+			top		= "315"
+			left		= "78"
+			width		= "10"
+			height		= "9"
+			image		= "mode2_prevpage.gif"
+			transparencyColor = "#FF00FF"
+			onClick		= "JScript:prevPage();"
+			onDblClick	= "JScript:prevPage();"
+			upTooltip	= "Previous Page"
+			cursor		= "hand"
+		/>
+		<BUTTON
+			id		= "nextpage"
+			zIndex		= "3"
+			top		= "315"
+			left		= "160"
+			width		= "10"
+			height		= "9"
+			image		= "mode2_nextpage.gif"
+			transparencyColor = "#FF00FF"
+			onClick		= "JScript:nextPage();"
+			onDblClick	= "JScript:nextPage();"
+			upTooltip	= "Next Page"
+			cursor		= "hand"
+		/>
+
+
+		<!-- CONTENT TITLE -->
+		<TEXT
+			id		= "content_title_white"
+			zIndex		= "2"
+			top		= "109"
+			left		= "31"
+			width		= "183"
+			height		= "20"
+			fontFace	= "Times New Roman"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#F0F0F0"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_title_black"
+			zIndex		= "1"
+			top		= "111"
+			left		= "32"
+			width		= "183"
+			height		= "20"
+			fontFace	= "wmpprop:content_title_white.fontFace"
+			fontSize	= "wmpprop:content_title_white.fontSize"
+			fontSmoothing	= "true"
+			fontStyle	= "wmpprop:content_title_white.fontStyle"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+
+
+		<!-- CONTENT IMAGES -->
+		<SUBVIEW
+			id		= "content_image"
+			zIndex		= "3"
+			top		= "132"
+			left		= "36"
+			width		= "175"
+			height		= "177"
+			visible		= "false"
+		/>
+
+
+		<!-- CONTENT TEXT -->
+		<TEXT
+			id		= "content_text"
+			zIndex		= "1"
+			top		= "132"
+			left		= "36"
+			width		= "175"
+			height		= "177"
+			fontFace	= "Tahoma"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Normal"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_big"
+			zIndex		= "1"
+			top		= "132"
+			left		= "36"
+			width		= "175"
+			height		= "177"
+			fontFace	= "Tahoma"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#000000"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "content_links"
+			zIndex		= "1"
+			top		= "132"
+			left		= "36"
+			width		= "175"
+			height		= "177"
+			fontFace	= "Tahoma"
+			fontSize	= "7"
+			fontSmoothing	= "true"
+			fontStyle	= "Underline"
+			foregroundColor	= "#000066"
+			justification	= "Left"
+			scrolling	= "false"
+			wordwrap	= "true"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "pagenumber_white"
+			zIndex		= "2"
+			top		= "308"
+			left		= "98"
+			width		= "50"
+			height		= "20"
+			fontFace	= "Times New Roman"
+			fontSize	= "14"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#FFFFFF"
+			justification	= "Center"
+			scrolling	= "false"
+			wordwrap	= "false"
+			value		= ""
+			tooltip		= ""
+		/>
+		<TEXT
+			id		= "pagenumber_black"
+			zIndex		= "1"
+			top		= "310"
+			left		= "99"
+			width		= "50"
+			height		= "20"
+			fontFace	= "Times New Roman"
+			fontSize	= "14"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#000000"
+			justification	= "Center"
+			scrolling	= "false"
+			wordwrap	= "false"
+			value		= ""
+			tooltip		= ""
+		/>
+		<BUTTONGROUP
+			id		= "linksbuttongroup"
+			zIndex		= "3"
+			top		= "132"
+			left		= "36"
+			width		= "175"
+			height		= "177"
+			mappingImage	= "mode2_linkmask.gif"
+		>
+			<BUTTONELEMENT
+				id		= "link_0"
+				enabled		= "false"
+				mappingColor	= "#000000"
+				onClick		= "JScript:launchLink(0);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_1"
+				enabled		= "false"
+				mappingColor	= "#010000"
+				onClick		= "JScript:launchLink(1);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_2"
+				enabled		= "false"
+				mappingColor	= "#020000"
+				onClick		= "JScript:launchLink(2);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_3"
+				enabled		= "false"
+				mappingColor	= "#030000"
+				onClick		= "JScript:launchLink(3);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_4"
+				enabled		= "false"
+				mappingColor	= "#040000"
+				onClick		= "JScript:launchLink(4);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_5"
+				enabled		= "false"
+				mappingColor	= "#050000"
+				onClick		= "JScript:launchLink(5);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_6"
+				enabled		= "false"
+				mappingColor	= "#060000"
+				onClick		= "JScript:launchLink(6);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_7"
+				enabled		= "false"
+				mappingColor	= "#070000"
+				onClick		= "JScript:launchLink(7);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_8"
+				enabled		= "false"
+				mappingColor	= "#080000"
+				onClick		= "JScript:launchLink(8);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_9"
+				enabled		= "false"
+				mappingColor	= "#090000"
+				onClick		= "JScript:launchLink(9);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_A"
+				enabled		= "false"
+				mappingColor	= "#0A0000"
+				onClick		= "JScript:launchLink(10);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_B"
+				enabled		= "false"
+				mappingColor	= "#0B0000"
+				onClick		= "JScript:launchLink(11);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_C"
+				enabled		= "false"
+				mappingColor	= "#0C0000"
+				onClick		= "JScript:launchLink(12);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_D"
+				enabled		= "false"
+				mappingColor	= "#0D0000"
+				onClick		= "JScript:launchLink(13);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_E"
+				enabled		= "false"
+				mappingColor	= "#0E0000"
+				onClick		= "JScript:launchLink(14);"
+			/>
+			<BUTTONELEMENT
+				id		= "link_F"
+				enabled		= "false"
+				mappingColor	= "#0F0000"
+				onClick		= "JScript:launchLink(15);"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>		
+
+
+</VIEW>
+
+
+
+
+
+
+<!-- ************ MODE 1 VIEW ************ -->
+<VIEW
+	id 			= "mode1"
+       	titleBar 		= "false"
+	backgroundColor 	= "none"
+	width 			= "550"
+	height 			= "400"
+	scriptFile 		= "Portals.js;res://wmploc.dll/RT_TEXT/#132;"
+	onload			= "init();"
+	onclose			= "shutdown();"
+>
+
+	<PLAYER
+		playState_onchange	= "JScript:onPlayStateChange();"
+	>
+		<CONTROLS
+			currentPosition_onchange	= "position_slider.value = player.controls.currentPosition;"
+		/>
+	</PLAYER>
+
+
+<!-- PLAYLIST SUBVIEW -->
+	<SUBVIEW
+		id			= "playlist_eq_video"
+		zIndex			= "0"
+		backgroundImage		= "mode1_playlist_mask.gif"
+		transparencyColor	= "#FF00FF"
+		top			= "40"
+		left			= "257"
+		width			= "289"
+		height			= "217"
+		visible			= "false"
+	>
+		<BUTTON
+			id		= "playlist_button"
+			zIndex		= "0"
+			image		= "mode1_playlist.jpg"
+			clippingImage	= "mode1_playlist_mask.gif"
+			clippingColor	= "#FF00FF"
+			width		= "289"
+			height		= "217"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "playlist_togbutton"
+			zIndex		= "6"
+			top		= "124"
+			left		= "36"
+			width		= "27"
+			height		= "42"
+			image		= "mode1_playlist_togbutton.gif"
+			clippingImage	= "mode1_playlist_togbutton.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode1_playlist_togbutton_hover.gif"
+			downImage	= "mode1_playlist_togbutton_down.gif"
+			onClick		= "JScript:switchPlEqVid();"
+			onDblClick	= "JScript:switchPlEqVid();"
+			upTooltip	= "Switch between Playlist, EQ and Video screens"
+		/>
+		<text
+			id		= "metadata"
+			top		= "13"
+			left		= "55"
+			width		= "150" 
+			fontFace	= "Times New Roman"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#266280"
+			justification	= "Left"
+			zIndex		= "1"
+			scrolling	= "true"
+			scrollingDelay	= "100"
+			scrollingAmount	= "4"
+		/>
+		<text
+			id		= "time"
+			top		= "13"
+			left		= "203"
+			width		= "65" 
+			fontFace	= "Times New Roman"
+			fontSize	= "12"
+			fontSmoothing	= "true"
+			fontStyle	= "Bold"
+			foregroundColor	= "#266280"
+			justification	= "Right"
+			zIndex		= "1"
+			scrolling	= "false"
+			value		= "wmpprop:Player.controls.currentPositionString"
+		/>
+		<playlist
+			id				= "playlist_frame"
+			top				= "33"
+			left				= "65"
+			width				= "189"
+			height				= "114"
+			backgroundImage			= "mode1_playlist_frame.jpg"
+			foregroundcolor			= "#3399DD"
+			itemPlayingColor		= "#55AAFF"
+			itemPlayingBackgroundColor	= "#006688"
+			disabledItemColor		= "#224466"
+			columnsVisible			= "false"
+			columns				= "name=Name;Duration=Time"
+			editbuttonsvisible		= "true"
+			movebuttonsvisible		= "false"
+			dropDownVisible			= "true"
+			playlistItemsVisible		= "true"
+			visible				= "false"
+		/>
+		<video
+			id				= "vid"
+			zIndex				= "4"
+			top				= "33"
+			left				= "66"
+			width				= "189"
+			height				= "114"
+			backgroundColor			= "#000000"
+			windowless			= "false"
+			maintainAspectRatio		= "true"
+			shrinkToFit			= "true"
+			onVideoStart			= "JScript:startVideo();"
+			onVideoEnd			= "JScript:EndVideo();"
+			visible				= "false"
+			fullscreen			= "false"
+			cursor				= "fullscreen.ani"
+			onClick				= "JScript:vid.fullscreen=true;"
+			toolTip				= "Click to go Fullscreen"
+		/>
+		<SUBVIEW
+			id	= "equalizer"
+			zIndex	= "5"
+			top	= "33"
+			left	= "64"
+			width	= "190"
+			height	= "114"
+			visible = "false"
+		>
+			<equalizerSettings id="eq" enable="true">
+			</equalizerSettings>
+			<customslider
+				id		= "eq1"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+0"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "-8"
+				max		= "8"
+				value		= "wmpprop:eq.gainLevel1"
+				value_onchange	= "eq.gainLevel1=value;"
+			/>
+			<customslider
+				id		= "eq2"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+19"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel2"
+				value_onchange	= "eq.gainLevel2=value;"
+			/>
+			<customslider
+				id		= "eq3"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+38"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel3"
+				value_onchange	= "eq.gainLevel3=value;"
+			/>
+			<customslider
+				id		= "eq4"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+57"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel4"
+				value_onchange	= "eq.gainLevel4=value;"
+			/>
+			<customslider
+				id		= "eq5"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+76"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel5"
+				value_onchange	= "eq.gainLevel5=value;"
+			/>
+			<customslider
+				id		= "eq6"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+95"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel6"
+				value_onchange	= "eq.gainLevel6=value;"
+			/>
+			<customslider
+				id		= "eq7"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+114"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel7"
+				value_onchange	= "eq.gainLevel7=value;"
+			/>
+			<customslider
+				id		= "eq8"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+133"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel8"
+				value_onchange	= "eq.gainLevel8=value;"
+			/>
+			<customslider
+				id		= "eq9"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+152"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel9"
+				value_onchange	= "eq.gainLevel9=value;"
+			/>
+			<customslider
+				id		= "eq10"
+				borderSize	= "0"
+				left		= "JScript:eqLeft+171"
+				top		= "JScript:eqTop"
+				height		= "94"
+				width		= "19"
+				tiled		= "false"
+				toolTip		= "Graphic equalizer control"
+				image		= "mode1_eqslider.gif"
+				positionImage	= "mode1_eqslider_map.gif"
+				cursor		= "hand"
+				min		= "JScript:eq1.min;"
+				max		= "JScript:eq1.max;"
+				value		= "wmpprop:eq.gainLevel10"
+				value_onchange	= "eq.gainLevel10=value;"
+			/>
+			<BUTTONGROUP
+				id		= "eqbuttons"
+				top		= "99"
+				left		= "8"
+				width		= "177"
+				height		= "15"
+				image		= "mode1_eqbuttons.gif"
+				mappingImage	= "mode1_eqbuttons_mask.gif"
+				hoverImage	= "mode1_eqbuttons_hover.gif"
+				downImage	= "mode1_eqbuttons_down.gif"
+			>
+				<BUTTONELEMENT
+					id		= "reset_eq"
+					onClick		= "eq.reset();"
+					mappingColor	= "#0000FF"
+					upTooltip	= "Reset Equalizer"
+				/>
+				<BUTTONELEMENT
+					id		= "prev_eq"
+					onClick		= "eq.previousPreset();"
+					mappingColor	= "#FF0000"
+					upTooltip	= "Previous EQ Preset"
+				/>
+				<BUTTONELEMENT
+					id		= "next_eq"
+					onClick		= "eq.nextPreset();"
+					mappingColor	= "#00FF00"
+					upTooltip	= "Next EQ Preset"
+				/>
+				<BUTTONELEMENT
+					id		= "text_eq"
+					enabled		= "false"
+					mappingColor	= "#000000"
+				/>
+			</BUTTONGROUP>
+		</SUBVIEW>
+	</SUBVIEW>
+
+
+
+<!-- MAIN SUBVIEW -->
+	<SUBVIEW
+		id			= "main"
+		zIndex			= "1"
+		backgroundImage		= "mode1_main_mask.gif"
+		transparencyColor	= "#FF00FF"
+		width			= "305"
+		height			= "400"
+	>
+		<BUTTON
+			id		= "main_button"
+			zIndex		= "1"
+			image		= "mode1_main.jpg"
+			clippingImage	= "mode1_main_mask.gif"
+			clippingColor	= "#FF00FF"
+			width		= "305"
+			height		= "400"
+			enabled		= "false"
+		/>
+		<BUTTON
+			id		= "togplaylisteq_button"
+			zIndex		= "5"
+			top		= "86"
+			left		= "29"
+			width		= "31"
+			height		= "35"
+			image		= "mode1_playlisteqbutton_normal.gif"
+			clippingImage	= "mode1_playlisteqbutton_normal.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode1_playlisteqbutton_hover.gif"
+			downImage	= "mode1_playlisteqbutton_down.gif"
+			upTooltip	= "Toggle Playlist/EQ/Video Extension Screen"
+			onClick		= "JScript:togPlaylistEqVideo();"
+		/>
+		<BUTTON
+			id		= "open_button"
+			zIndex		= "5"
+			top		= "254"
+			left		= "125"
+			width		= "43"
+			height		= "22"
+			image		= "mode1_openbutton.gif"
+			clippingImage	= "mode1_openbutton.gif"
+			clippingColor	= "#FF00FF"
+			hoverImage	= "mode1_openbutton_hover.gif"
+			downImage	= "mode1_openbutton_down.gif"
+			upTooltip	= "Open File"
+			onClick		= "JScript:player.URL=theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');"
+		/>
+	</SUBVIEW>
+
+
+<!-- SYSBUTTONS -->
+	<SUBVIEW
+		id	= "sysbuttons"
+		zIndex	= "4"
+		top	= "44"
+		left	= "149"
+		width	= "55"
+		height	= "31"
+	>
+		<BUTTONGROUP
+			id			= "sysbuttons_group"
+			top			= "0"
+			left			= "0"
+			width			= "55"
+			height			= "31"
+			image			= "mode1_sysbuttons_normal.gif"
+			mappingImage		= "mode1_sysbuttons_mask.gif"
+			transparencyColor	= "#000000"
+			downImage		= "mode1_sysbuttons_down.gif"
+			hoverImage		= "mode1_sysbuttons_hover.gif"
+		>
+			<BUTTONELEMENT
+			id = "minimize_button"
+			mappingColor = "#00FF00"
+			upTooltip = "Minimize"
+			onClick = "view.minimize();"
+			/>
+			<BUTTONELEMENT
+			id = "fullmode_button"
+			mappingColor = "#FFFF00"
+			upTooltip = "Full Mode"
+			onClick = "view.returnToMediaCenter();"
+			/>
+			<BUTTONELEMENT
+			id = "close_button"
+			mappingColor = "#FF0000"
+			upTooltip = "Close"
+			onClick = "view.close();"
+			/>
+
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+
+<!-- CBUTTONS -->
+	<SUBVIEW
+		id		= "cbuttons"
+		backgroundImage	= "mode1_cbuttons_normal.gif"
+		transparencyColor = "#FFFFFF"
+		zIndex		= "4"
+		top		= "236"
+		left		= "13"
+		width		= "280"
+		height		= "140"
+	>
+		<BUTTONGROUP
+			id			= "cbuttons_play"
+			zIndex			= "1"
+			left			= "0"
+			top			= "0"
+			width			= "280"
+			height			= "140"
+			image			= "mode1_cbuttons_play_normal.gif"
+			mappingImage		= "mode1_cbuttons_mask.gif"
+			transparencyColor	= "#000000"
+			disabledImage		= "mode1_cbuttons_normal.gif"
+			downImage		= "mode1_cbuttons_play_down.gif"
+			hoverImage		= "mode1_cbuttons_play_hover.gif"
+		>
+			<PLAYELEMENT
+				mappingColor	= "#00FF00"
+			/>
+			<NEXTELEMENT
+				mappingColor	= "#0000FF"
+			/>
+			<PREVELEMENT
+				mappingColor	= "#FFFF00"
+			/>
+			<STOPELEMENT
+				mappingColor	= "#FF0000"
+			/>
+			<BUTTONELEMENT
+				cursor		= "hand"
+				mappingColor	= "#FF00FF"
+				upTooltip	= "Change to Info Mode"
+				onClick		= "JScript:startupView='mode2';theme.currentViewID='mode2'"
+			/>
+		</BUTTONGROUP>
+		<BUTTONGROUP
+			id			= "cbuttons_pause"
+			zIndex			= "2"
+			left			= "0"
+			top			= "0"
+			width			= "280"
+			height			= "140"
+			image			= "mode1_cbuttons_pause_normal.gif"
+			mappingImage		= "mode1_cbuttons_mask.gif"
+			transparencyColor	= "#000000"
+			disabledImage		= "mode1_cbuttons_normal.gif"
+			downImage		= "mode1_cbuttons_pause_down.gif"
+			hoverImage		= "mode1_cbuttons_pause_hover.gif"
+			visible			= "wmpenabled:player.controls.pause"
+		>
+			<PAUSEELEMENT
+				mappingColor	= "#00FF00"
+			/>
+			<NEXTELEMENT
+				mappingColor	= "#0000FF"
+			/>
+			<PREVELEMENT
+				mappingColor	= "#FFFF00"
+			/>
+			<STOPELEMENT
+				mappingColor	= "#FF0000"
+			/>
+			<BUTTONELEMENT
+				cursor		= "hand"
+				mappingColor	= "#FF00FF"
+				upTooltip	= "Change to Info Mode"
+				onClick		= "JScript:startupView='mode2';theme.currentViewID='mode2'"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+
+<!-- VISBUTTONS -->
+	<SUBVIEW
+		id		= "visbuttons"
+		zIndex		= "4"
+		top		= "178"
+		left		= "34"
+		width		= "28"
+		height		= "45"
+		visible		= "false"
+	>
+		<BUTTONGROUP
+			id			= "visbuttongroup"
+			top			= "0"
+			left			= "0"
+			width			= "28"
+			height			= "75"
+			image			= "mode1_visbuttons_normal.gif"
+			mappingImage		= "mode1_visbuttons_mask.gif"
+			transparencyColor	= "#FF00FF"
+			disabledImage		= "mode1_visbuttons_disabled.gif"
+			downImage		= "mode1_visbuttons_down.gif"
+			hoverImage		= "mode1_visbuttons_hover.gif"
+		>
+			<BUTTONELEMENT
+				id		= "nextvis"
+				mappingColor	= "#00FF00"
+				upTooltip	= "Next Visualization"
+				onClick		= "vis.next();"
+			/>
+			<BUTTONELEMENT
+				id		= "prevvis"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Previous Visualization"
+				onClick		= "vis.previous();"
+			/>
+		</BUTTONGROUP>		
+	</SUBVIEW>
+
+
+<!-- SHUFFLE & REPEAT -->
+	<SUBVIEW
+		id		= "shufrepeat"
+		zIndex		= "5"
+		top		= "157"
+		left		= "28"
+		width		= "49"
+		height		= "85"
+	>
+		<BUTTONGROUP
+			id		= "shufrep_buttons"
+			top		= "0"
+			left		= "0"
+			width		= "49"
+			height		= "85"
+			image		= "mode1_shufrepbuttons_normal.gif"
+			mappingImage	= "mode1_shufrepbuttons_mask.gif"
+			transparencyColor = "#FF00FF"
+			downImage	= "mode1_shufrepbuttons_down.gif"
+			hoverImage	= "mode1_shufrepbuttons_hover.gif"
+		>
+			<BUTTONELEMENT
+				id		= "shuffle"
+				mappingColor	= "#0000FF"
+				upTooltip	= "Click to turn Shuffle Mode ON"
+				downTooltip	= "Click to turn Shuffle Mode OFF"
+				sticky		= "true"
+				onClick		= "JScript:shuffleClick();"
+				down		= "JScript:player.Settings.getMode('shuffle');"
+			/>
+			<BUTTONELEMENT
+				id		= "repeat"
+				mappingColor	= "#FF0000"
+				upTooltip	= "Click to turn Repeat Mode ON"
+				downTooltip	= "Click to turn Repeat Mode OFF"
+				sticky		= "true"
+				onClick		= "JScript:repeatClick();"
+				down		= "JScript:player.Settings.getMode('loop');"
+			/>
+		</BUTTONGROUP>
+	</SUBVIEW>
+
+
+<!-- RIPPLE & VIS -->
+	<SUBVIEW
+		id		= "ripple"
+		zIndex		= "2"
+		top		= "67"
+		left		= "51"
+		width		= "183"
+		height		= "183"
+		visible		= "wmpenabled:player.controls.pause"
+	>
+		<BUTTON
+			id			= "noripple_button"
+			zIndex			= "3"
+			width			= "183"
+			height			= "183"
+			clippingImage		= "mode1_ripple.gif"
+			clippingColor		= "#FF00FF"
+			cursor			= "hand"
+			onClick			= "toggleRipple();"
+		/>
+		<BUTTON
+			id			= "ripple_button"
+			zIndex			= "2"
+			width			= "183"
+			height			= "183"
+			image			= "mode1_ripple.gif"
+			clippingImage		= "mode1_ripple.gif"
+			clippingColor		= "#FF00FF"
+			visible			= "false"
+		/>
+		<EFFECTS
+			id			= "vis"
+			zIndex			= "1"
+			width			= "183"
+			height			= "183"
+			clippingImage		= "mode1_ripple.gif"
+			transparencyColor	= "#FF00FF"
+			visible			= "false"
+		/>
+	</SUBVIEW>
+
+
+<!-- POSITION -->
+	<SUBVIEW
+		id 	= "position"
+		zIndex	= "3"
+		top	= "189"
+		left	= "217"
+		width	= "65"
+		height	= "71"
+	>
+		<CUSTOMSLIDER
+			id			= "position_slider"
+			top			= "0"
+			left			= "0"
+			width			= "65"
+			height			= "71"
+			image			= "mode1_position.gif"
+			transparencyColor	= "#FF00FF"
+			positionImage		= "mode1_position_map.gif"
+			cursor			= "hand"
+			borderSize		= "0"
+			min			= "0"
+			max			= "wmpprop:player.currentMedia.duration"
+			enabled			= "true"
+			onMouseUp		= "player.controls.currentPosition = position_slider.value; "
+			tooltip			= "Position"
+		/>
+	</SUBVIEW>
+
+
+<!-- VOLUME -->
+	<SUBVIEW
+		id 	= "volume"
+		zIndex	= "4"
+		top	= "248"
+		left	= "201"
+		width	= "32"
+		height	= "29"
+	>
+		<CUSTOMSLIDER
+			id			= "volume_slider"
+			top			= "0"
+			left			= "0"
+			width			= "32"
+			height			= "29"
+			image			= "mode1_volume.gif"
+			transparencyColor	= "#FF00FF"
+			positionImage		= "mode1_volume_map.gif"
+			cursor			= "hand"
+			borderSize		= "0"
+			min			= "0"
+			max			= "100"
+			enabled			= "true"
+        		value			= "wmpprop:player.settings.volume"
+		        value_onChange		= "player.settings.volume = value"
+			tooltip			= "Volume"
+		/>
+	</SUBVIEW>
+</VIEW>
+
+</THEME>

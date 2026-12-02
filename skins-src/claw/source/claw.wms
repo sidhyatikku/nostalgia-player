@@ -1,0 +1,252 @@
+<!--
+    ©2000 Microsoft Corporation. All rights reserved.
+-->
+
+<theme
+    author="Microsoft Corporation"
+    copyright="©2000 Microsoft Corporation. All rights reserved."
+    >
+
+    <view backgroundImage="background.bmp"
+        backgroundColor="black"
+        transparencyColor="#FF00FF"
+        clippingColor="#FF0000"
+        titleBar="false"
+        scriptFile="claw.js;res://wmploc.dll/RT_TEXT/#132"
+        onLoad="OnLoad();"
+        >
+        <player OpenState_onchange="OnOpenStateChange();">
+        </player>
+        <effects id="visEffects" zIndex="-1"
+            left="52" top="92" width="185" height="127"
+            currentEffectType="wmpprop:mediacenter.effectType"
+            currentPreset="wmpprop:mediacenter.effectPreset"
+            currentEffectType_onchange="mediacenter.effectType=currentEffectType;"
+            currentPreset_onchange="mediacenter.effectPreset=currentPreset;"
+            onClick="previous();"
+            >
+        </effects>
+        <video id="vid" visible="false"
+            left="53" top="100" width="183" height="118"
+            backgroundColor="black"
+            onVideoStart="StartVideo();"
+            onVideoEnd="EndVideo();"
+            >
+        </video>
+        <itemsPlaylist id="pl" visible="false"
+            left="53" top="100" width="183" height="118"
+            dropdownVisible="true"
+            >
+        </itemsPlaylist>
+        <subview id="sAud" visible="false"
+            left="53" top="93"
+            backgroundImage="settingspane.bmp"
+            backgroundColor="none"
+            transparencyColor="#FF00FF"
+            >
+            <equalizerSettings id="eq" enable="true">
+            </equalizerSettings>
+
+            <volumeSlider id="volume" top="2"
+                direction="vertical"
+                foregroundImage="volumeFill.bmp"
+                transparencyColor="#FF00FF"
+                thumbImage="volumeThumb.bmp"
+                slide="false"
+                >
+            </volumeSlider>
+            <text value="Volume"
+                left="jscript:volume.left+volume.width+4"
+                top="jscript:volume.top+volume.height-14"
+                foregroundColor="white"
+                fontSize="8"
+                >
+            </text>
+            <text left="135" top="2" value="reset"
+                foregroundColor="white"
+                fontSize="8"
+                onClick="eq.reset();"
+                >
+            </text>
+            <slider id="bass" left="52" top="25"
+                toolTip="Bass"
+                backgroundImage="audioSlider.bmp"
+                thumbImage="thumb_up.bmp"
+                thumbHoverImage="thumb_hover.bmp"
+                thumbDownImage="thumb_down.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                borderSize="4"
+                value="wmpprop:eq.gainLevel1"
+                value_onchange="AdjustAudio();"
+                >
+            </slider>
+            <text value="Bass"
+                left="jscript:bass.left+8"
+                top="jscript:bass.top-12"
+                foregroundColor="white"
+                fontSize="8"
+                >
+            </text>
+            <slider id="treble" left="52"
+                top="jscript:bass.top+bass.height+12"
+                toolTip="Treble"
+                backgroundImage="audioSlider.bmp"
+                thumbImage="thumb_up.bmp"
+                thumbHoverImage="thumb_hover.bmp"
+                thumbDownImage="thumb_down.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                borderSize="4"
+                value="wmpprop:eq.gainLevel10"
+                value_onchange="AdjustAudio();"
+                >
+            </slider>
+            <text value="Treble"
+                left="jscript:treble.left+8"
+                top="jscript:treble.top-12"
+                foregroundColor="white"
+                fontSize="8"
+                >
+            </text>
+            <balanceSlider id="balance"
+                left="52"
+                top="jscript:treble.top+treble.height+13"
+                backgroundImage="balanceSlider.bmp"
+                thumbImage="thumb_up.bmp"
+                thumbHoverImage="thumb_hover.bmp"
+                thumbDownImage="thumb_down.bmp"
+                transparencyColor="#FF00FF"
+                borderSize="6"
+                >
+            </balanceSlider>
+            <text value="Balance"
+                left="jscript:balance.left+8"
+                top="jscript:balance.top-12"
+                foregroundColor="white"
+                fontSize="8"
+                >
+            </text>
+        </subview>
+
+        <button id="bVis" left="3" top="5"
+            upToolTip="Next visualization"
+            image="vis_up.bmp"
+            hoverImage="vis_hover.bmp"
+            downImage="vis_down.bmp"
+            onClick="if(currentPane==visPane)visEffects.next();else SetPane(vidIsRunning?vidPane:visPane)"
+            >
+        </button>
+        <button left="102" top="1"
+            upToolTip="Audio settings"
+            image="settings_up.bmp"
+            hoverImage="settings_hover.bmp"
+            downImage="settings_down.bmp"
+            onClick="SetPane(currentPane==audPane?(vidIsRunning?vidPane:visPane):audPane);"
+            >
+        </button>
+        <button left="55" top="53"
+            upToolTip="Playlist"
+            image="playlist_up.bmp"
+            hoverImage="playlist_hover.bmp"
+            downImage="playlist_down.bmp"
+            onClick="SetPane(currentPane==plPane?(vidIsRunning?vidPane:visPane):plPane);"
+            >
+        </button>
+        <minimizeButton left="164"
+            image="minimize_up.bmp"
+            hoverImage="minimize_hover.bmp"
+            downImage="minimize_down.bmp"
+            >
+        </minimizeButton>
+        <closeButton left="263" top="4"
+            image="close_up.bmp"
+            hoverImage="close_hover.bmp"
+            downImage="close_down.bmp"
+            >
+        </closeButton>
+        <returnButton left="207" top="46"
+            image="return_up.bmp"
+            hoverImage="return_hover.bmp"
+            downImage="return_down.bmp"
+            >
+        </returnButton>
+
+        <statusText id="status"
+            left="93" top="63" width="104"
+            foregroundColor="#5AD5EB" fontSize="8"
+            justification="center" fontStyle="bold"
+            scrollingDelay="5" scrollingAmount="1"
+            value_onchange="status.scrolling=(status.textWidth>status.width)"
+            >
+        </statusText>
+        <text id="metadata"
+            left="54" top="219" width="132"
+            foregroundColor="#5AD5EB" fontSize="8"
+            justification="center" fontStyle="bold"
+            scrollingDelay="5" scrollingAmount="1"
+            >
+        </text>
+        <currentPositionText width="49"
+            left="jscript:metadata.left+metadata.width"
+            top="jscript:metadata.top"
+            foregroundColor="#5AD5EB"
+            fontStyle="bold" fontSize="8"
+            >
+        </currentPositionText>
+
+        <buttongroup left="73" top="234"
+            mappingImage="transport_map.bmp"
+            image="transport_up.bmp"
+            hoverImage="transport_hover.bmp"
+            downImage="transport_down.bmp"
+            disabledImage="transport_disabled.bmp"
+            >
+            <prevelement id="bgPrev" mappingColor="#FF0000">
+            </prevelement>
+            <stopelement id="bgStop" mappingColor="#00FF00">
+            </stopelement>
+            <playelement id="bgPlay" mappingColor="#0000FF">
+            </playelement>
+            <pauseelement id="bgPause" mappingColor="#FFFF00">
+            </pauseelement>
+            <nextelement id="bgNext" mappingColor="#FF00FF">
+            </nextelement>
+        </buttongroup>
+
+        <text id="xSep" enabled="false" visible="false"
+            toolTip=" -- "
+            >
+        </text>
+    </view>
+</theme>
+
+<!--
+        <text id="metadata" left="49" top="178" width="152"
+            fontSize="8" fontStyle="bold"
+            foregroundColor="black"
+            scrollingDelay="50" scrollingAmount="1"
+            >
+        </text>
+        <seekSlider left="47" top="198" borderSize="5"
+            backgroundImage="frame_seek_bar.bmp"
+            thumbImage="frame_seek_thumb.bmp"
+            useForegroundProgress="false"
+            >
+        </seekSlider>
+
+        <volumeSlider left="15" top="142"
+            direction="vertical"
+            backgroundImage="frame_volume_wedge.bmp"
+            thumbImage="frame_volume_thumb.bmp"
+            borderSize="3"
+            >
+        </volumeSlider>
+        <muteButton top="205"
+            image="frame_mute_up.bmp"
+            hoverImage="frame_mute_hvr.bmp"
+            downImage="frame_mute_dwn.bmp"
+            hoverDownImage="frame_mute_hvr.bmp"
+            >
+        </muteButton>
+-->

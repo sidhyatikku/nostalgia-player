@@ -1,0 +1,746 @@
+<!--
+	(C)2001 Microsoft Corporation. All rights reserved.
+-->
+
+<theme
+	id								= "Plus! Aquarium"
+	author							= "Microsoft Corporation"
+	copyright						= "(C)2001 Microsoft Corporation. All rights reserved."
+	>
+	
+	<view
+		zIndex						= "0"
+		backgroundColor				= "none"
+		width						= "860"
+		height						= "600"
+		titleBar					= "false"
+		resizable					= "false"
+		scriptFile					= "aqua.js;res://wmploc.dll/RT_TEXT/#132;"
+		onLoad						= "Init();"
+		onClose						= "OnClose();"
+		>
+		
+		<subview
+			id				= "svDisplay"
+			zIndex			= "6"
+			visible			= "true"
+			left			= "jscript:iVideoSmallLeft"
+			top				= "jscript:iVideoSmallTop"
+			width			= "jscript:iVideoSmallWidth"
+			height			= "jscript:iVideoSmallHeight"
+			>
+
+			<effects
+				id				= "Visualizer"
+				visible			= "true"
+				left			= "0"
+				top				= "0"
+				width			= "jscript:iVideoSmallWidth"
+				height			= "jscript:iVideoSmallHeight"
+                windowed        = "true"
+			    onClick			= "Visualizer.previous();"
+				currentEffectType	= "wmpprop:mediacenter.effectType"
+				currentPreset	= "wmpprop:mediacenter.effectPreset"
+			/>
+
+			<video
+				id				= "Video"
+				visible			= "false"
+				left			= "0"
+				top				= "0"
+				width			= "jscript:iVideoSmallWidth"
+				height			= "jscript:iVideoSmallHeight"
+				shrinkToFit		= "true"
+				stretchToFit	= "true"
+				onvideostart	= "VideoStart();"
+				onvideoend		= "VideoEnd();"
+			/>
+
+			<button
+				id					= "btnAlbumArt"
+				left				= "0"
+				top					= "0"
+				width				= "jscript:iVideoSmallWidth"
+				height				= "jscript:iVideoSmallHeight"
+				visible				= "false"
+				image				= "WMPImage_AlbumArtSmall"
+			/>
+		</subview>
+		
+		<subview
+			id						= "svMain"
+			zIndex					= "3"
+			visible					= "true"
+			left					= "jscript:iBaseOffsetLeft+71"
+			top						= "jscript:iBaseOffsetTop+65"
+			backgroundImage			= "img_screen.bmp"
+			transparencyColor		= "#FF00FF"
+			>
+		
+			<text
+				left				= "22"
+				top					= "32"
+				width				= "147"
+				visible				= "true"
+				justification		= "center"
+				foregroundColor		= "#000000"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.name"
+			/>
+		
+			<text
+				left				= "173"
+				top					= "32"
+				width				= "43"
+				visible				= "true"
+				justification		= "center"
+				foregroundColor		= "#000000"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.durationString"
+			/>
+		
+			<button
+				left = "198"
+				top = "195"
+				enabled = "false"
+				image = "img_animation_diamond_right.gif"
+			/>
+		
+			<!--								-->
+			<!-- Screen Controls in Small View	-->
+			<!--								-->
+
+			<buttongroup
+				id					= "svScreenCtrlsSmall"
+				left				= "55"
+				top					= "1"
+				zIndex				= "4"
+				visible				= "true"
+				mappingImage		= "btn_screen_controls_colormap.bmp"
+				image				= "btn_screen_controls_default.bmp"
+				hoverImage			= "btn_screen_controls_rv.bmp"
+				downImage			= "btn_screen_controls_down.bmp"
+				>
+		
+				<buttonelement
+					mappingColor	= "#FFCC00"
+					upToolTip		= "Return to Full Mode"
+					onClick			= "view.returnToMediaCenter();"
+				/>
+		
+				<buttonelement
+					mappingColor	= "#FF9900"
+					upToolTip		= "Small Screen"
+					onClick			= "ShowVideoSmall();"
+				/>
+		
+				<buttonelement
+					mappingColor	= "#FF6600"
+					upToolTip		= "Size 320x240"
+					onClick			= "ShowVideo320();"
+				/>
+		
+				<buttonelement
+					mappingColor	= "#FF3300"
+					upToolTip		= "Full Screen"
+					onClick			= "Video.fullScreen=true;"
+				/>
+			</buttongroup>
+
+			<slider
+				id					= "svProgressSmall"
+				left				= "23"
+				top					= "159"
+				width				= "jscript:iProgressSmallWidth"
+				height				= "7"
+				visible				= "true"
+				zIndex				= "6"
+				borderSize			= "9"
+				toolTip				= "Seek"
+				direction			= "horizontal"
+				thumbImage			= "btn_progress_slider_default.bmp"
+				thumbHoverImage		= "btn_progress_slider_rv.bmp"
+				thumbDownImage		= "btn_progress_slider_down.bmp"
+				transparencyColor	= "#FF00FF"
+				min					= "0"
+				max					= "wmpprop:player.currentMedia.duration"
+				value				= "wmpprop:player.controls.currentPosition"
+				onDragEnd			= "player.controls.currentPosition=value;"
+				useForegroundProgress="true"
+				foregroundProgress	= "wmpprop:player.network.downloadProgress"
+			/>
+		</subview>
+
+		<!--					-->
+		<!-- 320x240 View		-->
+		<!--					-->
+
+		<subview
+			id						= "sv320"
+			zIndex					= "5"
+			visible					= "false"
+			left					= "jscript:iBaseOffsetLeft+5"
+			top						= "0"
+			backgroundImage			= "img_screen_resize.bmp"
+			transparencyColor		= "#FF00FF"
+			>
+
+			<!--							-->
+			<!-- Screen Controls in 320x240	-->
+			<!--							-->
+
+			<buttongroup
+				left				= "121"
+				top					= "19"
+				width				= "130"
+				height				= "22"
+				zIndex				= "6"
+				visible				= "true"
+				mappingImage		= "btn_screen_controls_resize_colormap.bmp"
+				image				= "btn_screen_controls_resize_default.bmp"
+				downImage			= "btn_screen_controls_resize_down.bmp"
+				hoverImage			= "btn_screen_controls_resize_rv.bmp"
+				>
+				
+				<buttonelement
+					mappingColor	= "#FFCC00"
+					upToolTip		= "Return to Full Mode"
+					onClick			= "view.returnToMediaCenter();"
+				/>
+				
+				<buttonelement
+					mappingColor	= "#FF9900"
+					upToolTip		= "Small Screen"
+					onClick			= "ShowVideoSmall();"
+				/>
+				
+				<buttonelement
+					mappingColor	= "#FF6600"
+					upToolTip		= "Size 320x240"
+					onClick			= "ShowVideo320();"
+				/>
+				
+				<buttonelement
+					mappingColor	= "#FF3300"
+					upToolTip		= "Full Screen"
+					onClick			= "Video.fullScreen=true;"
+				/>
+			</buttongroup>
+
+			<!--					-->
+			<!-- Minimize / Close	-->
+			<!--					-->
+
+			<button
+				left				= "302"
+				top					= "30"
+				visible				= "true"
+				image				= "btn_min_default.bmp"
+				hoverImage			= "btn_min_rv.bmp"
+				downImage			= "btn_min_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Minimize"
+				onClick				= "view.minimize();"
+			/>
+
+			<button
+				left				= "317"
+				top					= "30"
+				visible				= "true"
+				image				= "btn_quit_default.bmp"
+				hoverImage			= "btn_quit_rv.bmp"
+				downImage			= "btn_quit_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Close"
+				onClick				= "view.close();"
+			/>
+
+			<text
+				left				= "28"
+				top					= "54"
+				width				= "267"
+				justification		= "center"
+				foregroundColor		= "#000000"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.name"
+			/>
+
+			<text
+				left				= "299"
+				top					= "54"
+				width				= "48"
+				justification		= "center"
+				foregroundColor		= "#000000"
+				fontSize			= "9"
+				fontType			= "Verdana"
+				value				= "wmpprop:player.currentMedia.durationString"
+			/>
+
+			<slider
+				id					= "svProgress320"
+				left				= "28"
+				top					= "312"
+				width				= "jscript:iProgress320Width"
+				height				= "7"
+				visible				= "true"
+				zIndex				= "6"
+				borderSize			= "9"
+				toolTip				= "Seek"
+				direction			= "horizontal"
+				thumbImage			= "btn_progress_slider_default.bmp"
+				thumbHoverImage		= "btn_progress_slider_rv.bmp"
+				thumbDownImage		= "btn_progress_slider_down.bmp"
+				transparencyColor	= "#FF00FF"
+				min					= "0"
+				max					= "wmpprop:player.currentMedia.duration"
+				value				= "wmpprop:player.controls.currentPosition"
+				onDragEnd			= "player.controls.currentPosition=value;"
+				useForegroundProgress="true"
+				foregroundProgress	= "wmpprop:player.network.downloadProgress"
+			/>
+		</subview> <!-- sv320 -->
+
+		<!--					-->
+		<!-- Base view			-->
+		<!--					-->
+
+		<subview
+			id						= "svBase"
+			zIndex					= "1"
+			left					= "jscript:iBaseOffsetLeft"
+			top						= "jscript:iBaseOffsetTop"
+			backgroundImage			= "img_base.bmp"
+			transparencyColor		= "#FF00FF"
+			>
+			
+			<!--					-->
+			<!-- Minimize / Close	-->
+			<!--					-->
+			
+			<subview
+				id						= "svBaseMinClose"
+				left					= "321"
+				top						= "80"
+				width					= "15"
+				height					= "30"
+				zIndex					= "2"
+				visible					= "true"
+				>
+				
+				<button
+					left				= "0"
+					top					= "0"
+					visible				= "true"
+					image				= "btn_quit_default.bmp"
+					hoverImage			= "btn_quit_rv.bmp"
+					downImage			= "btn_quit_down.bmp"
+					transparencyColor	= "#FF00FF"
+					upToolTip			= "Close"
+					onClick				= "view.close();"
+				/>
+				
+				<button
+					left				= "0"
+					top					= "13"
+					visible				= "true"
+					image				= "btn_min_default.bmp"
+					hoverImage			= "btn_min_rv.bmp"
+					downImage			= "btn_min_down.bmp"
+					transparencyColor	= "#FF00FF"
+					upToolTip			= "Minimize"
+					onClick				= "view.minimize();"
+				/>
+			</subview>
+			
+			<button
+				left = "53"
+				top = "281"
+				enabled = "false"
+				image = "img_animation_ruby.gif"
+			/>
+			
+			<button
+				left = "105"
+				top = "274"
+				enabled = "false"
+				image = "img_animation_diamond.gif"
+			/>
+			
+			<button
+				left = "103"
+				top = "390"
+				enabled = "false"
+				image = "img_animation_pendant.gif"
+			/>
+			
+			<button
+				left = "300"
+				top = "281"
+				enabled = "false"
+				image = "img_animation_ruby_right.gif"
+			/>
+		</subview>
+
+		<!--					-->
+		<!--	Left Drawer		-->
+		<!--					-->
+
+		<subview
+			id						= "svLeftDrawer"
+			enabled					= "true"
+			visible					= "true"
+			left					= "jscript:iLeftDrawerClosedPos"
+			top						= "jscript:iDrawerPosY"
+			zIndex					= "2"
+			backgroundImage			= "img_drawer_left.bmp"
+			backgroundTiled			= "false"
+			transparencyColor		= "#FF00FF"
+			onEndMove				= "LeftDrawerEndMove();"
+			>
+			
+			<button
+				id					= "btnLeftDrawerClose"
+				left				= "69"
+				top					= "3"
+				visible				= "false"
+				image				= "btn_drawer_close_default.bmp"
+				hoverImage			= "btn_drawer_close_rv.bmp"
+				downImage			= "btn_drawer_close_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Close playlist"
+				onClick				= "TogglePlaylist();"
+			/>
+			
+			<button
+				id					= "btnPlaylistToggle"
+				left				= "35"
+				top					= "34"
+				visible				= "true"
+				image				= "btn_playlist_default.bmp"
+				hoverImage			= "btn_playlist_rv.bmp"
+				downImage			= "btn_playlist_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Open playlist"
+				onClick				= "TogglePlaylist();"
+			/>
+			
+			<button
+				left				= "36"
+				top					= "70"
+				visible				= "true"
+				image				= "btn_album_art_default.bmp"
+				hoverImage			= "btn_album_art_rv.bmp"
+				downImage			= "btn_album_art_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Display album art"
+				onClick				= "DisplayAlbumArt();"
+			/>
+			
+			<button
+				left				= "38"
+				top					= "106"
+				visible				= "true"
+				image				= "btn_visual_default.bmp"
+				hoverImage			= "btn_visual_rv.bmp"
+				downImage			= "btn_visual_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Next visualization"
+				onClick				= "DisplayVisualizer(); Visualizer.next();"
+			/>
+			
+			<button
+				id					= "btnLeftDrawerToggle"
+				left				= "36"
+				top					= "145"
+				visible				= "true"
+				image				= "btn_drawer_left.bmp"
+				upToolTip			= "Open playlist"
+				onClick				= "TogglePlaylist();"
+			/>
+			
+			<playlist
+				id				= "playlist"
+				left			= "80"
+				top				= "16"
+				width			= "155"
+				height			= "121"
+				dropDownVisible	= "true"
+                visible			= "false"
+				backgroundcolor	= "#000000"
+				foregroundcolor	= "#FFFFFF"
+				columnsVisible	= "false"
+				columns			= "name=Name;Duration=Time"
+				playlistItemsVisible = "true"
+			/>
+		</subview> <!-- svLeftDrawer -->
+
+		<!--					-->
+		<!--	Right Drawer	-->
+		<!--					-->
+
+		<subview
+			id						= "svRightDrawer"
+			enabled					= "true"
+			visible					= "true"
+			left					= "jscript:iRightDrawerClosedPos"
+			top						= "jscript:iDrawerPosY"
+			zIndex					= "2"
+			backgroundImage			= "img_drawer_right.bmp"
+			backgroundTiled			= "false"
+			transparencyColor		= "#FF00FF"
+			>
+			
+			<button
+				id					= "btnRightDrawerClose"
+				left				= "177"
+				top					= "3"
+				visible				= "false"
+				image				= "btn_drawer_close_default.bmp"
+				hoverImage			= "btn_drawer_close_rv.bmp"
+				downImage			= "btn_drawer_close_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Close audio controls"
+				onClick				= "ToggleEqualizer();"
+			/>
+			
+			<subview
+				id					= "svEqualizer"
+				visible				= "false"
+				left				= "13"
+				top					= "13"
+				width				= "160"
+				height				= "127"
+				zIndex				= "3"
+				>
+			
+				<equalizerSettings
+					id				= "eq"
+				/>
+			
+				<text
+					value			= "bass"
+					left			= "0"
+					top				= "95"
+					width			= "53"
+					justification	= "center"
+					foregroundColor	= "#E2A970"
+					fontSize		= "9"
+					fontType		= "Verdana"
+				/>
+			
+				<slider
+					id				= "bass"
+					left			= "19"
+					top				= "9"
+					width			= "16"
+					height			= "85"
+					borderSize		= "13"
+					direction		= "vertical"
+					toolTip			= "Bass"
+					backgroundImage	= "img_slider_eq_1.bmp"
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-14"
+					max				= "14"
+                    value			= "wmpprop:eq.gainLevel1"
+                    value_onchange	= "AdjustAudio(); eq.gainLevel1 = value;"
+				/>
+            
+                <text
+					value			= "treble"
+					left			= "53"
+					top				= "95"
+					width			= "53"
+					justification	= "center"
+					foregroundColor	= "#E2A970"
+					fontSize		= "9"
+					fontType		= "Verdana"
+				/>
+			
+				<slider
+					id				= "treble"
+					left			= "72"
+					top				= "9"
+					width			= "16"
+					height			= "85"
+					borderSize		= "13"
+					direction		= "vertical"
+					toolTip			= "Treble"
+					backgroundImage	= "img_slider_eq_1.bmp"
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-14"
+					max				= "14"
+                    value			= "wmpprop:eq.gainLevel10"
+                    value_onchange	= "AdjustAudio(); eq.gainLevel10 = value;"
+				/>
+            
+                <text
+					value			= "balance"
+					left			= "106"
+					top				= "95"
+					width			= "53"
+					justification	= "center"
+					foregroundColor	= "#E2A970"
+					fontSize		= "9"
+					fontType		= "Verdana"
+				/>
+			
+				<slider
+					id				= "balance"
+					left			= "125"
+					top				= "9"
+					width			= "16"
+					height			= "85"
+					borderSize		= "13"
+					direction		= "vertical"
+					toolTip			= "Balance"
+					backgroundImage	= "img_slider_eq_1.bmp"
+					tiled			= "true" 
+					thumbImage		= "btn_eq_slider_default.bmp"
+					thumbHoverImage	= "btn_eq_slider_rv.bmp"
+					thumbDownImage	= "btn_eq_slider_down.bmp"
+					transparencyColor= "#FF00FF"
+					min				= "-100"
+					max				= "100"
+					value			= "wmpprop:player.settings.balance"
+					value_onchange	= "player.settings.balance=value;"
+				/>
+				
+				<text
+					value			= "reset"
+					left			= "55"
+					top				= "110"
+					width			= "50"
+					justification	= "center"
+					foregroundColor	= "#E2A970"
+					fontSize		= "9"
+					fontType		= "Verdana"
+					fontStyle		= "Underline"
+					cursor			= "hand"
+					onClick			= "eq.reset(); player.settings.balance = 0;"
+					onKeyDown		= "if (event.keycode == '32' || event.keycode == '13') { eq.reset(); player.settings.balance = 0; };"
+					tabStop			= "true"
+					toolTip			= "Reset audio controls"
+				/>
+			</subview> <!-- svEqualizer -->
+			
+			<button
+				id					= "btnEqualizerToggle"
+				left				= "190"
+				top					= "31"
+				visible				= "true"
+				image				= "btn_eq_default.bmp"
+				hoverImage			= "btn_eq_rv.bmp"
+				downImage			= "btn_eq_down.bmp"
+				transparencyColor	= "#FF00FF"
+				upToolTip			= "Open audio controls"
+				onClick				= "ToggleEqualizer();"
+			/>
+			
+			<!--				-->
+			<!-- Volume Control	-->
+			<!--				-->
+
+			<slider
+				id					= "volume"
+				left				= "196"
+				top					= "62"
+				width				= "12"
+				height				= "66"
+				borderSize			= "7"
+				direction			= "vertical"
+				toolTip				= "Volume"
+				thumbImage			= "btn_volume_slider.bmp"
+				thumbHoverImage		= "btn_volume_slider_rv.bmp"
+				thumbDownImage		= "btn_volume_slider_down.bmp"
+				transparencyColor	= "#FF00FF"
+				min					= "0"
+				max					= "100"
+				value				= "wmpprop:player.settings.volume"
+				value_onchange		= "player.settings.volume=value;player.settings.mute='false';"
+			/>
+			
+			<button
+				id					= "btnRightDrawerToggle"
+				left				= "195"
+				top					= "145"
+				visible				= "true"
+				image				= "btn_drawer_right.bmp"
+				upToolTip			= "Open audio controls"
+				onClick				= "ToggleEqualizer();"
+			/>
+		</subview> <!-- svRightDrawer -->
+
+		<!--					-->
+		<!--	Play Controls	-->
+		<!--					-->
+
+		<subview
+			left					= "jscript:iBaseOffsetLeft+71+44"
+			top						= "jscript:iBaseOffsetTop+65+173"
+			width					= "149"
+			height					= "38"
+			zIndex					= "7"
+			visible					= "true"
+			>
+			
+			<buttongroup
+				left				= "0"
+				top					= "0"
+				mappingImage		= "btn_play_controls_colormap.bmp"
+				image				= "btn_play_controls_default.bmp"
+				hoverImage			= "btn_play_controls_rv.bmp"
+				downImage			= "btn_play_controls_down.bmp"
+				disabledImage		= "btn_play_controls_disabled.bmp"
+				>
+			
+				<prevelement
+					mappingColor	= "#003300"
+				/>
+			
+				<stopelement
+					mappingColor	= "#006600"
+				/>
+			
+				<playelement
+					mappingColor	= "#009900"
+					tabStop			= "wmpenabled:player.controls.play();"
+				/>
+			
+				<pauseelement
+					mappingColor	= "#00CC00"
+				/>
+			
+				<nextelement
+					mappingColor	= "#00FF00"
+				/>
+			</buttongroup>
+		</subview>
+
+		<text
+			id="xEqTt" enabled="false" visible="false"
+			toolTip="Open audio controls"
+			value="Close audio controls"
+		/>
+		
+		<text
+			id="xPlTt" enabled="false" visible="false"
+			toolTip="Open playlist"
+			value="Close playlist"
+		/>
+        
+        <text
+			id="xVisTt" enabled="false" visible="false"
+			toolTip="Open visualization chooser"
+			value="Close visualization chooser"
+		/>
+	</view>
+</theme>

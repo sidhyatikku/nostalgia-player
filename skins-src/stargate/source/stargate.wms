@@ -1,0 +1,93 @@
+<THEME	id="stargate"
+	author="Fireball"
+	authorVersion="1.00"
+	title="stargate"
+	version="1"
+	copyright="2004">
+
+    <VIEW
+        zIndex="2"
+		clippingColor = "#00FF33"
+        backgroundImage = "backgroundImage.bmp"
+        titleBar = "False">      
+		
+	<subview
+		zIndex="1"
+		left="0" top="0"
+		backgroundColor="none"
+		backgroundImage="visback.bmp"
+		clippingImage="visback.bmp"
+		clippingColor="#00FF33">
+		<effects
+		id="vis"
+		left="0" top="0" width="512" height="410"
+		windowed="false"
+		visible="true"/>
+
+</SUBVIEW>
+
+
+		
+	<BUTTONGROUP
+            mappingImage = "mappingImage.bmp"
+            hoverImage = "hoverImage.bmp"
+			downImage="downimage.bmp">
+    <PLAYELEMENT
+            mappingColor = "#FF00FF"
+            upToolTip = "Play"/>
+	<STOPELEMENT
+            mappingColor = "#FF0000"
+            upToolTip = "Stop"/>
+	<BUTTONELEMENT
+            mappingColor = "#9900FF"
+            upToolTip="Close"
+			onClick="jscripts:view.close();"/>
+	<NEXTELEMENT
+            mappingColor = "#FFFF00"
+            upToolTip = "Next Track"/>
+	<PREVELEMENT
+            mappingColor = "#009933"
+            upToolTip = "Previous Track"/>
+	<BUTTONELEMENT
+            mappingColor = "#990066"
+            upToolTip="Minimize"
+	        onclick="jscript:view.minimize();"/>
+	<BUTTONELEMENT
+            mappingColor = "#990000"
+            upToolTip="Return to Full Mode"
+	        onclick="jscript:view.returnToMediaCenter();"/>
+	<BUTTONELEMENT
+			id = "openButton"
+			mappingColor = "#0000FF"
+			upToolTip = "Open"
+			onclick="jscript: player.URL = theme.openDialog('FILE_OPEN','FILES_ALLMEDIA'); player.controls.play();"/>
+	<BUTTONELEMENT
+			id = "pauseButton"
+			mappingColor = "#00FFFF"
+			upToolTip = "Pause"
+			onclick="player.controls.pause();"/>
+			
+	<BUTTONELEMENT
+			id="BtnNextVis"
+			mappingcolor="#FF99FF"
+			upToolTip="Next Visualization"
+			onClick="vis.next();"
+			enabled="wmpprop:vis.visible"/>
+	<BUTTONELEMENT
+			id="BtnPreviousVis"
+			mappingcolor="#FF0099"
+			upToolTip="Previous Visualization"
+			onClick="vis.Previous();"
+			enabled="wmpprop:vis.visible"/>	
+				
+</BUTTONGROUP>
+	
+
+
+    </VIEW>
+</THEME>
+
+
+
+
+

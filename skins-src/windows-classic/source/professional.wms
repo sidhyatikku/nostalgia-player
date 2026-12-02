@@ -1,0 +1,402 @@
+<!--
+    ©2001 Microsoft Corporation. All rights reserved.
+-->
+
+<theme
+    id="Windows Classic"
+    author="Microsoft Corporation"
+    copyright="(C)2001 Microsoft Corporation. All rights reserved."
+    >
+    <view width="400" height="364"
+        backgroundImage="background.bmp"
+        backgroundColor="none"
+        transparencyColor="#FF00FF"
+        titleBar="false"
+        scriptFile="professional.js;res://wmploc/RT_TEXT/#132"
+        timerInterval="6000"
+        onTimer="UpdateMetadata(false);"
+        onLoad="OnLoad();"
+        >
+
+        <player playState_onchange="UpdateMetadata(true);">
+        </player>
+
+        <buttongroup left="346" top="162"
+            transparencyColor="#FF00FF"
+            mappingImage="CloseMinimizeBtnSet_MAP.bmp"
+            image="CloseMinimizeBtnSet_DEFAULT.bmp"
+            hoverImage="CloseMinimizeBtnSet_HOVER.bmp"
+            downImage="CloseMinimizeBtnSet_DOWN.bmp"
+            >
+            <buttonelement mappingColor="#00FF00"
+                upToolTip="Minimize"
+                onClick="view.minimize();"
+                >
+            </buttonelement>
+            <buttonelement mappingColor="#FFFF00"
+                upToolTip="Return to Full Mode"
+                onClick="view.returnToMediaCenter();"
+                >
+            </buttonelement>            
+            <buttonelement mappingColor="#FF0000"
+                upToolTip="Close"
+                onClick="view.close();"
+                >
+            </buttonelement>
+        </buttongroup>      
+
+        <buttongroup
+            left="9" top="162"
+            transparencyColor="#FF00FF"
+            mappingImage="SideBar_MAP.bmp"
+            image="SideBar_DEFAULT.bmp"
+            hoverImage="SideBar_HOVER.bmp"
+            downImage="SideBar_DOWN.bmp"
+            disabledImage="SideBar_DISABLED.bmp"
+            >
+            <buttonelement id="bgPl" mappingColor="#00FF00"
+                upToolTip="Playlist"
+                onClick="SetPane(currentPane==plPane?(vidIsRunning?vidPane:visPane):plPane);"
+                >
+            </buttonelement>
+            <buttonelement id="bgVis" mappingColor="#FF0000"
+                upToolTip="Next visualization"
+                onClick="if(currentPane==visPane)visEffects.next();else SetPane(visPane);"
+                >
+            </buttonelement>
+            <buttonelement id="bgEq" mappingColor="#FFFF00"
+                upToolTip="Audio Settings"
+                onClick="SetPane(currentPane==eqPane?(vidIsRunning?vidPane:visPane):eqPane);"
+                >
+            </buttonelement>
+            <buttonelement id="bgVid"
+                upToolTip="Switch to Video"
+                mappingColor="#0000FF"
+                onClick="if(currentPane!=vidPane)SetPane(vidPane);"
+                >
+            </buttonelement>
+        </buttongroup>
+
+
+        <text id="metadata"
+            left="136" top="241" width="140"
+            foregroundColor="#003300" fontSize="8"
+            justification="Center"
+		fontType="Tahoma"
+            >
+        </text>
+
+        <currentPositionText
+            left="65" top="243" width="47"
+            foregroundColor="#003300" fontSize="8"
+            fontType="Tahoma"
+            >
+        </currentPositionText>
+
+        <seekSlider
+            left="157" top="267"
+            borderSize="4" tiled="true"
+            backgroundImage="seek.bmp"
+            foregroundImage="seek_fill.bmp"
+            thumbImage="seek_thumb.bmp"
+            transparencyColor="#FF00FF"
+            useForegroundProgress="false"
+            >
+        </seekSlider>
+
+
+        <buttongroup left="56" top="277"
+            transparencyColor="#FF00FF"
+            mappingImage="transportBtns_MAP.bmp"
+            image="transportBtns_DEFAULT.bmp"
+            hoverImage="transportBtns_hover.bmp"
+            downImage="transportBtns_DOWN.bmp"
+            >
+            <prevelement mappingColor="#FF0000">
+            </prevelement>
+            <nextelement mappingColor="#00FF00">
+            </nextelement>
+                <playelement mappingColor="#0000FF"
+                    tabStop="wmpenabled:player.controls.play"
+                    >
+                </playelement>
+            <pauseelement mappingColor="#FFFF00">
+            </pauseelement>
+            <stopelement mappingColor="#FF00FF">
+            </stopelement>
+        </buttongroup>
+
+         <pausebutton left="57" top="280" zIndex="2"
+            visible="wmpenabled:player.controls.pause"
+            image="pause_01_DF.bmp"
+            hoverImage="pause_02_RV.bmp"
+            downImage="pause_03_Dwn.bmp"
+            disabledImage="pause_04_Dis.bmp"
+            transparencyColor="#FF00FF"
+            clippingImage="pause_01_DF.bmp"
+            clippingColor="#FF00FF"
+            >
+        </pausebutton>
+
+        <mutebutton id="mute"
+            left="255" top="289"
+            image="soundOn_up_btn.bmp" 
+            hoverImage="soundOn_hover_btn.bmp"
+            downImage="MuteOn_down_btn.bmp" 
+            />
+
+        <volumeSlider left="277" top="287"
+            backgroundImage="VolumeSliderBar.bmp"
+            thumbImage="volumethumb.bmp"
+            transparencyColor="#FF00FF"
+            borderSize="8"
+            >
+        </volumeSlider>
+
+        <effects id="visEffects" zIndex="1"
+            left="75" top="36" width="250" height="188"
+            currentEffectType="wmpprop:mediacenter.effectType"
+            currentEffectType_onchange="mediacenter.effectType=currentEffectType;"
+            currentPreset="wmpprop:mediacenter.effectPreset"
+            currentPreset_onchange="mediacenter.effectPreset=currentPreset;"
+            >
+        </effects>
+        <video id="vid" visible="false"
+            left="75" top="36" width="250" height="188"
+            onVideoStart="StartVideo();"
+            onVideoEnd="EndVideo();"
+            >
+        </video>
+        <subview id="sPl"
+            left="75" top="36" width="250" height="184"
+            visible="false"
+            >
+            <itemsPlaylist id="pl"
+                left="1" top="1" width="247" height="177"
+                backgroundColor="#000000"
+                foregroundColor="#CCCCCC"
+                fontSize="7" fontType="Tahoma"
+                columnsVisible="false"
+                columns="name=Name;Duration=Time"
+                dropDownVisible="true"
+                playlistItemsVisible="true"
+                visible="false"
+                >
+            </itemsPlaylist>
+        </subview>
+        <subview id="sEq"
+            left="103" top="5" width="250" height="215"
+            backgroundColor="none"
+            >
+            <equalizerSettings id="eq" enableSplineTension="true"/>
+            <text left="5" top="190"
+                value="Balance"
+                foregroundColor="#999999"
+                fontSize="7" fontType="Tahoma"
+                >
+            </text>
+            <balanceSlider id="balance" zIndex="1"
+                left="05" top="205" borderSize="7"
+                backgroundImage="BalanceBar.bmp"
+                thumbImage="balancethumb.bmp"
+                thumbHoverImage="balancethumb_hover.bmp"
+                thumbDownImage="balancethumb_down.bmp"
+                transparencyColor="#FF00FF"
+                direction="horizontal"
+                >
+            </balanceSlider>
+            <text left="5" top="35"
+                value="Graphic Equalizer"
+                foregroundColor="#999999"
+                fontSize="7" fontType="Tahoma"
+                >
+            </text>
+            <text left="120" top="35" width="52"
+                value="Reset"
+                foregroundColor="#999999"
+                justification="Right"
+                fontSize="7" fontType="Tahoma"
+                >
+            </text>
+            <button left="174" top="38"
+                image="balancethumb.bmp"
+                hoverImage="balancethumb_HOVER.bmp"
+                downImage="balancethumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                upToolTip="Reset equalizer settings"
+                onClick="eq.reset();"
+                >
+            </button>
+            <slider id="eq1" borderSize="8"
+                left="5" top="50"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14" 
+                value="wmpprop:eq.gainLevel1"
+                value_onchange="eq.gainLevel1=value;"
+                >
+            </slider>
+            <slider id="eq2" borderSize="8"
+                left="jscript:eq1.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel2"
+                value_onchange="eq.gainLevel2=value;"
+                >
+            </slider>
+            <slider id="eq3" borderSize="8"
+                left="jscript:eq2.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel3"
+                value_onchange="eq.gainLevel3=value;"
+                >
+            </slider>
+            <slider id="eq4" borderSize="8"
+                left="jscript:eq3.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel4"
+                value_onchange="eq.gainLevel4=value;"
+                >
+            </slider>
+            <slider id="eq5" borderSize="8"
+                left="jscript:eq4.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel5"
+                value_onchange="eq.gainLevel5=value;"
+                >
+            </slider>
+            <slider id="eq6" borderSize="8"
+                left="jscript:eq5.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel6"
+                value_onchange="eq.gainLevel6=value;"
+                >
+            </slider>
+            <slider id="eq7" borderSize="8"
+                left="jscript:eq6.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel7"
+                value_onchange="eq.gainLevel7=value;"
+                >
+            </slider>
+            <slider id="eq8" borderSize="8"
+                left="jscript:eq7.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel8"
+                value_onchange="eq.gainLevel8=value;"
+                >
+            </slider>
+            <slider id="eq9" borderSize="8"
+                left="jscript:eq8.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel9"
+                value_onchange="eq.gainLevel9=value;"
+                >
+            </slider>
+            <slider id="eq10" borderSize="8"
+                left="jscript:eq9.left+20;"
+                top="jscript:eq1.top;"
+                toolTip="Graphic equalizer control"
+                direction="vertical"
+                backgroundimage="EQBar.bmp"
+                thumbImage="AudioThumb_UP.bmp"
+                thumbHoverImage="AudioThumb_HOVER.bmp"
+                thumbDownImage="AudioThumb_DOWN.bmp"
+                transparencyColor="#FF00FF"
+                min="-14" max="14"
+                value="wmpprop:eq.gainLevel10"
+                value_onchange="eq.gainLevel10=value;"
+                >
+            </slider>
+        </subview>
+
+
+        <text id="xPl" enabled="false" visible="false"
+            toolTip="Playlist"
+            value="Close playlist"
+            >
+        </text>
+        <text id="xEq" enabled="false" visible="false"
+            toolTip="Graphic equalizer"
+            value="Close graphic equalizer"
+            >
+        </text>
+        <text id="xVis" enabled="false" visible="false"
+            toolTip="Next visualization"
+            value="Return to visualization"
+            >
+        </text>
+        <text id="xVid" enabled="false" visible="false"
+            value="Return to video"
+            >
+        </text>
+    </view>
+</theme>

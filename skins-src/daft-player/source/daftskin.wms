@@ -1,0 +1,173 @@
+ 	<theme 
+    	>
+    	<view	title="DaftPlayer"
+        	backgroundImage="background.bmp"
+        	backgroundColor="none"
+        	transparencyColor="#FF00FF"
+        	titleBar="false" resizable="false"
+        	scriptFile="simple.js;res://wmploc.dll/RT_TEXT/#132;"
+        	onLoad="OnOpenStateChange();"
+        	>
+        	<player OpenState_onchange="OnOpenStateChange();">
+        	</player>
+
+		            <BUTTONGROUP
+                mappingImage = "map.bmp"
+                hoverImage = "hover.bmp"
+                > 
+
+                	
+		<BUTTONELEMENT id="bMin" mappingColor="#0000FF"
+			upToolTip="Minimize"
+			onClick="view.minimize();"
+			enabled="true"/>
+
+		<BUTTONELEMENT id="bClose" mappingColor="#FF22FF"
+			upToolTip="Close"
+			onClick="view.close();"
+			enabled="true"/>
+
+                <PLAYELEMENT mappingColor="#00FF00"/>
+		
+                <STOPELEMENT mappingColor="#FF0000"/>
+
+		<PAUSEELEMENT mappingColor="#FFFF00"/>
+		
+		<NEXTELEMENT mappingColor="#00FFFF"/>
+		
+		<PREVELEMENT mappingColor="#FF00FF"/>
+
+        	</BUTTONGROUP>
+		<PAUSEBUTTON
+
+
+				zIndex = "5"
+				left = "165"
+				top = "313"
+				visible = 								"wmpenabled:player.controls.pause"
+				clippingColor = "#FF00FF"
+				upToolTip = "Pause"
+				clippingImage="pause.bmp"
+				image="pause.bmp"
+				/>
+		
+
+<subview id="bars"
+  width="302" height="458"
+  visible="true"
+  zIndex="3"
+  backgroundImage=""
+  clippingColor="">
+  <effects
+    top="25"
+    left="128"
+    height="150"
+    width="90">
+    
+  <bars
+    peakcolor="#F0D70D"
+    levelcolor="#FF5901"
+    levelwidth="3"
+    displaymode="0"
+    transparent="true"
+    fadeMode="2"
+    fadeRate="40"/>
+    
+  </effects>
+  </subview>
+ 
+  <subview id="bars"
+  top="24"
+  left="130"
+  width="302" 
+  height="458"
+  visible="true"
+  zIndex="4"
+  backgroundImage="mask.bmp"
+  transparencyColor="#FF2828">
+  </subview>
+
+
+
+		<CUSTOMSLIDER 		
+
+
+			       	left="135"
+			       	top="192"
+			       	min="0"
+			       	max="100"
+			       	toolTip="Volume"
+			       	image="dial.bmp"
+			       	positionImage="dialmap.bmp"
+			       	transparencyColor="#00FFFF"
+			       				value="wmpprop:player.settings.volume"
+			       value_onchange="player.settings.volume=value;"
+			/>
+
+
+		
+
+		
+
+		<Slider 
+				id="Normalseek" 
+                                zIndex="5" 
+				toolTip="Seek"
+				left="135" 
+				top="179"
+				TransparencyColor = "#FF00FF"
+				direction="horizontal"
+				tiled="false"
+				backgroundImage="seek_slider.bmp"
+				thumbImage="seek_thumb.bmp"
+				thumbhoverimage="seek_thumb.bmp"
+				thumbdownimage="seek_thumb.bmp"
+				borderSize="2"
+				min="0"
+				max="wmpprop:player.currentmedia.duration"
+				cursor="hand"
+				value="wmpprop:player.Controls.currentPosition"
+				value_onchange="DrawTimeNormalView(value);"
+				onDragEnd="player.controls.currentposition=value;"/>
+
+
+
+
+<text 
+left="155" 
+top="210"
+width="100"
+fontFace = "verdana"
+fontsmoothing="true"
+ foregroundColor="#FF5901"
+fontSize="7"	
+value="wmpprop:player.controls.currentPositionString"
+tabstop="true"
+justification="left"
+
+
+
+/>
+
+
+
+
+
+
+
+<text 
+left="145" 
+top="222"
+width="60"
+fontFace = "verdana"
+fontsmoothing="true"
+foregroundColor="#FF5901"
+fontSize="8"	
+value="wmpprop:player.currentMedia.name"
+tabstop="true"
+scrolling="true"
+scrollingDelay="20" scrollingAmount="1"
+/>
+
+    </view>
+</theme>
